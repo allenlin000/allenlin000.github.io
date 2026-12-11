@@ -5,12 +5,12 @@
 <meta property="og:site_name" content="平屋慢生活">
 <meta property="og:description" content="要讓直播後台有多語系，先把「開始直播」翻成英文，再把每個按鈕都翻好，這樣就完成了嗎？ 翻譯文字準備好了，頁面還得知道該拿哪一種語言。使用者在 91APP 後台偏好英文，進入 LiveBuy 應該看到英文；某次請求指定中文，又該聽誰的？如果連登入都失敗了，門口那張「無權限」告示又要用什麼語言？ 誰決定這次用哪種語言前端什麼時候知道語系一個頁面要拿多少翻譯連登入都失敗，怎麼顯示錯誤翻譯文字放在哪裡新翻">
 <meta property="og:locale">
-<meta property="og:image" content="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/shoppingcart/payment-availible-landing.png">
+<meta property="og:image" content="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/language/landing.png">
 <meta property="article:published_time" content="2026-12-07T06:30:00.000Z">
-<meta property="article:modified_time" content="2026-12-10T06:18:40.385Z">
+<meta property="article:modified_time" content="2026-12-11T09:54:28.449Z">
 <meta property="article:author" content="Allen">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/shoppingcart/payment-availible-landing.png"><link rel="shortcut icon" href="/img/kiwibird.png"><link rel="canonical" href="https://allenlin000.github.io.git/2026/12/07/Language-live-buy-web-api/"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=4.13.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+<meta name="twitter:image" content="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/language/landing.png"><link rel="shortcut icon" href="/img/kiwibird.png"><link rel="canonical" href="https://allenlin000.github.io.git/2026/12/07/Language-live-buy-web-api/"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=4.13.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
   root: '/',
   algolia: undefined,
   localSearch: undefined,
@@ -55,7 +55,7 @@
   isHome: false,
   isHighlightShrink: false,
   isToc: true,
-  postUpdate: '2026-12-10 14:18:40'
+  postUpdate: '2026-12-11 17:54:28'
 }</script><script>(win=>{
       win.saveToLocal = {
         set: (key, value, ttl) => {
@@ -152,44 +152,269 @@
         }
       }
       detectApple()
-    })(window)</script><meta name="generator" content="Hexo 7.2.0"></head><body><div id="web_bg"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="https://i.imgur.com/q4xr50n.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">295</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">57</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">42</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> Music</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> Movie</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url('https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/shoppingcart/payment-availible-landing.png')"><nav id="nav"><span id="blog-info"><a href="/" title="平屋慢生活"><span class="site-name">平屋慢生活</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> Music</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> Movie</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">LiveBuy 直播後台的多語系怎麼設計？</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2026-12-07T06:30:00.000Z" title="Created 2026-12-07 14:30:00">2026-12-07</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-12-10T06:18:40.385Z" title="Updated 2026-12-10 14:18:40">2026-12-10</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Language/">Language</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="LiveBuy 直播後台的多語系怎麼設計？"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><p>要讓直播後台有多語系，先把「開始直播」翻成英文，再把每個按鈕都翻好，這樣就完成了嗎？</p>
+    })(window)</script><meta name="generator" content="Hexo 7.2.0"></head><body><div id="web_bg"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="https://i.imgur.com/q4xr50n.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">294</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">57</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">42</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> Music</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> Movie</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url('https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/language/landing.png')"><nav id="nav"><span id="blog-info"><a href="/" title="平屋慢生活"><span class="site-name">平屋慢生活</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> Music</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> Movie</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">LiveBuy 直播後台的多語系怎麼設計？</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2026-12-07T06:30:00.000Z" title="Created 2026-12-07 14:30:00">2026-12-07</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-12-11T09:54:28.449Z" title="Updated 2026-12-11 17:54:28">2026-12-11</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Language/">Language</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="LiveBuy 直播後台的多語系怎麼設計？"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><p>要讓直播後台有多語系，先把「開始直播」翻成英文，再把每個按鈕都翻好，這樣就完成了嗎？</p>
 <p>翻譯文字準備好了，頁面還得知道該拿哪一種語言。使用者在 91APP 後台偏好英文，進入 LiveBuy 應該看到英文；某次請求指定中文，又該聽誰的？如果連登入都失敗了，門口那張「無權限」告示又要用什麼語言？</p>
-<div class="tabs" id="live-buy-web-api"><ul class="nav-tabs"><button type="button" class="tab  active" data-href="live-buy-web-api-1">誰決定這次用哪種語言</button><button type="button" class="tab " data-href="live-buy-web-api-2">前端什麼時候知道語系</button><button type="button" class="tab " data-href="live-buy-web-api-3">一個頁面要拿多少翻譯</button><button type="button" class="tab " data-href="live-buy-web-api-4">連登入都失敗，怎麼顯示錯誤</button><button type="button" class="tab " data-href="live-buy-web-api-5">翻譯文字放在哪裡</button><button type="button" class="tab " data-href="live-buy-web-api-6">新翻譯要怎麼上線</button></ul><div class="tab-contents"><div class="tab-item-content active" id="live-buy-web-api-1"><p>直播站台置入多語系系統前，我們知道後台轉導到直播站台前就可以設定會員的偏好語系，也就是說我們希望直播後台也顯示英文，那我們怎麼讓這次的 request 知道要使用哪一個方式取得對應語系?</p>
+<div class="tabs" id="live-buy-web-api"><ul class="nav-tabs"><button type="button" class="tab  active" data-href="live-buy-web-api-1">誰決定這次用哪種語言</button><button type="button" class="tab " data-href="live-buy-web-api-2">前端什麼時候知道語系</button><button type="button" class="tab " data-href="live-buy-web-api-3">一個頁面要拿多少翻譯</button><button type="button" class="tab " data-href="live-buy-web-api-4">連登入都失敗，怎麼顯示錯誤</button><button type="button" class="tab " data-href="live-buy-web-api-5">翻譯文字放在哪裡</button><button type="button" class="tab " data-href="live-buy-web-api-6">新翻譯要怎麼上線</button></ul><div class="tab-contents"><div class="tab-item-content active" id="live-buy-web-api-1"><style id="lb-article-style">
+#article-container #live-buy-web-api {
+  --lb-paper: #fcf7ef;
+  --lb-paper-deep: #f4e8d9;
+  --lb-ink: #44362f;
+  --lb-muted: #75655b;
+  --lb-bronze: #966842;
+  --lb-gold: #d4aa73;
+  --lb-line: #ddc8b3;
+  color: var(--lb-ink);
+}
+#article-container #live-buy-web-api .nav-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  padding: 15px;
+  margin: 0 0 20px;
+  border: 1px solid var(--lb-line);
+  border-radius: 18px;
+  background: linear-gradient(135deg, #f3e7d8, #fbf6ef);
+}
+#article-container #live-buy-web-api .nav-tabs .tab {
+  width: auto;
+  min-height: 42px;
+  padding: 9px 16px;
+  border: 1px solid #d8bfa5;
+  border-radius: 999px;
+  background: #fffaf3;
+  color: var(--lb-ink);
+  line-height: 1.35;
+  white-space: normal;
+  box-shadow: none;
+}
+#article-container #live-buy-web-api .nav-tabs .tab.active {
+  background: #8b6045;
+  border-color: #8b6045;
+  color: #fffaf3;
+  box-shadow: 0 5px 13px rgba(91, 53, 32, .18);
+}
+#article-container #live-buy-web-api .tab-item-content {
+  padding: clamp(20px, 3.5vw, 38px);
+  border: 1px solid var(--lb-line);
+  border-radius: 20px;
+  background: radial-gradient(circle at 95% 3%, rgba(220, 176, 116, .13), transparent 30%), var(--lb-paper);
+  color: var(--lb-ink);
+}
+#article-container #live-buy-web-api .tab-item-content > p {
+  max-width: 72ch;
+  margin: 1.35em 0;
+  color: var(--lb-ink);
+  line-height: 1.9;
+  letter-spacing: .015em;
+}
+#article-container #live-buy-web-api .tab-item-content > p:first-of-type {
+  padding-left: 16px;
+  border-left: 3px solid var(--lb-gold);
+  font-size: 1.04em;
+}
+#article-container #live-buy-web-api .tab-item-content > p:has(img) {
+  max-width: none;
+  margin: 28px 0 36px;
+  padding: 0;
+  border: 0;
+}
+#article-container #live-buy-web-api .tab-item-content img {
+  display: block;
+  width: auto;
+  max-width: min(100%, 500px);
+  height: auto;
+  margin: 0 auto;
+  border-radius: 12px;
+  box-shadow: 0 12px 28px rgba(75, 47, 34, .14);
+}
+#article-container #live-buy-web-api .tab-item-content h2 {
+  margin: 42px 0 16px;
+  padding: 0 0 10px;
+  border-bottom: 1px solid var(--lb-line);
+  color: #6e4734;
+  line-height: 1.45;
+}
+#article-container #live-buy-web-api .tab-item-content strong {
+  color: #835333;
+}
+#article-container #live-buy-web-api .tab-item-content p code,
+#article-container #live-buy-web-api .tab-item-content li code,
+#article-container #live-buy-web-api .tab-item-content td code,
+#article-container #live-buy-web-api .tab-item-content h2 code {
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: #f1e4d4 !important;
+  color: #794b32 !important;
+  overflow-wrap: anywhere;
+}
+#article-container #live-buy-web-api .lb-table-scroll {
+  max-width: 100%;
+  margin: 26px 0 30px;
+  overflow-x: auto;
+}
+#article-container #live-buy-web-api .lb-table-scroll table {
+  width: auto;
+  min-width: 590px !important;
+  margin: 0;
+  border: 0;
+  border-collapse: separate;
+  border-spacing: 0 7px;
+  background: transparent;
+}
+#article-container #live-buy-web-api .lb-table-scroll table th {
+  padding: 10px 18px;
+  background: #e8d5be !important;
+  color: #4e392e !important;
+  white-space: nowrap;
+}
+#article-container #live-buy-web-api .lb-table-scroll table td {
+  padding: 12px 18px;
+  border-top: 1px solid #e9d7c6;
+  border-bottom: 1px solid #e9d7c6;
+  background: #fffdf8 !important;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+#article-container #live-buy-web-api .lb-table-scroll table td:first-child {
+  border-left: 1px solid #e9d7c6;
+  border-radius: 11px 0 0 11px;
+  color: #946440;
+  font-weight: 800;
+}
+#article-container #live-buy-web-api .lb-table-scroll table td:last-child {
+  border-right: 1px solid #e9d7c6;
+  border-radius: 0 11px 11px 0;
+}
+#article-container #live-buy-web-api .tab-item-content ol {
+  position: relative;
+  margin: 26px 0 32px;
+  padding: 0;
+  list-style: none;
+  counter-reset: lb-step;
+}
+#article-container #live-buy-web-api .tab-item-content ol::before {
+  position: absolute;
+  top: 17px;
+  bottom: 17px;
+  left: 18px;
+  width: 2px;
+  background: #d7b894;
+  content: "";
+}
+#article-container #live-buy-web-api .tab-item-content ol > li {
+  position: relative;
+  min-height: 42px;
+  margin: 0;
+  padding: 0 0 25px 56px;
+  line-height: 1.8;
+  counter-increment: lb-step;
+}
+#article-container #live-buy-web-api .tab-item-content ol > li:last-child {
+  padding-bottom: 0;
+}
+#article-container #live-buy-web-api .tab-item-content ol > li::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 2px solid #b7895e;
+  border-radius: 50%;
+  background: #fff8ed;
+  color: #775035;
+  font-weight: 800;
+  content: counter(lb-step);
+}
+#article-container #live-buy-web-api .lb-diagram {
+  max-width: 100%;
+  margin: 16px 0 38px;
+  padding: 24px;
+  overflow-x: auto;
+  border: 1px solid #dfc8af;
+  border-radius: 18px;
+  background: #fffaf3;
+  box-shadow: 0 10px 24px rgba(86, 54, 35, .07);
+}
+#article-container #live-buy-web-api .lb-diagram pre.mermaid {
+  margin: 0;
+  padding: 0;
+}
+#article-container #live-buy-web-api .lb-diagram svg {
+  display: block;
+  height: auto;
+  margin: 0 auto;
+}
+#article-container #live-buy-web-api .tab-item-content .highlight,
+#article-container #live-buy-web-api .tab-item-content figure.highlight {
+  max-width: 100%;
+  margin: 20px 0 30px;
+  overflow-x: auto;
+  border-radius: 14px;
+}
+@media (max-width: 680px) {
+  #article-container #live-buy-web-api .nav-tabs { gap: 7px; padding: 10px; }
+  #article-container #live-buy-web-api .nav-tabs .tab { padding: 8px 11px; font-size: 13px; }
+  #article-container #live-buy-web-api .tab-item-content { padding: 18px 15px; }
+  #article-container #live-buy-web-api .tab-item-content > p { line-height: 1.8; }
+  #article-container #live-buy-web-api .lb-table-scroll table th,
+  #article-container #live-buy-web-api .lb-table-scroll table td { padding: 9px 12px; }
+  #article-container #live-buy-web-api .lb-diagram { padding: 14px; }
+  #article-container #live-buy-web-api .lb-diagram svg {
+    min-width: 600px !important;
+    max-width: none !important;
+    width: 600px !important;
+  }
+  #article-container #live-buy-web-api-1 .lb-diagram svg {
+    min-width: 420px !important;
+    width: 420px !important;
+  }
+  #article-container #live-buy-web-api-2 .lb-diagram svg {
+    min-width: 520px !important;
+    width: 520px !important;
+  }
+}
+</style>
+
+
+
+<p>直播站台置入多語系系統前，我們知道後台轉導到直播站台前就可以設定會員的偏好語系，也就是說我們希望直播後台也顯示英文，那我們怎麼讓這次的 request 知道要使用哪一個方式取得對應語系?</p>
 <p>用 querystring 決定 ? cookie 決定 ? 還是應該要用會員語系? 不不不…</p>
 <p><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/translation/iwantall.jpeg"></p>
 <p>LiveBuy 把「這次選哪種語系」放在 <code>TranslationsMiddleware</code>，每個走到它的 Request 都判斷一次，它先從目前環境的 <code>_N1CONFIG:TranslationSetting</code> 讀取 <code>Locales</code>（允許清單）與 <code>DefaultLocale</code>（預設值），再依順序找語系</p>
+<div class="lb-table-scroll">
 <table>
-<thead>
-<tr>
-<th>順序</th>
-<th>來源</th>
-<th>什麼條件下採用</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>1</td>
-<td>Query string <code>?lang=...</code></td>
-<td>值在 <code>Locales</code> 內</td>
-</tr>
-<tr>
-<td>2</td>
-<td><code>lang</code> Cookie</td>
-<td>值在 <code>Locales</code> 內</td>
-</tr>
-<tr>
-<td>3</td>
-<td>使用者偏好</td>
-<td>有 SSO 使用者資料，且偏好在 <code>Locales</code> 內</td>
-</tr>
-<tr>
-<td>4</td>
-<td><code>DefaultLocale</code></td>
-<td>前面都沒有選到</td>
-</tr>
-</tbody></table>
+<thead><tr><th>順序</th><th>來源</th><th>什麼條件下採用</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Query string <code>?lang=...</code></td><td>值在 <code>Locales</code> 內</td></tr>
+<tr><td>2</td><td><code>lang</code> Cookie</td><td>值在 <code>Locales</code> 內</td></tr>
+<tr><td>3</td><td>使用者偏好</td><td>有 SSO 使用者資料，且偏好在 <code>Locales</code> 內</td></tr>
+<tr><td>4</td><td><code>DefaultLocale</code></td><td>前面都沒有選到</td></tr>
+</tbody>
+</table>
+</div>
+
+
+
 <p>例如使用者雖偏好 <code>en-US</code>，但這次 querystring 帶 <code>?lang=zh-TW</code>，只要環境與細清單允許 <code>zh-TW</code>，這次就用中文。下次不帶 <code>lang</code>，Middleware 又重新判斷從偏好判斷</p>
 <p>反過來，網址帶 <code>?lang=ja-JP</code> 但 <code>ja-JP</code> 不在 <code>Locales</code>允許清單中，Middleware 會跳過它，繼續看 Cookie、使用者偏好，環境清單像一道門，Query 和偏好都要先過這道門</p>
 <h2 id="「使用者偏好」從哪裡查？"><a href="#「使用者偏好」從哪裡查？" class="headerlink" title="「使用者偏好」從哪裡查？"></a>「使用者偏好」從哪裡查？</h2><p>Middleware 從 SSO 的第一個 <code>ShopId</code> 取得 <code>SupplierId</code>，再用 <code>SupplierId</code> 與 <code>UserId</code> 到 DynamoDB 找偏好。商店在這裡幫忙辨認要查哪筆資料</p>
+<p><strong>偏好語系的查詢路徑</strong></p>
+<div class="lb-diagram">
+<pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#fff5e7", "primaryBorderColor": "#a67551", "primaryTextColor": "#44362f", "lineColor": "#9b765c", "secondaryColor": "#f2dfc8", "tertiaryColor": "#fffaf3", "background": "#fffaf3", "actorBkg": "#f2dfc8", "actorBorder": "#a67551", "actorTextColor": "#44362f", "signalColor": "#80583f", "signalTextColor": "#44362f", "fontFamily": "Noto Sans TC, sans-serif", "fontSize": "15px"}}}%%
+flowchart TD
+    sso["SSO：第一個 ShopId、UserId"] --> shop["商店資訊：ShopId 對應 SupplierId"]
+    shop --> ddb["DynamoDB：SupplierId + UserId 查偏好"]
+    ddb --> culture["這次 Request 的 CurrentUICulture"]
+    classDef source fill:#fffaf3,stroke:#ad8569,color:#44362f,stroke-width:1.5px
+    classDef result fill:#e9c99d,stroke:#966842,color:#44362f,stroke-width:2px
+    class sso,shop,ddb source
+    class culture result</pre>
+</div>
+
+
+
 <p>選好後，Middleware 設定這次請求的 <code>CurrentCulture</code>、<code>CurrentUICulture</code>，後面的後端程式便能依它取翻譯。這就是設計上的兩個維度：<strong>每次 Request 都重新選；選項受環境限制，結果再依請求與使用者而變。</strong></p></div><div class="tab-item-content" id="live-buy-web-api-2"><p>後端有語系翻譯的需求，而前端的顯示上也有，但這裡是指內容的部分，而語系呢?</p>
 <p>後端已經決定這次要用英文，前端一進站理論上也會顯示英文，但前端是怎麼知道的？難道它需要翻一次 Cookie 或自己讀會員偏好嗎？</p>
 <p>一句話，不知道就問啊</p>
@@ -200,38 +425,128 @@
 <li><code>AuthProvider</code> 呼叫 <code>GET /api/auth/check</code>，確認登入狀態。確認後，<code>ShopProvider</code>、<code>I18nProvider</code> 與頁面才繼續載入。</li>
 <li><code>I18nProvider</code> 透過 <code>useCurrentLocale</code> 呼叫需要授權的 <code>GET /api/translations/current-locale</code>。這個 Request 會經過 SSO 與 <code>TranslationsMiddleware</code>，Controller 回傳剛剛選好的 UI 語系。</li>
 </ol>
+<p><strong>從進站到拿到語系的往返</strong></p>
+<div class="lb-diagram">
+<pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#fff5e7", "primaryBorderColor": "#a67551", "primaryTextColor": "#44362f", "lineColor": "#9b765c", "secondaryColor": "#f2dfc8", "tertiaryColor": "#fffaf3", "background": "#fffaf3", "actorBkg": "#f2dfc8", "actorBorder": "#a67551", "actorTextColor": "#44362f", "signalColor": "#80583f", "signalTextColor": "#44362f", "fontFamily": "Noto Sans TC, sans-serif", "fontSize": "15px"}}}%%
+sequenceDiagram
+    participant ui as 前端
+    participant api as LiveBuy WebAPI
+    ui->>api: 取得環境設定
+    api-->>ui: frontend settings
+    ui->>api: checkAuth
+    api-->>ui: 已登入
+    ui->>api: current-locale
+    api-->>ui: en-US</pre>
+</div>
+
 <p>例如 SSO 告訴我們：<code>UserId = u-123</code>、第一個 <code>ShopId = 17</code>。商店資料查出 <code>SupplierId = 900</code>，DynamoDB 裡 <code>900_u-123</code> 的偏好是 <code>en-US</code>。這次沒有有效的 <code>lang</code> Query 或 Cookie，環境也允許英文，那 <code>current-locale</code> 回來的就是 <code>&quot;en-US&quot;</code>。</p>
 <p>到這裡，前端只是知道<strong>該講哪種語言</strong>，還沒拿到任何一句翻譯</p></div><div class="tab-item-content" id="live-buy-web-api-3"><p>既然已經知道要 <code>en-US</code>，乾脆把整個 LiveBuy 的英文翻譯一次送到瀏覽器，事情不就結束了？</p>
 <p>想像只點了一杯咖啡，店員卻把早餐、午餐、晚餐、外帶、員工餐的菜單全塞過來。「我只是想點一杯咖啡耶？」直播列表頁也是這樣，它用不到設定頁的每一句文字</p>
 <p>因此翻譯本身可以被拆成模組。<code>translation.config.ts</code> 看目前路由，挑出該頁需要的模組，走到 <code>/live-events</code>，就會選到 <code>frontend.common</code> 和 <code>frontend.live_events</code>，換成其他頁面，專屬模組也跟著換</p>
+<p><strong>路由如何變成模組清單</strong></p>
+<div class="lb-diagram">
+<pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#fff5e7", "primaryBorderColor": "#a67551", "primaryTextColor": "#44362f", "lineColor": "#9b765c", "secondaryColor": "#f2dfc8", "tertiaryColor": "#fffaf3", "background": "#fffaf3", "actorBkg": "#f2dfc8", "actorBorder": "#a67551", "actorTextColor": "#44362f", "signalColor": "#80583f", "signalTextColor": "#44362f", "fontFamily": "Noto Sans TC, sans-serif", "fontSize": "15px"}}}%%
+flowchart TD
+    route["/live-events 路由"] --> select["translation.config.ts 選模組"]
+    select --> common["frontend.common"]
+    select --> events["frontend.live_events"]
+    common --> request["client-modules/en-US"]
+    events --> request
+    request --> display["i18next 顯示文字"]
+    classDef source fill:#fffaf3,stroke:#ad8569,color:#44362f,stroke-width:1.5px
+    classDef focus fill:#e9c99d,stroke:#966842,color:#44362f,stroke-width:2px
+    class route,select,common,events,display source
+    class request focus</pre>
+</div>
+
 <p>於是，前端拿著上一支 API 回來的 <code>en-US</code>，只要這兩份菜單</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">POST /api/translations/client-modules/en-US</span><br><span class="line">Content-Type: application/json</span><br><span class="line"></span><br><span class="line">&#123;<span class="string">&quot;Modules&quot;</span>:[<span class="string">&quot;frontend.common&quot;</span>,<span class="string">&quot;frontend.live_events&quot;</span>]&#125;</span><br></pre></td></tr></table></figure>
 
 <p><code>client-modules/{locale}</code> 回的是指定語系、指定模組底下的翻譯鍵值對，前端再交給 <code>i18next</code> 顯示。先從 <code>current-locale</code> 拿到 <code>en-US</code>，再把 <code>en-US</code> 和模組清單交給 <code>client-modules</code>，頁面的英文文字這時才到齊。前端進入其他路由時，再依路由選模組</p>
-<p><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/hahapicture/packthedogonly.png"></p></div><div class="tab-item-content" id="live-buy-web-api-4"><p>有權限的頁面先驗身分，再拿語系，這很合理。那如果驗身分這一步就出錯了呢？</p>
-<p>假設門口貼著「無權限，請洽管理員」，結果那張告示被鎖在門內，還規定你要先刷卡才能讀。光想就有點荒謬。錯誤頁也會用到翻譯；若拿翻譯一定要先登入，使用者連自己為什麼進不去都看不懂。</p>
-<p>LiveBuy 的 <code>/no-permission</code> 因此是一條公開路由。它不走受保護頁面的 <code>AuthProvider</code>、<code>I18nProvider</code>，而是先從公開的環境設定拿 <code>defaultLocale</code>，再載入錯誤頁需要的 <code>frontend.common</code>。假設預設是 <code>zh-HK</code>，它會送：</p>
-<figure class="highlight http"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">POST /api/translations/client-modules/zh-HK</span><br><span class="line"><span class="attribute">Content-Type</span><span class="punctuation">: </span>application/json</span><br><span class="line"></span><br><span class="line">&#123;&quot;Modules&quot;:[&quot;frontend.common&quot;]&#125;</span><br></pre></td></tr></table></figure>
+<p><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/hahapicture/packthedogonly.png"></p></div><div class="tab-item-content" id="live-buy-web-api-4"><p>因為我想知道這個人的偏好語系，因此有權限的頁面會先驗身分再拿語系，那如果驗身分這一步就出錯了呢？</p>
+<p>假設門口貼著「無權限，請洽管理員」，結果那張告示被鎖在門內，還規定你要先刷卡才能看到，這個情境就是 “權限錯誤這幾個字也需要翻譯，否則使用者連自己為什麼進不去都看不懂</p>
+<p><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/language/authentication-contradict.png"></p>
+<p>LiveBuy 的 <code>/no-permission</code> 因此是一條公開路由，它不走受保護頁面的 <code>AuthProvider</code>、<code>I18nProvider</code>，而是先從公開的環境設定拿 <code>defaultLocale</code>，再載入錯誤頁需要的 <code>frontend.common</code>。假設預設是 <code>zh-HK</code>，它會送</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">POST /api/translations/client-modules/zh-HK</span><br><span class="line">Content-Type: application/json</span><br><span class="line"></span><br><span class="line">&#123;<span class="string">&quot;Modules&quot;</span>:[<span class="string">&quot;frontend.common&quot;</span>]&#125;</span><br></pre></td></tr></table></figure>
 
-<p>這就是 <code>client-modules/{locale}</code> 標上 <code>[AllowAnonymous]</code> 的原因。它得讓還沒有登入身分的人也拿得到「無權限」那幾個字。這個公開入口拿的是<strong>指定模組的翻譯文字</strong>；有權限頁面用來取得個人偏好結果的 <code>current-locale</code>，仍然需要身分。</p>
-<p>不過，匿名不等於跳過 <code>TranslationsMiddleware</code>。請求還是會經過它，只是沒有 SSO 使用者資料，無從查 DynamoDB 偏好；Middleware 會看有效的 Query、Cookie，最後才用環境預設。至於這支翻譯 API 真正回傳哪一種文字，這裡已經由 URL 的 <code>zh-HK</code> 指定了。Middleware 設定 Request 的 Culture，和 URL 指定要拿哪個 locale 的文字，是兩個動作。</p>
-<p>前端還有一個退路：如果環境給的 <code>defaultLocale</code> 不在 <code>SUPPORTED_LOCALES</code>，錯誤頁的 Hook 會改用 <code>zh-TW</code>。若翻譯請求本身也失敗，頁面可能仍能顯示，只是文字可能退回翻譯 key。</p>
-<p>同樣是沒進到頁面，<code>checkAuth</code> 成功回覆「尚未登入」時，前端會嘗試 OIDC 登入；<code>checkAuth</code> 呼叫發生錯誤，才會轉到這個 <code>/no-permission</code> 情境。門沒開，原因不同，走的路也不同。</p></div><div class="tab-item-content" id="live-buy-web-api-5"><p>前端現在知道要拿哪兩個模組了。問題來了：WebAPI 收到 <code>en-US</code>，是每次都跑去 Translation API 問「這些英文是什麼」嗎？</p>
-<p>如果每次開菜單都得打電話問總公司，櫃檯大概會先崩潰。LiveBuy 現在的做法比較像<strong>開店前先把各語系菜單印好，放進每家店裡</strong>：建置時取得翻譯、打進 Docker image；執行時讀 image 帶著的本機檔案。</p>
-<p>實際流程從 Docker 的 <code>buildTranslation</code> 階段開始。<code>translation.cake</code> 的 <code>Init Translation</code> 先向 Translation API 查模組清單；若查不到，就沿用 <code>translation_config.json</code> 原本的 <code>Modules</code>。這份設定也列出要產生的 <code>Locales</code>。接著 <code>translations-autogen</code> 產生 <code>i18n/</code> 翻譯檔與 <code>AutoGenerated/</code> 程式碼；<code>Common.Translations.csproj</code> 把 <code>i18n/**</code> 複製進發佈輸出，最後跟著 image 一起到 Pod。Release 建置另有同步 PP／Prod 翻譯內容的步驟。</p>
-<p>Pod 啟動後，後端若只要一句文字，自動產生的類別依 <code>CurrentUICulture</code> 和 key 取值。前端若要一整個模組，<code>TranslationService</code> 透過 client 的 <code>GetManifest()</code>、<code>GetTranslation()</code> 取得鍵值對。依目前 <code>Nine1.Translation.Client</code> 的實作，這些文字來自本機檔案與快取。</p>
-<p>看到 <code>RegisterTranslationsClient</code>，可能會想：「喔，所以啟動時又下載一次翻譯？」名字真的很容易讓人這樣想。但它做的是把讀取翻譯的 client 接進程式：</p>
-<ul>
-<li><code>builder.Services.RegisterTranslationsClient(configuration)</code> 設定 DI、檔案儲存與快取，啟動時也會向 Translation API 查一次模組<strong>名稱</strong>。</li>
-<li><code>app.Services.RegisterTranslationsClient()</code> 把 DI 裡的 client 放進 <code>TranslationsClientLocator</code>，讓自動產生的靜態類別找得到它。</li>
-</ul>
-<p>這兩個呼叫在 runtime 都沒有執行 <code>Fetch()</code>。所以這裡有件事讓我覺得很像「看了新目錄，卻還在讀舊書」：啟動時可能知道有哪些模組，卻沒有因此拿到新版的翻譯<strong>文字</strong>。真正上桌的，仍是 image 裡那一版。</p></div><div class="tab-item-content" id="live-buy-web-api-6"><p>翻譯跟著 image 走，看起來很乾脆。可是今天翻譯平台新增一筆英文文案，線上的直播後台會不會立刻變英文？</p>
-<p>不會。菜單已經印好送到每家店，總公司後來改了菜名，店裡手上那張紙不會自己長出新字。LiveBuy 目前也是這樣：新翻譯要進線上的 Pod，得重新建置、部署含有新翻譯檔的 image。K8s 拉的是 image；S3 的內容變了，已經打包好的檔案不會跟著改。</p>
-<p>那開一支 <code>Fetch API</code>，需要時按一下更新，不就好了？這個想法第一眼很誘人，想像線上有 A、B、C 三個 Pod 就知道麻煩在哪。請求只打到 A，A 的本機檔案變新；下一個使用者卻被分到 B，看到的還是舊字。再下一個到 C，又是另一張舊菜單。翻譯內容變成抽籤，A 一重啟還會從原本的 image 版本開始。</p>
-<p>前面那個「啟動時查模組名稱」也解不了這件事。它可能查到建置後新增的模組，image 裡卻沒有對應翻譯檔。知道書名，不等於書已經在架上。</p>
-<p>還有，<strong>新增一句翻譯</strong>和<strong>開放一種新語系</strong>不是同一級的事。假設要加入 <code>vi-VN</code>，翻譯平台有越南文還不夠：建置用的 <code>translation_config.json</code>、環境的 <code>Locales</code>、前端 <code>SUPPORTED_LOCALES</code>，以及後端驗證用的 <code>LangCodes</code> 都要對齊。少一處，就可能出現「選得到越南文，卻拿不到文字」，甚至一開始就被拒絕。</p>
-<p>所以以目前設計來說，我會把「模組、語系、翻譯文字」當成同一版內容，一起建置、一起發布。這是從現有鏈路推得的方向，<strong>不是 LiveBuy 已經完成的改動</strong>。若未來真的希望翻譯不用重建 image 就生效，還得設計讓每個 Pod 都取得同一版本內容的更新方式；加一個按鈕，還不足以讓三家店的菜單同步。</p></div></div><div class="tab-to-top"><button type="button" aria-label="scroll to top"><i class="fas fa-arrow-up"></i></button></div></div>
-</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>Author: </span><span class="post-copyright-info"><a href="https://allenlin000.github.io.git">Allen</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>Link: </span><span class="post-copyright-info"><a href="https://allenlin000.github.io.git/2026/12/07/Language-live-buy-web-api/">https://allenlin000.github.io.git/2026/12/07/Language-live-buy-web-api/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>Copyright Notice: </span><span class="post-copyright-info">All articles in this blog are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless stating additionally.</span></div></div><div class="tag_share"><div class="post-meta__tag-list"></div><div class="post_share"><div class="social-share" data-image="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/shoppingcart/payment-availible-landing.png" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><div class="prev-post pull-left"><a href="/2026/12/07/Language-live-buy-web-api-pure/" title="LiveBuy 直播後台的多語系怎麼設計？"><img class="cover" src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/shoppingcart/payment-availible-landing.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="pagination-info"><div class="label">Previous</div><div class="prev_info">LiveBuy 直播後台的多語系怎麼設計？</div></div></a></div><div class="next-post pull-right"><a href="/2027/03/16/DeepType-AI-Thinking-Hallucination/" title="Hallucination"><img class="cover" src="https://raw.githubusercontent.com/CHI-KEKE/pics/refs/heads/main/AI/landing.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="pagination-info"><div class="label">Next</div><div class="next_info">Hallucination</div></div></a></div></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="https://i.imgur.com/q4xr50n.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">Allen</div><div class="author-info__description"></div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">295</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">57</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">42</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/CHI-KEKE"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="https://github.com/CHI-KEKE" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:chilly37647@gmail.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">世界上總會有一些溫暖的小角落</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>Contents</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E3%80%8C%E4%BD%BF%E7%94%A8%E8%80%85%E5%81%8F%E5%A5%BD%E3%80%8D%E5%BE%9E%E5%93%AA%E8%A3%A1%E6%9F%A5%EF%BC%9F"><span class="toc-text">「使用者偏好」從哪裡查？</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Post</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2027/03/16/DeepType-AI-Thinking-Hallucination/" title="Hallucination"><img src="https://raw.githubusercontent.com/CHI-KEKE/pics/refs/heads/main/AI/landing.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Hallucination"/></a><div class="content"><a class="title" href="/2027/03/16/DeepType-AI-Thinking-Hallucination/" title="Hallucination">Hallucination</a><time datetime="2027-03-16T03:10:11.000Z" title="Created 2027-03-16 11:10:11">2027-03-16</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/07/Language-live-buy-web-api/" title="LiveBuy 直播後台的多語系怎麼設計？"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/shoppingcart/payment-availible-landing.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="LiveBuy 直播後台的多語系怎麼設計？"/></a><div class="content"><a class="title" href="/2026/12/07/Language-live-buy-web-api/" title="LiveBuy 直播後台的多語系怎麼設計？">LiveBuy 直播後台的多語系怎麼設計？</a><time datetime="2026-12-07T06:30:00.000Z" title="Created 2026-12-07 14:30:00">2026-12-07</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/07/Language-live-buy-web-api-pure/" title="LiveBuy 直播後台的多語系怎麼設計？"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/shoppingcart/payment-availible-landing.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="LiveBuy 直播後台的多語系怎麼設計？"/></a><div class="content"><a class="title" href="/2026/12/07/Language-live-buy-web-api-pure/" title="LiveBuy 直播後台的多語系怎麼設計？">LiveBuy 直播後台的多語系怎麼設計？</a><time datetime="2026-12-07T06:30:00.000Z" title="Created 2026-12-07 14:30:00">2026-12-07</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/27/PromotionReward-%E7%AD%89%E7%B4%9A%E8%A8%88%E7%AE%97%E4%BA%8B%E4%BB%B6/" title="等級計算事件"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/promotion/promotionreward.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="等級計算事件"/></a><div class="content"><a class="title" href="/2026/11/27/PromotionReward-%E7%AD%89%E7%B4%9A%E8%A8%88%E7%AE%97%E4%BA%8B%E4%BB%B6/" title="等級計算事件">等級計算事件</a><time datetime="2026-11-27T09:09:00.000Z" title="Created 2026-11-27 17:09:00">2026-11-27</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/15/PromotionReward-%E6%AD%A3%E5%BC%8F%E7%B5%A6%E5%88%B8%E5%9B%9E%E9%A5%8B%E8%A8%AD%E8%A8%88/" title="正式給券回饋設計"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/promotion/promotionreward.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="正式給券回饋設計"/></a><div class="content"><a class="title" href="/2026/11/15/PromotionReward-%E6%AD%A3%E5%BC%8F%E7%B5%A6%E5%88%B8%E5%9B%9E%E9%A5%8B%E8%A8%AD%E8%A8%88/" title="正式給券回饋設計">正式給券回饋設計</a><time datetime="2026-11-15T06:55:00.000Z" title="Created 2026-11-15 14:55:00">2026-11-15</time></div></div></div></div></div></div></main><footer id="footer" style="background-image: url('https://i.imgur.com/yZlXwed.png')"><div id="footer-wrap"><div class="copyright">&copy;2024 - 2026 By Allen</div><div class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div><div class="footer_custom_text">What you'll find out there is boundless freedom !</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="Read Mode"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="Toggle Between Light And Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Setting"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table Of Contents"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="Back To Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=4.13.0"></script><script src="/js/main.js?v=4.13.0"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"><script>(() => {
+
+
+<p><strong>登入頁與錯誤頁的分流</strong></p>
+<div class="lb-diagram">
+<pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#fff5e7", "primaryBorderColor": "#a67551", "primaryTextColor": "#44362f", "lineColor": "#9b765c", "secondaryColor": "#f2dfc8", "tertiaryColor": "#fffaf3", "background": "#fffaf3", "actorBkg": "#f2dfc8", "actorBorder": "#a67551", "actorTextColor": "#44362f", "signalColor": "#80583f", "signalTextColor": "#44362f", "fontFamily": "Noto Sans TC, sans-serif", "fontSize": "15px"}}}%%
+flowchart TD
+    entry["進入站台"] --> auth{"checkAuth"}
+    auth -- "已登入" --> protected["受保護頁面：current-locale"]
+    auth -- "尚未登入" --> oidc["嘗試 OIDC 登入"]
+    auth -- "呼叫錯誤" --> error["/no-permission"]
+    error --> locale["公開環境設定：defaultLocale"]
+    locale --> texts["client-modules/zh-HK：AllowAnonymous"]
+    classDef source fill:#fffaf3,stroke:#ad8569,color:#44362f,stroke-width:1.5px
+    classDef public fill:#e9c99d,stroke:#966842,color:#44362f,stroke-width:2px
+    classDef warn fill:#f7e1d8,stroke:#bb7b68,color:#543d34,stroke-width:1.5px
+    class entry,auth,protected,oidc source
+    class locale,texts public
+    class error warn</pre>
+</div>
+
+<p>這就是 <code>client-modules/{locale}</code> 標上 <code>[AllowAnonymous]</code> 的原因，它得讓還沒有登入身分的人也拿得到「無權限」那幾個字。這個公開入口拿的是<strong>指定模組的翻譯文字</strong>，有權限頁面用來取得個人偏好結果的 <code>current-locale</code>，仍然需要身分</p>
+<p>不過，匿名一樣會經過 <code>TranslationsMiddleware</code>，請求還是會經過它，只是沒有 SSO 使用者資料，無從查 DynamoDB 偏好，Middleware 會看有效的 Query、Cookie，最後才用環境預設。至於這支翻譯 API 真正回傳哪一種文字，這裡已經由 URL 的 <code>zh-HK</code> 指定了。Middleware 設定 Request 的 Culture，和 URL 指定要拿哪個 locale 的文字，是兩個動作</p></div><div class="tab-item-content" id="live-buy-web-api-5"><p>現在我們已經設計好決定這次語系的機制以及怎麼取得相關模組了，接下來是，翻譯資料本身要從哪裡取得?我們要存在哪裡?</p>
+<p>這個專案流程是從 Branch code 打包一個 image 上傳到 AM 後 Deploy 階段拉下來佈署到 k8s 上，我們可以選擇都讓他動態的打 API 從外部呼叫資料，又或者連翻譯資料一開始就先打包好放在 image 中與程式碼同進同出</p>
+<p>實際流程從 Docker 的 <code>buildTranslation</code> 階段開始…</p>
+<ol>
+<li><code>translation.cake</code> 的 <code>Init Translation</code> 先向 Translation API 查模組清單，若查不到，就沿用 <code>translation_config.json</code> 原本的 <code>Modules</code>。這份設定也列出要產生的 <code>Locales</code></li>
+<li>接著 <code>translations-autogen</code> 產生 <code>i18n/</code> 裡面有 json 翻譯檔與 <code>AutoGenerated/</code> 也就是程式使用的靜態程式碼檔案</li>
+<li><code>Common.Translations.csproj</code> 把 <code>i18n/**</code> 複製進發佈輸出</li>
+<li>最後跟著 image 一起到 Pod，Release 建置另有同步 PP／Prod 翻譯內容的步驟</li>
+<li>Pod 啟動後，後端若只要一句文字，自動產生的類別依 <code>CurrentUICulture</code> 和 key 取值，前端若要一整個模組，<code>TranslationService</code> 透過 client 的 <code>GetManifest()</code>、<code>GetTranslation()</code> 取得鍵值對。依目前 <code>Nine1.Translation.Client</code> 的實作，這些文字來自本機檔案與快取</li>
+</ol>
+<p><strong>建置時，翻譯如何進入 image</strong></p>
+<div class="lb-diagram">
+<pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#fff5e7", "primaryBorderColor": "#a67551", "primaryTextColor": "#44362f", "lineColor": "#9b765c", "secondaryColor": "#f2dfc8", "tertiaryColor": "#fffaf3", "background": "#fffaf3", "actorBkg": "#f2dfc8", "actorBorder": "#a67551", "actorTextColor": "#44362f", "signalColor": "#80583f", "signalTextColor": "#44362f", "fontFamily": "Noto Sans TC, sans-serif", "fontSize": "15px"}}}%%
+flowchart TD
+    api["Translation API：模組清單"] --> init["translation.cake：Init Translation"]
+    config["translation_config.json：Modules、Locales"] -. "查詢失敗時沿用 Modules" .-> init
+    init --> autogen["translations-autogen：取得翻譯並產生檔案"]
+    autogen --> json["i18n/ JSON 翻譯檔"]
+    autogen --> cs["AutoGenerated/ 靜態類別"]
+    json --> image["Docker image"]
+    cs --> image
+    image --> pod["Pod：本機檔案與快取"]
+    classDef source fill:#fffaf3,stroke:#ad8569,color:#44362f,stroke-width:1.5px
+    classDef focus fill:#e9c99d,stroke:#966842,color:#44362f,stroke-width:2px
+    class api,config,init,autogen,json,cs,pod source
+    class image focus</pre>
+</div>
+
+<h2 id="讀取翻譯的-client-如何接進程式"><a href="#讀取翻譯的-client-如何接進程式" class="headerlink" title="讀取翻譯的 client 如何接進程式"></a>讀取翻譯的 client 如何接進程式</h2><ul>
+<li><code>builder.Services.RegisterTranslationsClient(configuration)</code> 設定 DI、檔案儲存與快取，啟動時也會向 Translation API 查一次模組<strong>名稱</strong></li>
+<li><code>app.Services.RegisterTranslationsClient()</code> 把 DI 裡的 client 放進 <code>TranslationsClientLocator</code>，讓自動產生的靜態類別找得到它</li>
+</ul></div><div class="tab-item-content" id="live-buy-web-api-6"><p>翻譯跟在 image 身邊，可是假如我臨時在遠端的翻譯平台新增一筆英文文案，線上的直播後台是不是可以立刻拿到這筆翻譯資料來用？</p>
+<p>打妹！</p>
+<p>新翻譯要進線上的 Pod，需要重新建置、部署含有新翻譯檔的 image。K8s 拉的是 image，也就是說 S3 的內容變了，已經打包好的檔案不會跟著改</p>
+<h2 id="開一支-Fetch-API-呢？"><a href="#開一支-Fetch-API-呢？" class="headerlink" title="開一支 Fetch API 呢？"></a>開一支 <code>Fetch API</code> 呢？</h2><p>打妹！</p>
+<p>這個做法無法達成目的的原因在於，假設線上有 A、B、C 三個 Pod，請求只打到 A，A 的本機檔案變新，下一個使用者卻被分到 B，看到的還是舊字。再下一個到 C，又是另一張舊菜單。翻譯內容變成抽籤，A 一重啟還會從原本的 image 版本開始</p>
+<p><strong>同一個 image、三個 Pod 的版本落差</strong></p>
+<div class="lb-diagram">
+<pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#fff5e7", "primaryBorderColor": "#a67551", "primaryTextColor": "#44362f", "lineColor": "#9b765c", "secondaryColor": "#f2dfc8", "tertiaryColor": "#fffaf3", "background": "#fffaf3", "actorBkg": "#f2dfc8", "actorBorder": "#a67551", "actorTextColor": "#44362f", "signalColor": "#80583f", "signalTextColor": "#44362f", "fontFamily": "Noto Sans TC, sans-serif", "fontSize": "15px"}}}%%
+flowchart TD
+    image["既有 image：舊翻譯"] --> a["Pod A"]
+    image --> b["Pod B"]
+    image --> c["Pod C"]
+    fetch["臨時 Fetch 請求"] -. "只命中 A" .-> a
+    a --> newer["新翻譯"]
+    b --> older["舊翻譯"]
+    c --> older
+    classDef source fill:#fffaf3,stroke:#ad8569,color:#44362f,stroke-width:1.5px
+    classDef focus fill:#e9c99d,stroke:#966842,color:#44362f,stroke-width:2px
+    classDef stale fill:#ede8e1,stroke:#a99d92,color:#594d45,stroke-width:1.5px
+    class image,a,b,c,fetch source
+    class newer focus
+    class older stale</pre>
+</div>
+
+<p>這也是目前多語系設計上的缺點</p></div></div><div class="tab-to-top"><button type="button" aria-label="scroll to top"><i class="fas fa-arrow-up"></i></button></div></div>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>Author: </span><span class="post-copyright-info"><a href="https://allenlin000.github.io.git">Allen</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>Link: </span><span class="post-copyright-info"><a href="https://allenlin000.github.io.git/2026/12/07/Language-live-buy-web-api/">https://allenlin000.github.io.git/2026/12/07/Language-live-buy-web-api/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>Copyright Notice: </span><span class="post-copyright-info">All articles in this blog are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless stating additionally.</span></div></div><div class="tag_share"><div class="post-meta__tag-list"></div><div class="post_share"><div class="social-share" data-image="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/language/landing.png" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><div class="prev-post pull-left"><a href="/2026/11/27/PromotionReward-%E7%AD%89%E7%B4%9A%E8%A8%88%E7%AE%97%E4%BA%8B%E4%BB%B6/" title="等級計算事件"><img class="cover" src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/promotion/promotionreward.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="pagination-info"><div class="label">Previous</div><div class="prev_info">等級計算事件</div></div></a></div><div class="next-post pull-right"><a href="/2027/03/16/DeepType-AI-Thinking-Hallucination/" title="Hallucination"><img class="cover" src="https://raw.githubusercontent.com/CHI-KEKE/pics/refs/heads/main/AI/landing.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="pagination-info"><div class="label">Next</div><div class="next_info">Hallucination</div></div></a></div></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="https://i.imgur.com/q4xr50n.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">Allen</div><div class="author-info__description"></div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">294</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">57</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">42</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/CHI-KEKE"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="https://github.com/CHI-KEKE" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:chilly37647@gmail.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">世界上總會有一些溫暖的小角落</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>Contents</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E3%80%8C%E4%BD%BF%E7%94%A8%E8%80%85%E5%81%8F%E5%A5%BD%E3%80%8D%E5%BE%9E%E5%93%AA%E8%A3%A1%E6%9F%A5%EF%BC%9F"><span class="toc-text">「使用者偏好」從哪裡查？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%AE%80%E5%8F%96%E7%BF%BB%E8%AD%AF%E7%9A%84-client-%E5%A6%82%E4%BD%95%E6%8E%A5%E9%80%B2%E7%A8%8B%E5%BC%8F"><span class="toc-text">讀取翻譯的 client 如何接進程式</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%96%8B%E4%B8%80%E6%94%AF-Fetch-API-%E5%91%A2%EF%BC%9F"><span class="toc-text">開一支 Fetch API 呢？</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Post</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2027/03/16/DeepType-AI-Thinking-Hallucination/" title="Hallucination"><img src="https://raw.githubusercontent.com/CHI-KEKE/pics/refs/heads/main/AI/landing.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Hallucination"/></a><div class="content"><a class="title" href="/2027/03/16/DeepType-AI-Thinking-Hallucination/" title="Hallucination">Hallucination</a><time datetime="2027-03-16T03:10:11.000Z" title="Created 2027-03-16 11:10:11">2027-03-16</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/07/Language-live-buy-web-api/" title="LiveBuy 直播後台的多語系怎麼設計？"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/language/landing.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="LiveBuy 直播後台的多語系怎麼設計？"/></a><div class="content"><a class="title" href="/2026/12/07/Language-live-buy-web-api/" title="LiveBuy 直播後台的多語系怎麼設計？">LiveBuy 直播後台的多語系怎麼設計？</a><time datetime="2026-12-07T06:30:00.000Z" title="Created 2026-12-07 14:30:00">2026-12-07</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/27/PromotionReward-%E7%AD%89%E7%B4%9A%E8%A8%88%E7%AE%97%E4%BA%8B%E4%BB%B6/" title="等級計算事件"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/promotion/promotionreward.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="等級計算事件"/></a><div class="content"><a class="title" href="/2026/11/27/PromotionReward-%E7%AD%89%E7%B4%9A%E8%A8%88%E7%AE%97%E4%BA%8B%E4%BB%B6/" title="等級計算事件">等級計算事件</a><time datetime="2026-11-27T09:09:00.000Z" title="Created 2026-11-27 17:09:00">2026-11-27</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/15/PromotionReward-%E6%AD%A3%E5%BC%8F%E7%B5%A6%E5%88%B8%E5%9B%9E%E9%A5%8B%E8%A8%AD%E8%A8%88/" title="正式給券回饋設計"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/promotion/promotionreward.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="正式給券回饋設計"/></a><div class="content"><a class="title" href="/2026/11/15/PromotionReward-%E6%AD%A3%E5%BC%8F%E7%B5%A6%E5%88%B8%E5%9B%9E%E9%A5%8B%E8%A8%AD%E8%A8%88/" title="正式給券回饋設計">正式給券回饋設計</a><time datetime="2026-11-15T06:55:00.000Z" title="Created 2026-11-15 14:55:00">2026-11-15</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/09/Shopping-Cart-uniquekey-design/" title="uniquekey 設計"><img src="https://i.imgur.com/f2eWUWv.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="uniquekey 設計"/></a><div class="content"><a class="title" href="/2026/11/09/Shopping-Cart-uniquekey-design/" title="uniquekey 設計">uniquekey 設計</a><time datetime="2026-11-09T09:52:00.000Z" title="Created 2026-11-09 17:52:00">2026-11-09</time></div></div></div></div></div></div></main><footer id="footer" style="background-image: url('https://i.imgur.com/yZlXwed.png')"><div id="footer-wrap"><div class="copyright">&copy;2024 - 2026 By Allen</div><div class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div><div class="footer_custom_text">What you'll find out there is boundless freedom !</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="Read Mode"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="Toggle Between Light And Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Setting"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table Of Contents"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="Back To Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=4.13.0"></script><script src="/js/main.js?v=4.13.0"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"><script>(() => {
   const $mermaid = document.querySelectorAll('#article-container .mermaid-wrap, #article-container pre.mermaid')
   if ($mermaid.length === 0) return
   const mermaidItems = Array.from($mermaid).map((item, index) => ({
