@@ -1,13 +1,13 @@
-<!DOCTYPE html><html lang="zh" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>2C2P-Refund | 平屋慢生活</title><meta name="author" content="Allen"><meta name="copyright" content="Allen"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="ffffff"><meta name="description" content="問題總覽完整鏈路解析Grouping 與 Finish 兩階段案例時間軸改善設計方案 .medchart-wrap { display: flex; flex-direction: column; gap: 28px; margin: 24px 0; } .medchart {   background: #fbfaf6;   border: 1px solid #c9c3ae;   border">
+<!DOCTYPE html><html lang="zh" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>2C2P-Refund | 平屋慢生活</title><meta name="author" content="Allen"><meta name="copyright" content="Allen"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="ffffff"><meta name="description" content="問題總覽病歷一：餘額不足病歷二：查詢逾時完整鏈路解析Grouping 與 Finish 兩階段方案一：退款結果核對方案二：查詢重試與隔離方案三：監控與通知 .medchart-wrap { display: flex; flex-direction: column; gap: 28px; margin: 24px 0; } .medchart {   background: #fbfaf6;">
 <meta property="og:type" content="article">
 <meta property="og:title" content="2C2P-Refund">
 <meta property="og:url" content="https://allenlin000.github.io.git/2026/07/02/DeepType-Payment-2C2P-Refund/">
 <meta property="og:site_name" content="平屋慢生活">
-<meta property="og:description" content="問題總覽完整鏈路解析Grouping 與 Finish 兩階段案例時間軸改善設計方案 .medchart-wrap { display: flex; flex-direction: column; gap: 28px; margin: 24px 0; } .medchart {   background: #fbfaf6;   border: 1px solid #c9c3ae;   border">
+<meta property="og:description" content="問題總覽病歷一：餘額不足病歷二：查詢逾時完整鏈路解析Grouping 與 Finish 兩階段方案一：退款結果核對方案二：查詢重試與隔離方案三：監控與通知 .medchart-wrap { display: flex; flex-direction: column; gap: 28px; margin: 24px 0; } .medchart {   background: #fbfaf6;">
 <meta property="og:locale">
 <meta property="og:image" content="https://raw.githubusercontent.com/CHI-KEKE/Payment/refs/heads/master/pics/2c2p/2C2P.png">
 <meta property="article:published_time" content="2026-07-02T10:19:00.000Z">
-<meta property="article:modified_time" content="2026-07-11T01:27:58.115Z">
+<meta property="article:modified_time" content="2026-12-16T09:01:15.557Z">
 <meta property="article:author" content="Allen">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://raw.githubusercontent.com/CHI-KEKE/Payment/refs/heads/master/pics/2c2p/2C2P.png"><link rel="shortcut icon" href="/img/kiwibird.png"><link rel="canonical" href="https://allenlin000.github.io.git/2026/07/02/DeepType-Payment-2C2P-Refund/"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=4.13.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
@@ -55,7 +55,7 @@
   isHome: false,
   isHighlightShrink: false,
   isToc: true,
-  postUpdate: '2026-07-11 09:27:58'
+  postUpdate: '2026-12-16 17:01:15'
 }</script><script>(win=>{
       win.saveToLocal = {
         set: (key, value, ttl) => {
@@ -152,7 +152,7 @@
         }
       }
       detectApple()
-    })(window)</script><meta name="generator" content="Hexo 7.2.0"></head><body><div id="web_bg"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="https://i.imgur.com/q4xr50n.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">293</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">57</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">42</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> Music</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> Movie</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url('https://raw.githubusercontent.com/CHI-KEKE/Payment/refs/heads/master/pics/2c2p/2C2P.png')"><nav id="nav"><span id="blog-info"><a href="/" title="平屋慢生活"><span class="site-name">平屋慢生活</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> Music</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> Movie</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">2C2P-Refund</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2026-07-02T10:19:00.000Z" title="Created 2026-07-02 18:19:00">2026-07-02</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-07-11T01:27:58.115Z" title="Updated 2026-07-11 09:27:58">2026-07-11</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Payment/">Payment</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="2C2P-Refund"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><div class="tabs" id="2c2p-refund"><ul class="nav-tabs"><button type="button" class="tab  active" data-href="2c2p-refund-1">問題總覽</button><button type="button" class="tab " data-href="2c2p-refund-2">完整鏈路解析</button><button type="button" class="tab " data-href="2c2p-refund-3">Grouping 與 Finish 兩階段</button><button type="button" class="tab " data-href="2c2p-refund-4">案例時間軸</button><button type="button" class="tab " data-href="2c2p-refund-5">改善設計方案</button></ul><div class="tab-contents"><div class="tab-item-content active" id="2c2p-refund-1"><style>
+    })(window)</script><meta name="generator" content="Hexo 7.2.0"></head><body><div id="web_bg"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="https://i.imgur.com/q4xr50n.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">294</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">57</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">42</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> Music</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> Movie</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url('https://raw.githubusercontent.com/CHI-KEKE/Payment/refs/heads/master/pics/2c2p/2C2P.png')"><nav id="nav"><span id="blog-info"><a href="/" title="平屋慢生活"><span class="site-name">平屋慢生活</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> Music</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> Movie</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">2C2P-Refund</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2026-07-02T10:19:00.000Z" title="Created 2026-07-02 18:19:00">2026-07-02</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-12-16T09:01:15.557Z" title="Updated 2026-12-16 17:01:15">2026-12-16</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Payment/">Payment</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="2C2P-Refund"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><div class="tabs" id="refund-2c2p"><ul class="nav-tabs"><button type="button" class="tab  active" data-href="refund-2c2p-1">問題總覽</button><button type="button" class="tab " data-href="refund-2c2p-2">病歷一：餘額不足</button><button type="button" class="tab " data-href="refund-2c2p-3">病歷二：查詢逾時</button><button type="button" class="tab " data-href="refund-2c2p-4">完整鏈路解析</button><button type="button" class="tab " data-href="refund-2c2p-5">Grouping 與 Finish 兩階段</button><button type="button" class="tab " data-href="refund-2c2p-6">方案一：退款結果核對</button><button type="button" class="tab " data-href="refund-2c2p-7">方案二：查詢重試與隔離</button><button type="button" class="tab " data-href="refund-2c2p-8">方案三：監控與通知</button></ul><div class="tab-contents"><div class="tab-item-content active" id="refund-2c2p-1"><style>
 .medchart-wrap { display: flex; flex-direction: column; gap: 28px; margin: 24px 0; }
 .medchart {
   background: #fbfaf6;
@@ -324,12 +324,42 @@
 .flow-table-wrap td { padding: 9px 12px; border-top: 1px solid #e3ddc9; vertical-align: top; color: #2b2b2b; }
 .flow-table-wrap tr:nth-child(even) td { background: #f7f5ec; }
 .flow-table-wrap td code, .flow-table-wrap th code { background: #eef0eb; padding: 1px 6px; border-radius: 3px; color: #a3441e; font-size: 0.85em; }
+
+/* 總覽用分岔圖，以及跨排程重試路徑 */
+.incident-map { margin: 22px 0 30px; padding: 22px; background: #fbfaf6; border: 1px solid #c9c3ae; border-radius: 4px; color: #2b2b2b; }
+.incident-map .map-source { width: max-content; max-width: 100%; margin: 0 auto; padding: 10px 20px; background: #2f4f4f; color: #fff; border-radius: 3px; text-align: center; font-weight: 700; }
+.incident-map .map-stem { width: 2px; height: 24px; background: #3d6b66; margin: 0 auto; }
+.incident-map .map-branches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; border-top: 2px solid #3d6b66; padding-top: 20px; }
+.incident-map .map-branch { padding: 16px; border: 1px solid #d8d3c2; border-top: 4px solid #b8860b; background: #fff; line-height: 1.7; }
+.incident-map .map-branch.danger { border-top-color: #a3441e; }
+.incident-map .map-branch strong { display: block; color: #2f4f4f; margin-bottom: 8px; }
+.incident-map .map-arrow { color: #8a8272; font-weight: 700; margin: 5px 0; }
+.incident-map .map-result { color: #7a2e1f; font-weight: 700; }
+.retry-map { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 20px 0; }
+.retry-map .retry-path { padding: 16px; background: #fbfaf6; border: 1px solid #c9c3ae; border-top: 4px solid #3d6b66; color: #2b2b2b; line-height: 1.8; }
+.retry-map .retry-path.warn { border-top-color: #b8860b; }
+.retry-map .retry-path strong { display: block; color: #2f4f4f; }
+.retry-map .retry-step { display: block; padding: 7px 0; border-bottom: 1px dashed #d8d3c2; }
+.retry-map .retry-step:last-child { border-bottom: none; }
+.retry-map .retry-step::before { content: '↓'; color: #a3441e; margin-right: 8px; }
+.retry-map .retry-step:first-of-type::before { content: '●'; }
+.plan-intro { margin: 16px 0 22px; padding: 14px 18px; border-left: 4px solid #3d6b66; background: #f2efe4; color: #2f4f4f; line-height: 1.7; }
+.plan-diagram { margin: 22px 0 30px; }
+.plan-card .plan-body { line-height: 1.9; }
+.flow-table-wrap { display: inline-block; max-width: 100%; overflow-x: auto; }
+.flow-table-wrap table { width: auto; max-width: 100%; }
+@media (max-width: 700px) { .incident-map .map-branches, .retry-map { grid-template-columns: 1fr; } .flow-banner { align-items: flex-start; } }
 </style>
 
-<p>2C2P 的退款流程遇到兩種會「卡住」的狀況：一種是<strong>商家錢包餘額不夠</strong>，系統只會無限空轉、不會停下來也不會通知任何人；另一種是<strong>資料庫查詢逾時</strong>，導致整批退款請求直接失敗中止，需要人力介入才能恢復。下面用「病歷表」的方式，把兩筆真實訂單的發病經過整理出來。</p>
-<div class="medchart-wrap">
-
-<div class="medchart">
+<p>2C2P 的退款流程遇到兩種會「卡住」的狀況：一種是<strong>商家錢包餘額不夠</strong>，Finish Task 重試時可能反覆送出退款，沒有重試則停在原狀態，也不會主動通知；另一種是<strong>資料庫查詢逾時</strong>，導致整批退款請求直接失敗中止，需要人力介入才能恢復。各自的病程與時間軸放在後面兩張病歷。</p>
+<div class="incident-map" role="img" aria-label="退款流程分成兩個事故分支：商戶餘額不足讓退款保持 Processing；資料庫查詢逾時讓 Finish Task 中止、退款單停在原狀態。">
+<div class="map-source">2C2P 退款流程遇到兩個卡點</div>
+<div class="map-stem"></div>
+<div class="map-branches">
+<div class="map-branch"><strong>① 商戶餘額不足</strong>退款查詢成功，送出退款時收到 46。<div class="map-arrow">↓</div><div class="map-result">維持 Processing，等待後續處理</div></div>
+<div class="map-branch danger"><strong>② 資料庫查詢逾時</strong>Finish Task 在讀取付款資料時就失敗。<div class="map-arrow">↓</div><div class="map-result">整批尚未處理，狀態停在原處</div></div>
+</div>
+</div></div><div class="tab-item-content" id="refund-2c2p-2"><div class="medchart">
   <div class="medchart-top">
     <div class="medchart-cross"></div>
     <div class="medchart-title">退款流程病歷紀錄 01<small>REFUND INCIDENT CHART</small></div>
@@ -356,8 +386,8 @@
       <ol>
         <li>RefundQuery 回應 <code>00,Success</code> 且 <code>status=S</code>（已 Settled），判定「可退款」</li>
         <li>呼叫 Refund，2C2P 回應 <code>46 餘額不足</code></li>
-        <li>狀態寫回 <code>RefundRequestProcessing</code>，永遠不會進入重試上限判斷</li>
-        <li>每一輪排程都重新呼叫一次 RefundQuery + Refund，持續打向 2C2P，直到商戶餘額被人工補足</li>
+        <li>狀態寫回 <code>RefundRequestProcessing</code>，不會進入原本只檢查 Fail 的重試上限判斷</li>
+        <li>每次 Finish Task 被重試或人工 redo，才會重新呼叫 RefundQuery + Refund；若沒有重新觸發，退款單會停在 Processing</li>
         <li>下一輪 RefundQuery 顯示已退款成功，工程師手動 redo 後狀態才轉 Finish 並回壓大表</li>
       </ol>
     </div>
@@ -366,7 +396,52 @@
   <div class="medchart-stamp">診斷 DX：46 追加主動通知商戶餘額不足的機制</div>
 </div>
 
-<div class="medchart">
+
+<h2 id="案例一時間軸：TG240229L00048（餘額不足）"><a href="#案例一時間軸：TG240229L00048（餘額不足）" class="headerlink" title="案例一時間軸：TG240229L00048（餘額不足）"></a>案例一時間軸：TG240229L00048（餘額不足）</h2><div class="case-timeline">
+
+<div class="tl-event">
+  <div class="tl-card">
+    <div class="tl-head"><span class="tl-step">STEP 6</span><span class="tl-title">IsRefund 內 RefundQuery</span></div>
+    <div class="tl-desc">回應 <code>00,Success</code>，<code>status=S</code>，判定可退款 <strong>True</strong></div>
+  </div>
+</div>
+
+<div class="tl-event warn">
+  <div class="tl-card">
+    <div class="tl-head"><span class="tl-step">STEP 7</span><span class="tl-title">呼叫 Refund</span></div>
+    <div class="tl-desc">2C2P 回應 <code>46,Insufficient funds</code>，映射為 <code>RefundPending</code></div>
+  </div>
+</div>
+
+<div class="tl-event warn">
+  <div class="tl-card">
+    <div class="tl-head"><span class="tl-step">STEP 9</span><span class="tl-title">狀態回壓</span></div>
+    <div class="tl-desc"><code>GetRefundRequestStatus</code> 將 <code>RefundPending</code> 對應為 <code>RefundRequestProcessing</code></div>
+  </div>
+</div>
+
+<div class="tl-event danger">
+  <div class="tl-card">
+    <div class="tl-head"><span class="tl-step">STEP 10</span><span class="tl-title">重試上限不生效</span></div>
+    <div class="tl-desc"><code>originalStatus</code> 是 <code>Processing</code> 而非 <code>Fail</code>，無次數/天數上限</div>
+  </div>
+</div>
+
+<div class="tl-event danger">
+  <div class="tl-card">
+    <div class="tl-head"><span class="tl-title">Finish Task 重新觸發</span></div>
+    <div class="tl-desc"><code>IsContinue</code> 判斷為 <code>true</code>，不跳過，重打一次 RefundQuery + Refund，每次重新觸發都會再試一次</div>
+  </div>
+</div>
+
+<div class="tl-event done">
+  <div class="tl-card">
+    <div class="tl-head"><span class="tl-title">商戶餘額補足</span></div>
+    <div class="tl-desc">Refund 成功，狀態轉 <code>Finish</code>，工程師手動 redo 加速回壓大表</div>
+  </div>
+</div>
+
+</div></div><div class="tab-item-content" id="refund-2c2p-3"><div class="medchart">
   <div class="medchart-top">
     <div class="medchart-cross"></div>
     <div class="medchart-title">退款流程病歷紀錄 02<small>REFUND INCIDENT CHART</small></div>
@@ -405,296 +480,6 @@
   <div class="medchart-stamp">診斷 DX：查詢無 Retry 保護，且未核對 Status/RefundList</div>
 </div>
 
-</div></div><div class="tab-item-content" id="2c2p-refund-2"><p>這一段把 <code>PaymentMiddleWareRefundRequestService</code> 整條退款鏈路拆成三張圖：<strong>入口與分派</strong>（圖一）→ <strong>2C2P 專屬的退款前置檢查</strong>（圖二）→ <strong>2C2P 回應碼如何分派到最終狀態</strong>（圖三），每張圖都對應到不同的判斷分支</p>
-<div class="flow-banner">
-  <div class="flow-num">1</div>
-  <div class="flow-text">
-    <div class="flow-title">入口與分派</div>
-    <div class="flow-desc">DoRefundRequestFinish → RefundByRequestId · SQL Timeout 分支 / IsQueryRefund 分支</div>
-  </div>
-</div>
-
-<pre class="mermaid">flowchart TD
-    A["解析 taskData\n取得 TradesOrderGroupId / RefundRequestIds / PayType"] --> B["查詢 SalesOrderThirdPartyPayment\n⚠ 無 retry / timeout / try-catch"]
-    B -->|"SQL Timeout\n⚠ 案例二"| B1["EntityCommandExecutionException\n直接拋出，Task 整個失敗\n批次內所有 RefundRequestId 都未被處理"]
-    B -->|查詢成功| C["CanGroupingRefund()？\nTwoCTwoP → false"]
-    C -->|false| D["RefundByRequestId\nforeach RefundRequestId"]
-
-    D --> E{"IsContinue(status)？\n狀態是否為\nProcessing/Grouping"}
-    E -->|"否（Finish/Fail等）"| E1["continue\n跳過此筆，處理下一筆"]
-    E -->|"是"| F{"IsQueryRefund(refundRequest)？\nTwoCTwoP 未覆寫\n恆為 false"}
-
-    F -->|"true\n（其他金流可能用到）"| G1["直接呼叫 RefundQuery\n只查詢、不送出退款"]
-    F -->|"false（2C2P 走此路）"| G2["進入 IsRefund()\n見圖二"]
-
-    G1 --> H["refund = RefundQuery 結果"]
-    G2 --> H
-
-    H --> I["ChangeRefundRequestStatus\nTwoCTwoP 未覆寫，原樣不變"]
-    I --> J["UpdateRefundRequest\n見圖三"]
-
-    style B1 fill:#a3441e,color:#fff
-    style F fill:#3d6b66,color:#fff
-    style E fill:#3d6b66,color:#fff</pre>
-
-<div class="flow-table-wrap">
-
-<table>
-<thead>
-<tr>
-<th align="left">節點</th>
-<th align="left">位置</th>
-<th align="left">說明</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">查詢 SalesOrderThirdPartyPayment</td>
-<td align="left"><code>DoRefundRequestFinish</code>（Line 197-198）</td>
-<td align="left">單次 EF 查詢、<strong>沒有 retry &#x2F; timeout 保護機制、沒有 try-catch</strong>。SQL Server 忙碌時（案例二）直接丟出例外，整個 Task 失敗，此時<strong>連任何一筆 RefundRequest 都還沒被讀取或處理</strong>。</td>
-</tr>
-<tr>
-<td align="left">IsContinue</td>
-<td align="left"><code>IsContinue</code>（Line 527-530）</td>
-<td align="left">只要目前狀態非 <code>RefundRequestProcessing</code> &#x2F; <code>RefundRequestGrouping</code> 就跳過；反過來說，只要狀態還是 Processing，<strong>每一輪排程都會無條件重新進入處理</strong>。</td>
-</tr>
-<tr>
-<td align="left">IsQueryRefund</td>
-<td align="left"><code>RefundByRequestId</code>（Line 354）</td>
-<td align="left">2C2P 沒有覆寫此方法，沿用 <code>AbstractPayChannelService</code> 預設值 <code>false</code>，因此永遠會走到 <code>IsRefund()</code> 分支，而不是「只查詢不動作」的分支。</td>
-</tr>
-</tbody></table>
-</div>
-
-<div class="flow-banner">
-  <div class="flow-num">2</div>
-  <div class="flow-text">
-    <div class="flow-title">IsRefund() 內部判斷</div>
-    <div class="flow-desc">TwoCTwoPPayChannelService · 決定要不要真正呼叫 Refund()</div>
-  </div>
-</div>
-
-<p><code>IsRefund()</code> 每次被呼叫都會<strong>先重新打一次 RefundQuery</strong>，再依回應內容決定要不要真正呼叫 <code>Refund()</code>：</p>
-<pre class="mermaid">flowchart TD
-    A["IsRefund 被呼叫"] --> B["先呼叫 RefundQuery\n（每次都重打，即使已是第 N 次 redo）"]
-    B --> C{"RefundQueryResult\nReturnCode == Success？"}
-
-    C -->|"否\n（查詢動作本身失敗）"| C1["refund.ReturnCode = RefundFailed\nIsRefund 回傳 false\n⚠ 不呼叫 Refund()"]
-
-    C -->|"是"| D{"ExtendInfo.status\n== \"S\"（已 Settled）？"}
-
-    D -->|"否\n可能是尚未結算 / V 作廢\n⚠ 未核對 refundList"| D1["refund.ReturnCode = RefundPending\nIsRefund 回傳 false\n⚠ 不呼叫 Refund()"]
-
-    D -->|"是"| D2["IsRefund 回傳 true\n→ 外層真正呼叫 Refund()\n見圖三"]
-
-    style C1 fill:#a3441e,color:#fff
-    style D1 fill:#b8860b,color:#fff
-    style D2 fill:#4f7942,color:#fff</pre>
-
-<div class="flow-note">
-💡 圖二有三條出路，只有「狀態為已結算（status=="S"）」這一條會真正呼叫 <code>Refund()</code> 送出退款請求；另外「RefundQuery 查詢本身就失敗」與「狀態不是已結算」這兩條路徑，<code>refund</code> 都只是本地端自己組出來的「假回應」，2C2P 完全沒有收到任何退款動作。
-</div>
-
-<p><strong>呼叫 <code>Refund()</code> 時實際帶給 PaymentMiddleware 的 Payload</strong>（<code>Refund()</code> Line 540-575）：</p>
-<div class="flow-table-wrap">
-
-<table>
-<thead>
-<tr>
-<th align="left">欄位</th>
-<th align="left">值</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><code>TransactionId</code></td>
-<td align="left"><code>payment.SalesOrderThirdPartyPayment_TransactionId</code>（原始付款交易編號）</td>
-</tr>
-<tr>
-<td align="left"><code>Amount</code></td>
-<td align="left"><code>refundRequest.RefundRequest_Amount</code></td>
-</tr>
-<tr>
-<td align="left"><code>Currency</code></td>
-<td align="left"><code>payment.SalesOrderThirdPartyPayment_CurrencyTypeDef</code></td>
-</tr>
-<tr>
-<td align="left"><code>ExtendInfo.tradesOrderSlaveCode</code></td>
-<td align="left"><code>refundRequest.RefundRequest_TradesOrderSlaveCode</code>（<code>TwoCTwoPPayChannelService.GetRefundExtendInfo</code>）</td>
-</tr>
-</tbody></table>
-</div>
-
-<div class="flow-banner">
-  <div class="flow-num">3</div>
-  <div class="flow-text">
-    <div class="flow-title">圖三：回應碼分派到最終狀態</div>
-    <div class="flow-desc">TwoCTwoPPlugin.Refund() → GetRefundRequestStatus → HandleRetryForRefundFailure</div>
-  </div>
-</div>
-
-<pre class="mermaid">flowchart TD
-    A["Refund() 呼叫 PaymentMiddleware\nTwoCTwoPPlugin.Refund()"] --> B{"2C2P RespCode"}
-
-    B -->|"00 Success"| B1["ReturnCodes.Success"]
-    B -->|"12 Transaction in progress"| B2["ReturnCodes.RefundFailed"]
-    B -->|"44 逾期"| B3["ReturnCodes.RefundPeriodExceeded"]
-    B -->|"46 餘額不足"| B4["ReturnCodes.RefundPending\n⚠ 案例一根因"]
-    B -->|"其他"| B5["ReturnCodes.RefundFailed"]
-
-    B1 --> C["GetRefundRequestStatus"]
-    B2 --> C
-    B3 --> C
-    B4 --> C
-    B5 --> C
-
-    C -->|"Success"| D1["RefundRequestEnum.Finish\n回壓大表 RefundFinish"]
-    C -->|"RefundPeriodExceeded\n或 RefundPending"| D2["RefundRequestEnum.\nRefundRequestProcessing\n⚠ 等下一輪重新進圖一"]
-    C -->|"其他（含 12 / 其他碼）"| D3["RefundRequestEnum.\nRefundRequestFail"]
-
-    D3 --> E{"HandleRetryForRefundFailure\n付款類型是否在白名單？\n(Razer 系列 / KPay)"}
-    E -->|"是，且 3 天內\n且訊息含可重試碼"| E1["改回 RefundRequestProcessing\n重試"]
-    E -->|"否（含 2C2P）\n或已逾 3 天"| E2["維持 RefundRequestFail\n結案（無成功退款）"]
-
-    D2 -.->|"⚠ 不會被 HandleRetryForRefundFailure 攔截\n因為 originalStatus 不是 Fail"| D2
-
-    style B4 fill:#b8860b,color:#fff
-    style D2 fill:#b8860b,color:#fff
-    style D1 fill:#4f7942,color:#fff
-    style E2 fill:#a3441e,color:#fff</pre>
-
-
-<div class="flow-table-wrap">
-
-<table>
-<thead>
-<tr>
-<th align="left">分派點</th>
-<th align="left">位置</th>
-<th align="left">說明</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">RespCode → ReturnCodes</td>
-<td align="left"><code>TwoCTwoPPlugin.Refund()</code>（Line 313-320）</td>
-<td align="left">2C2P 的 46（餘額不足）被映射為 <code>RefundPending</code>，<strong>與 44（逾期）走同一條路徑</strong>，但語意完全不同：44 是「真的不能退了」，46 卻是「可能等等就能退」。</td>
-</tr>
-<tr>
-<td align="left">GetRefundRequestStatus</td>
-<td align="left">Line 504-518</td>
-<td align="left"><code>Success → Finish</code>；<code>RefundPeriodExceeded / RefundPending → RefundRequestProcessing</code>；其餘 <code>→ RefundRequestFail</code>。<strong>RefundPending 走的是 Processing 分支，不會進到 Fail 分支。</strong></td>
-</tr>
-<tr>
-<td align="left">HandleRetryForRefundFailure</td>
-<td align="left">Line 950-997</td>
-<td align="left">此重試上限機制（3 天內 + 白名單錯誤碼）<strong>只在 originalStatus 已經是 Fail 時才會被檢查</strong>，且白名單<strong>只涵蓋 Razer 系列與 KPay</strong>。由於 2C2P 的 46 在上一步已經走 Processing 分支，<strong>永遠不會進入這個判斷式</strong>——這是結構性的、而非單純「忘記把 2C2P 加進白名單」。</td>
-</tr>
-<tr>
-<td align="left">狀態回到 Processing 之後</td>
-<td align="left">—</td>
-<td align="left">狀態回到 Processing 後，下一輪排程會重新從圖一的 <code>IsContinue</code> 開始，再次進入圖二重打 RefundQuery，滿足 status&#x3D;&#x3D;”S” 甚至會再打一次真正的 Refund——這就是案例一「無限重試」的完整迴圈。</td>
-</tr>
-</tbody></table>
-</div>
-
-<h3 id="TwoCTwoPPayChannelService-cs-—-IsRefund-的退款前置檢查"><a href="#TwoCTwoPPayChannelService-cs-—-IsRefund-的退款前置檢查" class="headerlink" title="TwoCTwoPPayChannelService.cs — IsRefund() 的退款前置檢查"></a>TwoCTwoPPayChannelService.cs — IsRefund() 的退款前置檢查</h3><figure class="highlight csharp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// TwoCTwoPPayChannelService.cs IsRefund() Line 104-134</span></span><br><span class="line"><span class="function"><span class="keyword">public</span> <span class="keyword">override</span> <span class="built_in">bool</span> <span class="title">IsRefund</span>(<span class="params">salesOrderThirdPartyPayment, paytype, refundRequest, refund, RefundQueryFunc</span>)</span></span><br><span class="line">&#123;</span><br><span class="line">    <span class="comment">// 每次呼叫都會重新打一次 RefundQuery，即使已是第 N 次 redo</span></span><br><span class="line">    <span class="keyword">var</span> refundQueryResult = RefundQueryFunc(paytype, salesOrderThirdPartyPayment, refundRequest);</span><br><span class="line"></span><br><span class="line">    <span class="keyword">if</span> (refundQueryResult.ReturnCode != Success)</span><br><span class="line">    &#123;</span><br><span class="line">        refund.ReturnCode = RefundFailed;</span><br><span class="line">        <span class="keyword">return</span> <span class="literal">false</span>;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 只檢查 status == &quot;S&quot;（Settled），完全沒有核對 refundList 是否已存在對應退款紀錄</span></span><br><span class="line">    <span class="keyword">var</span> orderIsSettled = refundQueryResult.ExtendInfo?[<span class="string">&quot;status&quot;</span>] == <span class="string">&quot;S&quot;</span>;</span><br><span class="line">    <span class="keyword">if</span> (orderIsSettled) &#123; <span class="keyword">return</span> <span class="literal">true</span>; &#125;  <span class="comment">// → 外層才會真正呼叫 Refund()</span></span><br><span class="line"></span><br><span class="line">    refund.ReturnCode = RefundPending;  <span class="comment">// status != &quot;S&quot;（可能是 V 作廢，或尚未結算），一律視為 Pending</span></span><br><span class="line">    <span class="keyword">return</span> <span class="literal">false</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-<div class="flow-note danger">
-⚠ 這個方法把「訂單狀態不是 S」的所有情境（尚未結算 / 已作廢 V / 甚至已存在 refundList 退款紀錄）**全部一視同仁歸類為 <code>RefundPending</code>**，沒有進一步分辨「值得等待重試」與「其實已有明確結果、不該再重試」。
-</div>
-
-<h3 id="TwoCTwoPPlugin-cs-—-Refund-與-RefundQuery-的回應碼轉換"><a href="#TwoCTwoPPlugin-cs-—-Refund-與-RefundQuery-的回應碼轉換" class="headerlink" title="TwoCTwoPPlugin.cs — Refund() 與 RefundQuery() 的回應碼轉換"></a>TwoCTwoPPlugin.cs — Refund() 與 RefundQuery() 的回應碼轉換</h3><figure class="highlight csharp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// TwoCTwoPPlugin.cs Refund() Line 313-320</span></span><br><span class="line"><span class="keyword">var</span> returnCode = apiResponse.RespCode <span class="keyword">switch</span></span><br><span class="line">&#123;</span><br><span class="line">    <span class="string">&quot;00&quot;</span> =&gt; ReturnCodes.Success,</span><br><span class="line">    <span class="string">&quot;12&quot;</span> =&gt; ReturnCodes.RefundFailed,</span><br><span class="line">    <span class="string">&quot;44&quot;</span> =&gt; ReturnCodes.RefundPeriodExceeded,</span><br><span class="line">    <span class="string">&quot;46&quot;</span> =&gt; ReturnCodes.RefundPending,   <span class="comment">// 餘額不足 → Pending，往上層一路變成 Processing，永遠不進 Fail 分支</span></span><br><span class="line">    _   =&gt; ReturnCodes.RefundFailed,</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
-
-<figure class="highlight csharp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// TwoCTwoPPlugin.cs RefundQuery() Line 406-410</span></span><br><span class="line"><span class="keyword">var</span> returnCode = apiResponse.RespCode <span class="keyword">switch</span></span><br><span class="line">&#123;</span><br><span class="line">    <span class="string">&quot;00&quot;</span> =&gt; ReturnCodes.Success,   <span class="comment">// 只代表「查詢動作本身成功」，不代表訂單已退款</span></span><br><span class="line">    _   =&gt; ReturnCodes.UnhandledException,</span><br><span class="line">&#125;;</span><br><span class="line"><span class="comment">// apiResponse.Status (&quot;S&quot;=已結算 / &quot;V&quot;=作廢) 與 apiResponse.RefundList（明細清單）</span></span><br><span class="line"><span class="comment">// 都已完整解析進 ExtendInfo，但只有 status 被 TwoCTwoPPayChannelService.IsRefund 拿來做「是否可退款」的閘門判斷，</span></span><br><span class="line"><span class="comment">// RefundList 明細完全沒有被拿來核對「是否已經退過款」。</span></span><br></pre></td></tr></table></figure></div><div class="tab-item-content" id="2c2p-refund-3"><h2 id="Grouping-與-Finish-兩階段是怎麼銜接的"><a href="#Grouping-與-Finish-兩階段是怎麼銜接的" class="headerlink" title="Grouping 與 Finish 兩階段是怎麼銜接的"></a>Grouping 與 Finish 兩階段是怎麼銜接的</h2><p>退款流程實際上分成兩個獨立排程階段：</p>
-<pre class="mermaid">sequenceDiagram
-    participant G as Grouping Job<br/>PaymentMiddleWareRefundRequestGroupingProcess
-    participant DB as RefundRequest 資料表
-    participant F as Finish Job<br/>TwoCTwoPRefundRequestFinish
-    participant P as 2C2P / PaymentMiddleware
-
-    G->>DB: 撈取待處理 RefundRequest<br/>(csp_GetThirdPartyPaymentRefundData)
-    G->>DB: 依 TradesOrderGroupId 分組
-    G->>DB: 押狀態為 RefundRequestGrouping（卡位，避免重複撈取）
-    G->>F: 建立 NMQ Task<br/>{RefundRequestIds, TradesOrderGroupId, PayType}
-    F->>P: RefundQuery / Refund
-    P-->>F: ReturnCode（Success / Pending / Fail）
-    F->>DB: UpdateRefundRequest 回壓狀態<br/>Finish / Processing / Fail</pre>
-
-<div class="stage-grid">
-
-<div class="stage-card">
-  <div class="stage-head">
-    <span class="stage-tag">STAGE 1</span>
-    <span class="stage-name">Grouping 階段</span>
-    <span class="stage-loc">CreateRefundRequestFinish · L138-171</span>
-  </div>
-  <ol>
-    <li>透過 SP <code>csp_GetThirdPartyPaymentRefundData</code> 撈取<strong>尚未分群</strong>（待處理狀態）的 <code>RefundRequest</code></li>
-    <li>依 <code>TradesOrderGroupId</code> 分組</li>
-    <li><strong>先把該批 RefundRequestIds 狀態押成 <code>RefundRequestGrouping</code></strong>——目的是卡位，避免下一輪 Grouping 排程重複撈到同一批</li>
-    <li>建立對應 NMQ Task（如 <code>TwoCTwoPRefundRequestFinish</code>），把 taskData 送出</li>
-  </ol>
-</div>
-
-<div class="stage-card">
-  <div class="stage-head">
-    <span class="stage-tag">STAGE 2</span>
-    <span class="stage-name">Finish 階段</span>
-    <span class="stage-loc">DoRefundRequestFinish · L186-217</span>
-  </div>
-  <ol>
-    <li>非同步執行，真正呼叫 <code>RefundQuery</code> / <code>Refund</code> 打 2C2P API</li>
-    <li>依回應透過 <code>UpdateRefundRequest → GetRefundRequestStatus</code> 把狀態從 <code>Grouping</code> <strong>回壓改為</strong> <code>Finish</code>（成功）／<code>RefundRequestProcessing</code>（Pending，如 46）／<code>RefundRequestFail</code></li>
-  </ol>
-</div>
-
-</div>
-
-<div class="flow-note danger">
-⚠ 若 Finish Job 中途失敗或結果是 Pending，狀態不會回到「待處理」，而是停在 <code>Grouping</code> 或 <code>Processing</code>。因為 <code>IsContinue</code> 只會跳過「非 Processing/Grouping」的狀態，所以下一輪 **Grouping 排程不會重新撈到它**（已經是 Grouping/Processing，不符合 SP 篩選的「待處理」條件），但下一輪 **Finish Job 若被重新觸發**（正常排程週期或人工 redo NMQ 訊息）會再次進來處理——這正是案例一「無限重試」實際發生的路徑：卡在 Processing 的單子要靠 Finish Job 本身被重複排程 / redo 才會反覆嘗試，而不是靠 Grouping Job。
-</div></div><div class="tab-item-content" id="2c2p-refund-4"><h2 id="案例一時間軸：TG240229L00048（餘額不足）"><a href="#案例一時間軸：TG240229L00048（餘額不足）" class="headerlink" title="案例一時間軸：TG240229L00048（餘額不足）"></a>案例一時間軸：TG240229L00048（餘額不足）</h2><div class="case-timeline">
-
-<div class="tl-event">
-  <div class="tl-card">
-    <div class="tl-head"><span class="tl-step">STEP 6</span><span class="tl-title">IsRefund 內 RefundQuery</span></div>
-    <div class="tl-desc">回應 <code>00,Success</code>，<code>status=S</code>，判定可退款 <strong>True</strong></div>
-  </div>
-</div>
-
-<div class="tl-event warn">
-  <div class="tl-card">
-    <div class="tl-head"><span class="tl-step">STEP 7</span><span class="tl-title">呼叫 Refund</span></div>
-    <div class="tl-desc">2C2P 回應 <code>46,Insufficient funds</code>，映射為 <code>RefundPending</code></div>
-  </div>
-</div>
-
-<div class="tl-event warn">
-  <div class="tl-card">
-    <div class="tl-head"><span class="tl-step">STEP 9</span><span class="tl-title">狀態回壓</span></div>
-    <div class="tl-desc"><code>GetRefundRequestStatus</code> 將 <code>RefundPending</code> 對應為 <code>RefundRequestProcessing</code></div>
-  </div>
-</div>
-
-<div class="tl-event danger">
-  <div class="tl-card">
-    <div class="tl-head"><span class="tl-step">STEP 10</span><span class="tl-title">重試上限不生效</span></div>
-    <div class="tl-desc"><code>originalStatus</code> 是 <code>Processing</code> 而非 <code>Fail</code>，無次數/天數上限</div>
-  </div>
-</div>
-
-<div class="tl-event danger">
-  <div class="tl-card">
-    <div class="tl-head"><span class="tl-title">下一輪排程</span></div>
-    <div class="tl-desc"><code>IsContinue</code> 判斷為 <code>true</code>，不跳過，重打一次 RefundQuery + Refund，如此反覆</div>
-  </div>
-</div>
-
-<div class="tl-event done">
-  <div class="tl-card">
-    <div class="tl-head"><span class="tl-title">商戶餘額補足</span></div>
-    <div class="tl-desc">Refund 成功，狀態轉 <code>Finish</code>，工程師手動 redo 加速回壓大表</div>
-  </div>
-</div>
-
-</div>
 
 <h2 id="案例二鏈路對照：TG240510P00022-TG240205L00095（DB-Timeout）"><a href="#案例二鏈路對照：TG240510P00022-TG240205L00095（DB-Timeout）" class="headerlink" title="案例二鏈路對照：TG240510P00022 &#x2F; TG240205L00095（DB Timeout）"></a>案例二鏈路對照：TG240510P00022 &#x2F; TG240205L00095（DB Timeout）</h2><div class="case-timeline">
 
@@ -740,7 +525,258 @@
   </div>
 </div>
 
-</div></div><div class="tab-item-content" id="2c2p-refund-5"><div class="plan-card">
+</div></div><div class="tab-item-content" id="refund-2c2p-4"><p>這一段把 <code>PaymentMiddleWareRefundRequestService</code> 整條退款鏈路拆成三張圖：<strong>入口與分派</strong>（圖一）→ <strong>2C2P 專屬的退款前置檢查</strong>（圖二）→ <strong>2C2P 回應碼如何分派到最終狀態</strong>（圖三），每張圖都對應到不同的判斷分支</p>
+<div class="flow-banner">
+  <div class="flow-num">1</div>
+  <div class="flow-text">
+    <div class="flow-title">入口與分派</div>
+    <div class="flow-desc">DoRefundRequestFinish → RefundByRequestId · SQL Timeout 分支 / IsQueryRefund 分支</div>
+  </div>
+</div>
+
+<div class="mermaid-wrap"><pre class="mermaid-src" hidden>
+  flowchart TD
+    A[&quot;解析 taskData\n取得 TradesOrderGroupId &#x2F; RefundRequestIds &#x2F; PayType&quot;] --&gt; B[&quot;查詢 SalesOrderThirdPartyPayment\n⚠ 無 retry &#x2F; timeout &#x2F; try-catch&quot;]
+    B --&gt;|&quot;SQL Timeout\n⚠ 案例二&quot;| B1[&quot;EntityCommandExecutionException\n直接拋出，Task 整個失敗\n批次內所有 RefundRequestId 都未被處理&quot;]
+    B --&gt;|查詢成功| C[&quot;CanGroupingRefund()？\nTwoCTwoP → false&quot;]
+    C --&gt;|false| D[&quot;RefundByRequestId\nforeach RefundRequestId&quot;]
+    D --&gt; E{&quot;IsContinue(status)？\n狀態是否為\nProcessing&#x2F;Grouping&quot;}
+    E --&gt;|&quot;否（Finish&#x2F;Fail等）&quot;| E1[&quot;continue\n跳過此筆，處理下一筆&quot;]
+    E --&gt;|&quot;是&quot;| F{&quot;IsQueryRefund(refundRequest)？\nTwoCTwoP 未覆寫\n恆為 false&quot;}
+    F --&gt;|&quot;true\n（其他金流可能用到）&quot;| G1[&quot;直接呼叫 RefundQuery\n只查詢、不送出退款&quot;]
+    F --&gt;|&quot;false（2C2P 走此路）&quot;| G2[&quot;進入 IsRefund()\n見圖二&quot;]
+    G1 --&gt; H[&quot;refund &#x3D; RefundQuery 結果&quot;]
+    G2 --&gt; H
+    H --&gt; I[&quot;ChangeRefundRequestStatus\nTwoCTwoP 未覆寫，原樣不變&quot;]
+    I --&gt; J[&quot;UpdateRefundRequest\n見圖三&quot;]
+    style B1 fill:#a3441e,color:#fff
+    style F fill:#3d6b66,color:#fff
+    style E fill:#3d6b66,color:#fff
+  </pre></div>
+<div class="flow-table-wrap">
+
+<table>
+<thead>
+<tr>
+<th align="left">節點</th>
+<th align="left">位置</th>
+<th align="left">說明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">查詢 SalesOrderThirdPartyPayment</td>
+<td align="left"><code>DoRefundRequestFinish</code>（Line 197-198）</td>
+<td align="left">單次 EF 查詢、<strong>沒有 retry &#x2F; timeout 保護機制、沒有 try-catch</strong>。SQL Server 忙碌時（案例二）直接丟出例外，整個 Task 失敗，此時<strong>連任何一筆 RefundRequest 都還沒被讀取或處理</strong>。</td>
+</tr>
+<tr>
+<td align="left">IsContinue</td>
+<td align="left"><code>IsContinue</code>（Line 527-530）</td>
+<td align="left">只要目前狀態非 <code>RefundRequestProcessing</code> &#x2F; <code>RefundRequestGrouping</code> 就跳過；反過來說，只要狀態還是 Processing，<strong>Finish Task 被重新觸發時就會再次進入處理</strong>。</td>
+</tr>
+<tr>
+<td align="left">IsQueryRefund</td>
+<td align="left"><code>RefundByRequestId</code>（Line 354）</td>
+<td align="left">2C2P 沒有覆寫此方法，沿用 <code>AbstractPayChannelService</code> 預設值 <code>false</code>，因此永遠會走到 <code>IsRefund()</code> 分支，而不是「只查詢不動作」的分支。</td>
+</tr>
+</tbody></table>
+</div>
+
+<div class="flow-banner">
+  <div class="flow-num">2</div>
+  <div class="flow-text">
+    <div class="flow-title">IsRefund() 內部判斷</div>
+    <div class="flow-desc">TwoCTwoPPayChannelService · 決定要不要真正呼叫 Refund()</div>
+  </div>
+</div>
+
+<p><code>IsRefund()</code> 每次被呼叫都會<strong>先重新打一次 RefundQuery</strong>，再依回應內容決定要不要真正呼叫 <code>Refund()</code>：</p>
+<div class="mermaid-wrap"><pre class="mermaid-src" hidden>
+  flowchart TD
+    A[&quot;IsRefund 被呼叫&quot;] --&gt; B[&quot;先呼叫 RefundQuery\n（每次都重打，即使已是第 N 次 redo）&quot;]
+    B --&gt; C{&quot;RefundQueryResult\nReturnCode &#x3D;&#x3D; Success？&quot;}
+    C --&gt;|&quot;否\n（查詢動作本身失敗）&quot;| C1[&quot;refund.ReturnCode &#x3D; RefundFailed\nIsRefund 回傳 false\n⚠ 不呼叫 Refund()&quot;]
+    C --&gt;|&quot;是&quot;| D{&quot;ExtendInfo.status\n&#x3D;&#x3D; S（已 Settled）？&quot;}
+    D --&gt;|&quot;否\n可能是尚未結算 &#x2F; V 作廢\n⚠ 未核對 refundList&quot;| D1[&quot;refund.ReturnCode &#x3D; RefundPending\nIsRefund 回傳 false\n⚠ 不呼叫 Refund()&quot;]
+    D --&gt;|&quot;是&quot;| D2[&quot;IsRefund 回傳 true\n→ 外層真正呼叫 Refund()\n見圖三&quot;]
+    style C1 fill:#a3441e,color:#fff
+    style D1 fill:#b8860b,color:#fff
+    style D2 fill:#4f7942,color:#fff
+  </pre></div>
+<div class="flow-note">
+💡 圖二有三條出路，只有「狀態為已結算（status=="S"）」這一條會真正呼叫 <code>Refund()</code> 送出退款請求；另外「RefundQuery 查詢本身就失敗」與「狀態不是已結算」這兩條路徑，<code>refund</code> 都只是本地端自己組出來的「假回應」，2C2P 完全沒有收到任何退款動作。
+</div>
+
+<p><strong>呼叫 <code>Refund()</code> 時實際帶給 PaymentMiddleware 的 Payload</strong>（<code>Refund()</code> Line 540-575）：</p>
+<div class="flow-table-wrap">
+
+<table>
+<thead>
+<tr>
+<th align="left">欄位</th>
+<th align="left">值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>TransactionId</code></td>
+<td align="left"><code>payment.SalesOrderThirdPartyPayment_TransactionId</code>（原始付款交易編號）</td>
+</tr>
+<tr>
+<td align="left"><code>Amount</code></td>
+<td align="left"><code>refundRequest.RefundRequest_Amount</code></td>
+</tr>
+<tr>
+<td align="left"><code>Currency</code></td>
+<td align="left"><code>payment.SalesOrderThirdPartyPayment_CurrencyTypeDef</code></td>
+</tr>
+<tr>
+<td align="left"><code>ExtendInfo.tradesOrderSlaveCode</code></td>
+<td align="left"><code>refundRequest.RefundRequest_TradesOrderSlaveCode</code>（<code>TwoCTwoPPayChannelService.GetRefundExtendInfo</code>）</td>
+</tr>
+</tbody></table>
+</div>
+
+<div class="flow-banner">
+  <div class="flow-num">3</div>
+  <div class="flow-text">
+    <div class="flow-title">圖三：回應碼分派到最終狀態</div>
+    <div class="flow-desc">TwoCTwoPPlugin.Refund() → GetRefundRequestStatus → HandleRetryForRefundFailure</div>
+  </div>
+</div>
+
+<div class="mermaid-wrap"><pre class="mermaid-src" hidden>
+  flowchart TD
+    A[&quot;Refund() 呼叫 PaymentMiddleware\nTwoCTwoPPlugin.Refund()&quot;] --&gt; B{&quot;2C2P RespCode&quot;}
+    B --&gt;|&quot;00 Success&quot;| B1[&quot;ReturnCodes.Success&quot;]
+    B --&gt;|&quot;12 Transaction in progress&quot;| B2[&quot;ReturnCodes.RefundFailed&quot;]
+    B --&gt;|&quot;44 逾期&quot;| B3[&quot;ReturnCodes.RefundPeriodExceeded&quot;]
+    B --&gt;|&quot;46 餘額不足&quot;| B4[&quot;ReturnCodes.RefundPending\n⚠ 案例一根因&quot;]
+    B --&gt;|&quot;其他&quot;| B5[&quot;ReturnCodes.RefundFailed&quot;]
+    B1 --&gt; C[&quot;GetRefundRequestStatus&quot;]
+    B2 --&gt; C
+    B3 --&gt; C
+    B4 --&gt; C
+    B5 --&gt; C
+    C --&gt;|&quot;Success&quot;| D1[&quot;RefundRequestEnum.Finish\n回壓大表 RefundFinish&quot;]
+    C --&gt;|&quot;RefundPeriodExceeded\n或 RefundPending&quot;| D2[&quot;RefundRequestEnum.\nRefundRequestProcessing\nFinish Task 再觸發才繼續&quot;]
+    C --&gt;|&quot;其他（含 12 &#x2F; 其他碼）&quot;| D3[&quot;RefundRequestEnum.\nRefundRequestFail&quot;]
+    D3 --&gt; E{&quot;HandleRetryForRefundFailure\n付款類型是否在白名單？\n(Razer 系列 &#x2F; KPay)&quot;}
+    E --&gt;|&quot;是，且 3 天內\n且訊息含可重試碼&quot;| E1[&quot;改回 RefundRequestProcessing\n重試&quot;]
+    E --&gt;|&quot;否（含 2C2P）\n或已逾 3 天&quot;| E2[&quot;維持 RefundRequestFail\n結案（無成功退款）&quot;]
+    D2 -.-&gt;|&quot;⚠ 不會被 HandleRetryForRefundFailure 攔截\n因為 originalStatus 不是 Fail&quot;| D2
+    style B4 fill:#b8860b,color:#fff
+    style D2 fill:#b8860b,color:#fff
+    style D1 fill:#4f7942,color:#fff
+    style E2 fill:#a3441e,color:#fff
+  </pre></div>
+<div class="flow-table-wrap">
+
+<table>
+<thead>
+<tr>
+<th align="left">分派點</th>
+<th align="left">位置</th>
+<th align="left">說明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">RespCode → ReturnCodes</td>
+<td align="left"><code>TwoCTwoPPlugin.Refund()</code>（Line 313-320）</td>
+<td align="left">2C2P 的 46（餘額不足）被映射為 <code>RefundPending</code>，<strong>與 44（逾期）走同一條路徑</strong>，但語意完全不同：44 是「真的不能退了」，46 卻是「可能等等就能退」。</td>
+</tr>
+<tr>
+<td align="left">GetRefundRequestStatus</td>
+<td align="left">Line 504-518</td>
+<td align="left"><code>Success → Finish</code>；<code>RefundPeriodExceeded / RefundPending → RefundRequestProcessing</code>；其餘 <code>→ RefundRequestFail</code>。<strong>RefundPending 走的是 Processing 分支，不會進到 Fail 分支。</strong></td>
+</tr>
+<tr>
+<td align="left">HandleRetryForRefundFailure</td>
+<td align="left">Line 950-997</td>
+<td align="left">此重試上限機制（3 天內 + 白名單錯誤碼）<strong>只在 originalStatus 已經是 Fail 時才會被檢查</strong>，且白名單<strong>只涵蓋 Razer 系列與 KPay</strong>。由於 2C2P 的 46 在上一步已經走 Processing 分支，<strong>永遠不會進入這個判斷式</strong>——這是結構性的、而非單純「忘記把 2C2P 加進白名單」。</td>
+</tr>
+<tr>
+<td align="left">狀態回到 Processing 之後</td>
+<td align="left">—</td>
+<td align="left">狀態回到 Processing 後，Finish Task 若被重新觸發，會從圖一的 <code>IsContinue</code> 繼續，再次進入圖二重打 RefundQuery，滿足 status&#x3D;&#x3D;”S” 甚至會再打一次真正的 Refund——這是案例一在 Finish Task 重複觸發時持續嘗試的路徑。</td>
+</tr>
+</tbody></table>
+</div>
+
+<h3 id="TwoCTwoPPayChannelService-cs-—-IsRefund-的退款前置檢查"><a href="#TwoCTwoPPayChannelService-cs-—-IsRefund-的退款前置檢查" class="headerlink" title="TwoCTwoPPayChannelService.cs — IsRefund() 的退款前置檢查"></a>TwoCTwoPPayChannelService.cs — IsRefund() 的退款前置檢查</h3><figure class="highlight csharp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// TwoCTwoPPayChannelService.cs IsRefund() Line 104-134</span></span><br><span class="line"><span class="function"><span class="keyword">public</span> <span class="keyword">override</span> <span class="built_in">bool</span> <span class="title">IsRefund</span>(<span class="params">salesOrderThirdPartyPayment, paytype, refundRequest, refund, RefundQueryFunc</span>)</span></span><br><span class="line">&#123;</span><br><span class="line">    <span class="comment">// 每次呼叫都會重新打一次 RefundQuery，即使已是第 N 次 redo</span></span><br><span class="line">    <span class="keyword">var</span> refundQueryResult = RefundQueryFunc(paytype, salesOrderThirdPartyPayment, refundRequest);</span><br><span class="line"></span><br><span class="line">    <span class="keyword">if</span> (refundQueryResult.ReturnCode != Success)</span><br><span class="line">    &#123;</span><br><span class="line">        refund.ReturnCode = RefundFailed;</span><br><span class="line">        <span class="keyword">return</span> <span class="literal">false</span>;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 只檢查 status == &quot;S&quot;（Settled），完全沒有核對 refundList 是否已存在對應退款紀錄</span></span><br><span class="line">    <span class="keyword">var</span> orderIsSettled = refundQueryResult.ExtendInfo?[<span class="string">&quot;status&quot;</span>] == <span class="string">&quot;S&quot;</span>;</span><br><span class="line">    <span class="keyword">if</span> (orderIsSettled) &#123; <span class="keyword">return</span> <span class="literal">true</span>; &#125;  <span class="comment">// → 外層才會真正呼叫 Refund()</span></span><br><span class="line"></span><br><span class="line">    refund.ReturnCode = RefundPending;  <span class="comment">// status != &quot;S&quot;（可能是 V 作廢，或尚未結算），一律視為 Pending</span></span><br><span class="line">    <span class="keyword">return</span> <span class="literal">false</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<div class="flow-note danger">
+⚠ 這個方法把「訂單狀態不是 S」的所有情境（尚未結算 / 已作廢 V / 甚至已存在 refundList 退款紀錄）**全部一視同仁歸類為 <code>RefundPending</code>**，沒有進一步分辨「值得等待重試」與「其實已有明確結果、不該再重試」。
+</div>
+
+<h3 id="TwoCTwoPPlugin-cs-—-Refund-與-RefundQuery-的回應碼轉換"><a href="#TwoCTwoPPlugin-cs-—-Refund-與-RefundQuery-的回應碼轉換" class="headerlink" title="TwoCTwoPPlugin.cs — Refund() 與 RefundQuery() 的回應碼轉換"></a>TwoCTwoPPlugin.cs — Refund() 與 RefundQuery() 的回應碼轉換</h3><figure class="highlight csharp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// TwoCTwoPPlugin.cs Refund() Line 313-320</span></span><br><span class="line"><span class="keyword">var</span> returnCode = apiResponse.RespCode <span class="keyword">switch</span></span><br><span class="line">&#123;</span><br><span class="line">    <span class="string">&quot;00&quot;</span> =&gt; ReturnCodes.Success,</span><br><span class="line">    <span class="string">&quot;12&quot;</span> =&gt; ReturnCodes.RefundFailed,</span><br><span class="line">    <span class="string">&quot;44&quot;</span> =&gt; ReturnCodes.RefundPeriodExceeded,</span><br><span class="line">    <span class="string">&quot;46&quot;</span> =&gt; ReturnCodes.RefundPending,   <span class="comment">// 餘額不足 → Pending，往上層一路變成 Processing，永遠不進 Fail 分支</span></span><br><span class="line">    _   =&gt; ReturnCodes.RefundFailed,</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight csharp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// TwoCTwoPPlugin.cs RefundQuery() Line 406-410</span></span><br><span class="line"><span class="keyword">var</span> returnCode = apiResponse.RespCode <span class="keyword">switch</span></span><br><span class="line">&#123;</span><br><span class="line">    <span class="string">&quot;00&quot;</span> =&gt; ReturnCodes.Success,   <span class="comment">// 只代表「查詢動作本身成功」，不代表訂單已退款</span></span><br><span class="line">    _   =&gt; ReturnCodes.UnhandledException,</span><br><span class="line">&#125;;</span><br><span class="line"><span class="comment">// apiResponse.Status (&quot;S&quot;=已結算 / &quot;V&quot;=作廢) 與 apiResponse.RefundList（明細清單）</span></span><br><span class="line"><span class="comment">// 都已完整解析進 ExtendInfo，但只有 status 被 TwoCTwoPPayChannelService.IsRefund 拿來做「是否可退款」的閘門判斷，</span></span><br><span class="line"><span class="comment">// RefundList 明細完全沒有被拿來核對「是否已經退過款」。</span></span><br></pre></td></tr></table></figure></div><div class="tab-item-content" id="refund-2c2p-5"><h2 id="Grouping-與-Finish-兩階段是怎麼銜接的"><a href="#Grouping-與-Finish-兩階段是怎麼銜接的" class="headerlink" title="Grouping 與 Finish 兩階段是怎麼銜接的"></a>Grouping 與 Finish 兩階段是怎麼銜接的</h2><p>退款流程實際上分成兩個獨立排程階段：</p>
+<div class="mermaid-wrap"><pre class="mermaid-src" hidden>
+  sequenceDiagram
+    participant G as Grouping Job&lt;br&#x2F;&gt;PaymentMiddleWareRefundRequestGroupingProcess
+    participant DB as RefundRequest 資料表
+    participant F as Finish Job&lt;br&#x2F;&gt;TwoCTwoPRefundRequestFinish
+    participant P as 2C2P &#x2F; PaymentMiddleware
+    G-&gt;&gt;DB: 撈取待處理 RefundRequest&lt;br&#x2F;&gt;(csp_GetThirdPartyPaymentRefundData)
+    G-&gt;&gt;DB: 依 TradesOrderGroupId 分組
+    G-&gt;&gt;DB: 押狀態為 RefundRequestGrouping（卡位，避免重複撈取）
+    G-&gt;&gt;F: 建立 NMQ Task&lt;br&#x2F;&gt;{RefundRequestIds, TradesOrderGroupId, PayType}
+    F-&gt;&gt;P: RefundQuery &#x2F; Refund
+    P--&gt;&gt;F: ReturnCode（Success &#x2F; Pending &#x2F; Fail）
+    F-&gt;&gt;DB: UpdateRefundRequest 回壓狀態&lt;br&#x2F;&gt;Finish &#x2F; Processing &#x2F; Fail
+  </pre></div>
+<div class="stage-grid">
+
+<div class="stage-card">
+  <div class="stage-head">
+    <span class="stage-tag">STAGE 1</span>
+    <span class="stage-name">Grouping 階段</span>
+    <span class="stage-loc">CreateRefundRequestFinish · L138-171</span>
+  </div>
+  <ol>
+    <li>透過 SP <code>csp_GetThirdPartyPaymentRefundData</code> 撈取<strong>尚未分群</strong>（待處理狀態）的 <code>RefundRequest</code></li>
+    <li>依 <code>TradesOrderGroupId</code> 分組</li>
+    <li><strong>先把該批 RefundRequestIds 狀態押成 <code>RefundRequestGrouping</code></strong>——目的是卡位，避免下一輪 Grouping 排程重複撈到同一批</li>
+    <li>建立對應 NMQ Task（如 <code>TwoCTwoPRefundRequestFinish</code>），把 taskData 送出</li>
+  </ol>
+</div>
+
+<div class="stage-card">
+  <div class="stage-head">
+    <span class="stage-tag">STAGE 2</span>
+    <span class="stage-name">Finish 階段</span>
+    <span class="stage-loc">DoRefundRequestFinish · L186-217</span>
+  </div>
+  <ol>
+    <li>非同步執行，真正呼叫 <code>RefundQuery</code> / <code>Refund</code> 打 2C2P API</li>
+    <li>依回應透過 <code>UpdateRefundRequest → GetRefundRequestStatus</code> 把狀態從 <code>Grouping</code> <strong>回壓改為</strong> <code>Finish</code>（成功）／<code>RefundRequestProcessing</code>（Pending，如 46）／<code>RefundRequestFail</code></li>
+  </ol>
+</div>
+
+</div>
+
+<div class="flow-note danger">
+<div class="retry-map" role="img" aria-label="Grouping 只撈待處理退款單；已在 Grouping 或 Processing 的退款單不會由 Grouping 再次建立 Finish Task。既有 Finish Task 若被 NMQ 重試或人工 redo，IsContinue 才允許它繼續處理。">
+<div class="retry-path"><strong>Grouping 排程：不會再撈到</strong><span class="retry-step">只選待處理退款單</span><span class="retry-step">這筆已是 Grouping 或 Processing</span><span class="retry-step">不會因此重建 Finish Task</span></div>
+<div class="retry-path warn"><strong>Finish Task：重新觸發才會再處理</strong><span class="retry-step">NMQ 重試或人工 redo 既有 Task</span><span class="retry-step">IsContinue 允許 Grouping / Processing</span><span class="retry-step">再次進入 RefundQuery，必要時呼叫 Refund</span></div>
+</div>
+<p>餘額不足回傳 <code>RefundPending</code> 後，狀態維持 <code>Processing</code>。這只表示再次執行 Finish Task 時不會被跳過</p>
+</div></div><div class="tab-item-content" id="refund-2c2p-6"><div class="plan-intro">先確認 2C2P 是否已經退款或作廢，再決定是否送出新的 Refund。</div>
+
+<div class="plan-diagram">
+<div class="mermaid-wrap"><pre class="mermaid-src" hidden>
+  flowchart TD
+    Q[&quot;RefundQuery 結果&quot;] --&gt; V{&quot;status &#x3D; V？&quot;}
+    V --&gt;|是| VOID[&quot;作廢：記錄原因，結案&quot;]
+    V --&gt;|否| L{&quot;refundList 有對應退款且金額相符？&quot;}
+    L --&gt;|是| DONE[&quot;回寫交易資料，轉 Finish&quot;]
+    L --&gt;|否| S{&quot;status &#x3D; S？&quot;}
+    S --&gt;|是| REFUND[&quot;送出 Refund；46 依重試策略處理&quot;]
+    S --&gt;|否| WAIT[&quot;等待或人工確認&quot;]
+  </pre></div>
+</div>
+
+
+<div class="plan-card">
   <div class="plan-head">
     <div class="plan-num">1</div>
     <div class="plan-title">IsRefund 加入 RefundList / Status=V 二次核對</div>
@@ -772,7 +808,7 @@
 <tr>
 <td align="left">真正 Pending（如餘額不足）</td>
 <td align="left"><code>status == &quot;S&quot;</code> 但 Refund 呼叫回應 46 等可重試錯誤碼，且 <code>refundList</code> 查無對應紀錄</td>
-<td align="left">依策略一的重試上限機制處理，超過上限即轉人工並告警</td>
+<td align="left">依另行設計的重試上限機制處理，超過上限即轉人工並告警</td>
 </tr>
 </tbody></table>
 </div>
@@ -784,6 +820,21 @@
 </div>
 
   </div>
+</div></div><div class="tab-item-content" id="refund-2c2p-7"><div class="plan-intro">先處理查詢逾時；仍失敗時隔離異常退款單，讓同批其他單繼續。</div>
+
+<div class="plan-diagram">
+<div class="mermaid-wrap"><pre class="mermaid-src" hidden>
+  flowchart TD
+    A[&quot;讀取付款資料&quot;] --&gt; B{&quot;查詢成功？&quot;}
+    B --&gt;|是| C[&quot;逐筆處理退款單&quot;]
+    B --&gt;|否| D[&quot;有限次重試並記錄&quot;]
+    D --&gt; E{&quot;重試後成功？&quot;}
+    E --&gt;|是| C
+    E --&gt;|否| F[&quot;告警，保留可追蹤狀態&quot;]
+    C --&gt; G{&quot;單筆處理成功？&quot;}
+    G --&gt;|是| H[&quot;繼續下一筆&quot;]
+    G --&gt;|否| I[&quot;記錄並告警，再處理下一筆&quot;]
+  </pre></div>
 </div>
 
 <div class="plan-card">
@@ -802,6 +853,18 @@
 </div>
 
   </div>
+</div></div><div class="tab-item-content" id="refund-2c2p-8"><div class="plan-intro">系統主動找出停滯退款單；餘額不足時直接通知能處理的商戶。</div>
+
+<div class="plan-diagram">
+<div class="mermaid-wrap"><pre class="mermaid-src" hidden>
+  flowchart TD
+    A[&quot;每日掃描停滯中的退款單&quot;] --&gt; B[&quot;依 PayType 與停留時間彙整&quot;]
+    B --&gt; C{&quot;異常原因&quot;}
+    C --&gt;|餘額不足達上限| D[&quot;通知商戶補足餘額&quot;]
+    C --&gt;|查詢連續失敗| E[&quot;通知維運處理&quot;]
+    D --&gt; F[&quot;客服收到已通知摘要&quot;]
+    E --&gt; G[&quot;附 TGCode 與 Correlation ID 追查&quot;]
+  </pre></div>
 </div>
 
 <div class="plan-card">
@@ -818,12 +881,12 @@
 </li>
 <li><p>在 Grafana &#x2F; Loki 建立 Dashboard，依 PayType 統計 <code>RefundRequestProcessing</code> 停留時間分布，及早發現異常堆積，而非等客訴或人工巡檢</p>
 </li>
-<li><p>DB 查詢連續失敗（策略三 retry 全部用盡）時，額外觸發一次性告警，避免第二次「靜默卡住兩年」</p>
+<li><p>DB 查詢連續失敗（方案二的 retry 全部用盡）時，額外觸發一次性告警，避免第二次「靜默卡住兩年」</p>
 </li>
 <li><p><strong>餘額不足達重試上限時</strong>：不是丟一則 Slack 訊息給工程師了事，而是直接觸發商戶通知管線——商戶後台主動彈出「因帳戶餘額不足，OO 筆退款卡住，請儘速儲值」，或自動寄送 Email&#x2F;簡訊給商戶帳務聯絡人，客服窗口收到的則是「已通知商戶」的追蹤摘要，而非「請去通知商戶」的待辦</p>
 </div></li>
 </ul>
-</div></div></div><div class="tab-to-top"><button type="button" aria-label="scroll to top"><i class="fas fa-arrow-up"></i></button></div></div></article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>Author: </span><span class="post-copyright-info"><a href="https://allenlin000.github.io.git">Allen</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>Link: </span><span class="post-copyright-info"><a href="https://allenlin000.github.io.git/2026/07/02/DeepType-Payment-2C2P-Refund/">https://allenlin000.github.io.git/2026/07/02/DeepType-Payment-2C2P-Refund/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>Copyright Notice: </span><span class="post-copyright-info">All articles in this blog are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless stating additionally.</span></div></div><div class="tag_share"><div class="post-meta__tag-list"></div><div class="post_share"><div class="social-share" data-image="https://raw.githubusercontent.com/CHI-KEKE/Payment/refs/heads/master/pics/2c2p/2C2P.png" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><div class="prev-post pull-left"><a href="/2026/07/02/DeepType-Payment-Cybersource-Pay/" title="Cybersource-Pay"><img class="cover" src="https://raw.githubusercontent.com/CHI-KEKE/Payment/refs/heads/master/pics/Cybersource/Pay/landing.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="pagination-info"><div class="label">Previous</div><div class="prev_info">Cybersource-Pay</div></div></a></div><div class="next-post pull-right"><a href="/2026/07/03/DeepType-Payment-Cybersource-Query/" title="Cybersource-Query"><img class="cover" src="https://raw.githubusercontent.com/CHI-KEKE/Payment/refs/heads/master/pics/Cybersource/Query/landing.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="pagination-info"><div class="label">Next</div><div class="next_info">Cybersource-Query</div></div></a></div></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="https://i.imgur.com/q4xr50n.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">Allen</div><div class="author-info__description"></div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">293</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">57</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">42</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/CHI-KEKE"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="https://github.com/CHI-KEKE" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:chilly37647@gmail.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">世界上總會有一些溫暖的小角落</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>Contents</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#TwoCTwoPPayChannelService-cs-%E2%80%94-IsRefund-%E7%9A%84%E9%80%80%E6%AC%BE%E5%89%8D%E7%BD%AE%E6%AA%A2%E6%9F%A5"><span class="toc-number">1.</span> <span class="toc-text">TwoCTwoPPayChannelService.cs — IsRefund() 的退款前置檢查</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#TwoCTwoPPlugin-cs-%E2%80%94-Refund-%E8%88%87-RefundQuery-%E7%9A%84%E5%9B%9E%E6%87%89%E7%A2%BC%E8%BD%89%E6%8F%9B"><span class="toc-number">2.</span> <span class="toc-text">TwoCTwoPPlugin.cs — Refund() 與 RefundQuery() 的回應碼轉換</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Grouping-%E8%88%87-Finish-%E5%85%A9%E9%9A%8E%E6%AE%B5%E6%98%AF%E6%80%8E%E9%BA%BC%E9%8A%9C%E6%8E%A5%E7%9A%84"><span class="toc-number"></span> <span class="toc-text">Grouping 與 Finish 兩階段是怎麼銜接的</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%A1%88%E4%BE%8B%E4%B8%80%E6%99%82%E9%96%93%E8%BB%B8%EF%BC%9ATG240229L00048%EF%BC%88%E9%A4%98%E9%A1%8D%E4%B8%8D%E8%B6%B3%EF%BC%89"><span class="toc-number"></span> <span class="toc-text">案例一時間軸：TG240229L00048（餘額不足）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%A1%88%E4%BE%8B%E4%BA%8C%E9%8F%88%E8%B7%AF%E5%B0%8D%E7%85%A7%EF%BC%9ATG240510P00022-TG240205L00095%EF%BC%88DB-Timeout%EF%BC%89"><span class="toc-number"></span> <span class="toc-text">案例二鏈路對照：TG240510P00022 &#x2F; TG240205L00095（DB Timeout）</span></a></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Post</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2027/03/16/DeepType-AI-Thinking-Hallucination/" title="Hallucination"><img src="https://raw.githubusercontent.com/CHI-KEKE/pics/refs/heads/main/AI/landing.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Hallucination"/></a><div class="content"><a class="title" href="/2027/03/16/DeepType-AI-Thinking-Hallucination/" title="Hallucination">Hallucination</a><time datetime="2027-03-16T03:10:11.000Z" title="Created 2027-03-16 11:10:11">2027-03-16</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/07/Language-live-buy-web-api/" title="LiveBuy 直播後台的多語系怎麼設計？"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/language/landing.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="LiveBuy 直播後台的多語系怎麼設計？"/></a><div class="content"><a class="title" href="/2026/12/07/Language-live-buy-web-api/" title="LiveBuy 直播後台的多語系怎麼設計？">LiveBuy 直播後台的多語系怎麼設計？</a><time datetime="2026-12-07T06:30:00.000Z" title="Created 2026-12-07 14:30:00">2026-12-07</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/07/Language-live-buy-web-api-pure/" title="LiveBuy 直播後台的多語系怎麼設計？"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/language/landing.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="LiveBuy 直播後台的多語系怎麼設計？"/></a><div class="content"><a class="title" href="/2026/12/07/Language-live-buy-web-api-pure/" title="LiveBuy 直播後台的多語系怎麼設計？">LiveBuy 直播後台的多語系怎麼設計？</a><time datetime="2026-12-07T06:30:00.000Z" title="Created 2026-12-07 14:30:00">2026-12-07</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/27/PromotionReward-%E7%AD%89%E7%B4%9A%E8%A8%88%E7%AE%97%E4%BA%8B%E4%BB%B6/" title="等級計算事件"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/promotion/promotionreward.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="等級計算事件"/></a><div class="content"><a class="title" href="/2026/11/27/PromotionReward-%E7%AD%89%E7%B4%9A%E8%A8%88%E7%AE%97%E4%BA%8B%E4%BB%B6/" title="等級計算事件">等級計算事件</a><time datetime="2026-11-27T09:09:00.000Z" title="Created 2026-11-27 17:09:00">2026-11-27</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/15/PromotionReward-%E6%AD%A3%E5%BC%8F%E7%B5%A6%E5%88%B8%E5%9B%9E%E9%A5%8B%E8%A8%AD%E8%A8%88/" title="正式給券回饋設計"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/promotion/promotionreward.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="正式給券回饋設計"/></a><div class="content"><a class="title" href="/2026/11/15/PromotionReward-%E6%AD%A3%E5%BC%8F%E7%B5%A6%E5%88%B8%E5%9B%9E%E9%A5%8B%E8%A8%AD%E8%A8%88/" title="正式給券回饋設計">正式給券回饋設計</a><time datetime="2026-11-15T06:55:00.000Z" title="Created 2026-11-15 14:55:00">2026-11-15</time></div></div></div></div></div></div></main><footer id="footer" style="background-image: url('https://i.imgur.com/yZlXwed.png')"><div id="footer-wrap"><div class="copyright">&copy;2024 - 2026 By Allen</div><div class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div><div class="footer_custom_text">What you'll find out there is boundless freedom !</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="Read Mode"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="Toggle Between Light And Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Setting"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table Of Contents"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="Back To Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=4.13.0"></script><script src="/js/main.js?v=4.13.0"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"><script>(() => {
+</div></div></div><div class="tab-to-top"><button type="button" aria-label="scroll to top"><i class="fas fa-arrow-up"></i></button></div></div></article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>Author: </span><span class="post-copyright-info"><a href="https://allenlin000.github.io.git">Allen</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>Link: </span><span class="post-copyright-info"><a href="https://allenlin000.github.io.git/2026/07/02/DeepType-Payment-2C2P-Refund/">https://allenlin000.github.io.git/2026/07/02/DeepType-Payment-2C2P-Refund/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>Copyright Notice: </span><span class="post-copyright-info">All articles in this blog are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless stating additionally.</span></div></div><div class="tag_share"><div class="post-meta__tag-list"></div><div class="post_share"><div class="social-share" data-image="https://raw.githubusercontent.com/CHI-KEKE/Payment/refs/heads/master/pics/2c2p/2C2P.png" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><div class="prev-post pull-left"><a href="/2026/07/02/Payment-QFPay-QueryPayment%E6%B7%B1%E5%BA%A6%E5%88%86%E6%9E%90/" title="QFPay — QueryPayment 付款查詢流程深度分析"><img class="cover" src="https://raw.githubusercontent.com/CHI-KEKE/Payment/refs/heads/master/pics/QFPay/Query/landing.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="pagination-info"><div class="label">Previous</div><div class="prev_info">QFPay — QueryPayment 付款查詢流程深度分析</div></div></a></div><div class="next-post pull-right"><a href="/2026/07/02/Payment-Cybersource-Pay/" title="Cybersource-Pay"><img class="cover" src="https://raw.githubusercontent.com/CHI-KEKE/Payment/refs/heads/master/pics/Cybersource/Pay/landing.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="pagination-info"><div class="label">Next</div><div class="next_info">Cybersource-Pay</div></div></a></div></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="https://i.imgur.com/q4xr50n.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">Allen</div><div class="author-info__description"></div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">294</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">57</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">42</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/CHI-KEKE"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="https://github.com/CHI-KEKE" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:chilly37647@gmail.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">世界上總會有一些溫暖的小角落</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>Contents</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%A1%88%E4%BE%8B%E4%B8%80%E6%99%82%E9%96%93%E8%BB%B8%EF%BC%9ATG240229L00048%EF%BC%88%E9%A4%98%E9%A1%8D%E4%B8%8D%E8%B6%B3%EF%BC%89"><span class="toc-number">1.</span> <span class="toc-text">案例一時間軸：TG240229L00048（餘額不足）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%A1%88%E4%BE%8B%E4%BA%8C%E9%8F%88%E8%B7%AF%E5%B0%8D%E7%85%A7%EF%BC%9ATG240510P00022-TG240205L00095%EF%BC%88DB-Timeout%EF%BC%89"><span class="toc-number">2.</span> <span class="toc-text">案例二鏈路對照：TG240510P00022 &#x2F; TG240205L00095（DB Timeout）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#TwoCTwoPPayChannelService-cs-%E2%80%94-IsRefund-%E7%9A%84%E9%80%80%E6%AC%BE%E5%89%8D%E7%BD%AE%E6%AA%A2%E6%9F%A5"><span class="toc-number">2.1.</span> <span class="toc-text">TwoCTwoPPayChannelService.cs — IsRefund() 的退款前置檢查</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#TwoCTwoPPlugin-cs-%E2%80%94-Refund-%E8%88%87-RefundQuery-%E7%9A%84%E5%9B%9E%E6%87%89%E7%A2%BC%E8%BD%89%E6%8F%9B"><span class="toc-number">2.2.</span> <span class="toc-text">TwoCTwoPPlugin.cs — Refund() 與 RefundQuery() 的回應碼轉換</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Grouping-%E8%88%87-Finish-%E5%85%A9%E9%9A%8E%E6%AE%B5%E6%98%AF%E6%80%8E%E9%BA%BC%E9%8A%9C%E6%8E%A5%E7%9A%84"><span class="toc-number">3.</span> <span class="toc-text">Grouping 與 Finish 兩階段是怎麼銜接的</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Post</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2027/03/16/DeepType-AI-Thinking-Hallucination/" title="Hallucination"><img src="https://raw.githubusercontent.com/CHI-KEKE/pics/refs/heads/main/AI/landing.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Hallucination"/></a><div class="content"><a class="title" href="/2027/03/16/DeepType-AI-Thinking-Hallucination/" title="Hallucination">Hallucination</a><time datetime="2027-03-16T03:10:11.000Z" title="Created 2027-03-16 11:10:11">2027-03-16</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/07/Language-live-buy-web-api-pure/" title="LiveBuy 直播後台的多語系怎麼設計？"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/language/landing.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="LiveBuy 直播後台的多語系怎麼設計？"/></a><div class="content"><a class="title" href="/2026/12/07/Language-live-buy-web-api-pure/" title="LiveBuy 直播後台的多語系怎麼設計？">LiveBuy 直播後台的多語系怎麼設計？</a><time datetime="2026-12-07T06:30:00.000Z" title="Created 2026-12-07 14:30:00">2026-12-07</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/07/Language-live-buy-web-api/" title="LiveBuy 直播後台的多語系怎麼設計？"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/language/landing.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="LiveBuy 直播後台的多語系怎麼設計？"/></a><div class="content"><a class="title" href="/2026/12/07/Language-live-buy-web-api/" title="LiveBuy 直播後台的多語系怎麼設計？">LiveBuy 直播後台的多語系怎麼設計？</a><time datetime="2026-12-07T06:30:00.000Z" title="Created 2026-12-07 14:30:00">2026-12-07</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/27/PromotionReward-%E7%AD%89%E7%B4%9A%E8%A8%88%E7%AE%97%E4%BA%8B%E4%BB%B6/" title="等級計算事件"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/promotion/promotionreward.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="等級計算事件"/></a><div class="content"><a class="title" href="/2026/11/27/PromotionReward-%E7%AD%89%E7%B4%9A%E8%A8%88%E7%AE%97%E4%BA%8B%E4%BB%B6/" title="等級計算事件">等級計算事件</a><time datetime="2026-11-27T09:09:00.000Z" title="Created 2026-11-27 17:09:00">2026-11-27</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/15/PromotionReward-%E6%AD%A3%E5%BC%8F%E7%B5%A6%E5%88%B8%E5%9B%9E%E9%A5%8B%E8%A8%AD%E8%A8%88/" title="正式給券回饋設計"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/promotion/promotionreward.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="正式給券回饋設計"/></a><div class="content"><a class="title" href="/2026/11/15/PromotionReward-%E6%AD%A3%E5%BC%8F%E7%B5%A6%E5%88%B8%E5%9B%9E%E9%A5%8B%E8%A8%AD%E8%A8%88/" title="正式給券回饋設計">正式給券回饋設計</a><time datetime="2026-11-15T06:55:00.000Z" title="Created 2026-11-15 14:55:00">2026-11-15</time></div></div></div></div></div></div></main><footer id="footer" style="background-image: url('https://i.imgur.com/yZlXwed.png')"><div id="footer-wrap"><div class="copyright">&copy;2024 - 2026 By Allen</div><div class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div><div class="footer_custom_text">What you'll find out there is boundless freedom !</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="Read Mode"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="Toggle Between Light And Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Setting"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table Of Contents"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="Back To Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=4.13.0"></script><script src="/js/main.js?v=4.13.0"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"><script>(() => {
   const $mermaid = document.querySelectorAll('#article-container .mermaid-wrap, #article-container pre.mermaid')
   if ($mermaid.length === 0) return
   const mermaidItems = Array.from($mermaid).map((item, index) => ({
