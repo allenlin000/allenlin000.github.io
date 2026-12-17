@@ -7,7 +7,7 @@
 <meta property="og:locale">
 <meta property="og:image" content="https://i.imgur.com/f2eWUWv.png">
 <meta property="article:published_time" content="2026-09-24T06:10:00.000Z">
-<meta property="article:modified_time" content="2026-12-17T04:13:00.914Z">
+<meta property="article:modified_time" content="2026-12-17T05:55:13.047Z">
 <meta property="article:author" content="Allen">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://i.imgur.com/f2eWUWv.png"><link rel="shortcut icon" href="/img/kiwibird.png"><link rel="canonical" href="https://allenlin000.github.io.git/2026/09/24/Payment-Stripe-ApplePay/"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=4.13.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
@@ -55,7 +55,7 @@
   isHome: false,
   isHighlightShrink: false,
   isToc: true,
-  postUpdate: '2026-12-17 12:13:00'
+  postUpdate: '2026-12-17 13:55:13'
 }</script><script>(win=>{
       win.saveToLocal = {
         set: (key, value, ttl) => {
@@ -152,7 +152,7 @@
         }
       }
       detectApple()
-    })(window)</script><meta name="generator" content="Hexo 7.2.0"></head><body><div id="web_bg"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="https://i.imgur.com/q4xr50n.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">293</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">57</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">42</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> Music</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> Movie</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url('https://i.imgur.com/f2eWUWv.png')"><nav id="nav"><span id="blog-info"><a href="/" title="平屋慢生活"><span class="site-name">平屋慢生活</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> Music</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> Movie</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">Stripe Apple Pay：憑證、金鑰與付款全貌</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2026-09-24T06:10:00.000Z" title="Created 2026-09-24 14:10:00">2026-09-24</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-12-17T04:13:00.914Z" title="Updated 2026-12-17 12:13:00">2026-12-17</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Payment/">Payment</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="Stripe Apple Pay：憑證、金鑰與付款全貌"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><div class="tabs" id="stripe_applepay"><ul class="nav-tabs"><button type="button" class="tab  active" data-href="stripe_applepay-1">全貌</button><button type="button" class="tab " data-href="stripe_applepay-2">CSR</button><button type="button" class="tab " data-href="stripe_applepay-3">憑證</button><button type="button" class="tab " data-href="stripe_applepay-4">App 金鑰</button><button type="button" class="tab " data-href="stripe_applepay-5">帳戶與金鑰</button><button type="button" class="tab " data-href="stripe_applepay-6">付款鏈路</button></ul><div class="tab-contents"><div class="tab-item-content active" id="stripe_applepay-1"><style>
+    })(window)</script><meta name="generator" content="Hexo 7.2.0"></head><body><div id="web_bg"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="https://i.imgur.com/q4xr50n.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">293</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">57</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">42</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> Music</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> Movie</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url('https://i.imgur.com/f2eWUWv.png')"><nav id="nav"><span id="blog-info"><a href="/" title="平屋慢生活"><span class="site-name">平屋慢生活</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> Music</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> Movie</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">Stripe Apple Pay：憑證、金鑰與付款全貌</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2026-09-24T06:10:00.000Z" title="Created 2026-09-24 14:10:00">2026-09-24</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-12-17T05:55:13.047Z" title="Updated 2026-12-17 13:55:13">2026-12-17</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Payment/">Payment</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="Stripe Apple Pay：憑證、金鑰與付款全貌"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><div class="tabs" id="stripe_applepay"><ul class="nav-tabs"><button type="button" class="tab  active" data-href="stripe_applepay-1">全貌</button><button type="button" class="tab " data-href="stripe_applepay-2">CSR</button><button type="button" class="tab " data-href="stripe_applepay-3">憑證</button><button type="button" class="tab " data-href="stripe_applepay-4">App 金鑰</button><button type="button" class="tab " data-href="stripe_applepay-5">帳戶與金鑰</button><button type="button" class="tab " data-href="stripe_applepay-6">付款鏈路</button></ul><div class="tab-contents"><div class="tab-item-content active" id="stripe_applepay-1"><style>
 .sap-hero{background:linear-gradient(135deg,#352b80 0%,#635bff 74%,#827cff 100%);color:#fff;border-radius:18px;padding:32px 34px;margin:0 0 26px;box-shadow:0 14px 30px rgba(71,62,155,.18)}
 .sap-hero .sap-eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;opacity:.82}
 .sap-hero .sap-title{color:#fff;font-size:1.65rem;font-weight:800;line-height:1.35;margin:12px 0 10px}
@@ -618,38 +618,38 @@
 </tbody></table>
 </details>
 
-<div class="sap-section">設計建議：分開保存目前與目標版本</div>
+<div class="sap-section">帳戶切換建議</div>
 
-<p class="sap-lead">以下是改善提案。現行程式以單一 <code>AccountType</code> 搭配日期推算目前類型；提案將目前付款設定與預備切換的設定分開保存。</p>
+<p class="sap-lead">沿用上面的例子：DB 寫 <code>CustomTest</code>，啟用日期未到，程式實際用 <code>Standard</code>。建議直接保存「現在用 Standard」與「準備改用 CustomTest」，讓目前收款帳戶一眼可見。以下是設計建議，現行程式尚未這樣保存。</p>
 
-<div class="sap-version-grid">
-<div><small>目前使用</small><strong>standard-test-v1</strong><p>帳戶類型、模式與金鑰參照</p></div>
-<div><small>準備啟用</small><strong>custom-test-v2</strong><p>帳戶類型、模式與金鑰參照</p></div>
+<div class="sap-example-route" role="img" aria-label="切換前的新付款使用 Standard 與商店自己的公開金鑰；切換後的新付款使用 CustomTest 與平台共用的公開金鑰">
+<div><small>切換前的新付款</small><strong>Standard</strong><span>App 使用商店自己的公開金鑰；後端使用 Standard 對應的 secret key。</span></div>
+<b aria-hidden="true">→</b>
+<div><small>切換後的新付款</small><strong>CustomTest</strong><span>App 使用平台共用的公開金鑰；後端使用 CustomTest 對應的 secret key。</span></div>
 </div>
 
-<div class="sap-key-route" role="img" aria-label="後台立即啟用與排程計畫到期都進入同一個目標設定驗證；驗證通過則原子更新目前版本並記錄時間，失敗則保留目前版本並記錄原因">
+<p class="sap-lead">先備好 CustomTest 的帳戶與金鑰。操作人員可以在後台按「啟用」，也可以預約時間交給排程；兩種方式走同一段切換流程。</p>
+
+<div class="sap-key-route" role="img" aria-label="後台按啟用或排程時間到後，檢查 CustomTest 帳戶與金鑰；齊全就把目前使用的帳戶改成 CustomTest，缺漏則繼續使用 Standard">
 <div class="sap-route-fork">
-<div><strong>後台</strong><p>按下立即啟用</p></div>
-<div><strong>排程</strong><p>取出時間已到的計畫</p></div>
+<div><strong>後台按「啟用」</strong><p>操作人員手動切換。</p></div>
+<div><strong>預約時間到了</strong><p>排程觸發切換。</p></div>
 </div>
-<div class="sap-route-arrow" aria-hidden="true">↓ 共用流程</div>
-<div class="sap-route-stage"><span class="sap-route-badge">1</span><div><strong>驗證目標設定與計畫</strong><p>核對目標設定可用、計畫仍有效。</p></div></div>
+<div class="sap-route-arrow" aria-hidden="true">↓</div>
+<div class="sap-route-stage"><span class="sap-route-badge">1</span><div><strong>檢查 CustomTest 帳戶與金鑰</strong><p>確認新付款需要的設定已備齊。</p></div></div>
 <div class="sap-route-fork">
-<div><strong>通過</strong><p>原子更新目前版本指向，記錄實際啟用時間。</p></div>
-<div><strong>未通過</strong><p>保留目前版本，記錄原因。</p></div>
+<div><strong>設定齊全</strong><p>把「目前使用的帳戶」改成 CustomTest；之後的新付款用 CustomTest。</p></div>
+<div><strong>設定缺漏</strong><p>繼續使用 Standard，並記下切換失敗的原因。</p></div>
 </div>
 </div>
-
-<p class="sap-caption">版本名稱是示例。人工操作與排程共用啟用流程，記錄預定與實際時間；金鑰保存在受控儲存中，版本只保存參照。</p>
 
 <details>
-<summary>切換時要處理的條件與另一種啟用方式</summary>
+<summary>切換時還要顧到的舊付款</summary>
 
 <ul>
-<li><strong>避免重複切換</strong>：按鈕與排程同時觸發時，以交易與版本條件保證一個計畫只生效一次。</li>
-<li><strong>付款綁定版本</strong>：付款工作階段建立時就綁定版本，App 與後端沿用同一版本。</li>
-<li><strong>舊交易保留原帳戶</strong>：新付款使用新版本；既有付款的查詢、退款與後續處理使用原帳戶脈絡。</li>
-<li><strong>另一種方式</strong>：保存切換前後版本與生效時間，在讀取時選擇目前版本；由同一種機制決定目前版本。</li>
+<li>付款開始時記下所用帳戶，讓這筆付款的 App 與後端使用相配的金鑰。</li>
+<li>切換後，先前用 Standard 建立的付款仍用 Standard 帳戶查詢、退款。</li>
+<li>後台與排程同時觸發時，只執行一次切換，並記錄實際切換時間。</li>
 </ul>
 </details></div><div class="tab-item-content" id="stripe_applepay-6"><h2 id="付款鏈路"><a href="#付款鏈路" class="headerlink" title="付款鏈路"></a>付款鏈路</h2><p class="sap-lead">以下從香港站結帳頁可見的 App 回呼開始，追蹤 <code>paymentMethodId</code> 如何送到 Stripe，以及 <code>client_secret</code> 如何回到 App。原生 App 與 Stripe SDK 的內部處理尚未核對。</p>
 
