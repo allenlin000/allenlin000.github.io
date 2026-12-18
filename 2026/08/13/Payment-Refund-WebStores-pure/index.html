@@ -1,0 +1,435 @@
+<!DOCTYPE html><html lang="zh" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>WebStore 退貨退費：數量、退款欄位與跨庫處理 | 平屋慢生活</title><meta name="author" content="Allen"><meta name="copyright" content="Allen"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="ffffff"><meta name="description" content="全貌會員訂單明細會同時使用子單原始資料、後續取消／退貨異動，以及已建立的退款單。這三種資料回答不同問題：還剩幾件、目前金額是多少、已有多少正式退款紀錄。 flowchart TD   TS[&quot;TS 原始值&quot;] --&gt; DETAIL[&quot;組裝訂單明細&quot;]   FLOW[&quot;取消／退貨／補退異動&quot;] --&gt; DETAIL   REF[&quot;正式退款單&quot;] --&gt; DETAIL   DETAIL --&gt; CUR">
+<meta property="og:type" content="article">
+<meta property="og:title" content="WebStore 退貨退費：數量、退款欄位與跨庫處理">
+<meta property="og:url" content="https://allenlin000.github.io.git/2026/08/13/Payment-Refund-WebStores-pure/">
+<meta property="og:site_name" content="平屋慢生活">
+<meta property="og:description" content="全貌會員訂單明細會同時使用子單原始資料、後續取消／退貨異動，以及已建立的退款單。這三種資料回答不同問題：還剩幾件、目前金額是多少、已有多少正式退款紀錄。 flowchart TD   TS[&quot;TS 原始值&quot;] --&gt; DETAIL[&quot;組裝訂單明細&quot;]   FLOW[&quot;取消／退貨／補退異動&quot;] --&gt; DETAIL   REF[&quot;正式退款單&quot;] --&gt; DETAIL   DETAIL --&gt; CUR">
+<meta property="og:locale">
+<meta property="og:image" content="https://raw.githubusercontent.com/CHI-KEKE/Payment/refs/heads/master/pics/Refund/webstore-refund-landing.png">
+<meta property="article:published_time" content="2026-08-13T07:42:00.000Z">
+<meta property="article:modified_time" content="2026-12-18T03:15:30.783Z">
+<meta property="article:author" content="Allen">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/CHI-KEKE/Payment/refs/heads/master/pics/Refund/webstore-refund-landing.png"><link rel="shortcut icon" href="/img/kiwibird.png"><link rel="canonical" href="https://allenlin000.github.io.git/2026/08/13/Payment-Refund-WebStores-pure/"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=4.13.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
+  copy: {
+    success: 'Copy Successful',
+    error: 'Copy Error',
+    noSupport: 'Browser Not Supported'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: 'days',
+  dateSuffix: {
+    just: 'Just now',
+    min: 'minutes ago',
+    hour: 'hours ago',
+    day: 'days ago',
+    month: 'months ago'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.11.1/dist/infinitegrid.min.js',
+    buttonText: 'Load More'
+  },
+  isPhotoFigcaption: false,
+  islazyload: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'WebStore 退貨退費：數量、退款欄位與跨庫處理',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: false,
+  postUpdate: '2026-12-18 11:15:30'
+}</script><script>(win=>{
+      win.saveToLocal = {
+        set: (key, value, ttl) => {
+          if (ttl === 0) return
+          const now = Date.now()
+          const expiry = now + ttl * 86400000
+          const item = {
+            value,
+            expiry
+          }
+          localStorage.setItem(key, JSON.stringify(item))
+        },
+      
+        get: key => {
+          const itemStr = localStorage.getItem(key)
+      
+          if (!itemStr) {
+            return undefined
+          }
+          const item = JSON.parse(itemStr)
+          const now = Date.now()
+      
+          if (now > item.expiry) {
+            localStorage.removeItem(key)
+            return undefined
+          }
+          return item.value
+        }
+      }
+    
+      win.getScript = (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        script.onerror = reject
+        script.onload = script.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          script.onload = script.onreadystatechange = null
+          resolve()
+        }
+
+        Object.keys(attr).forEach(key => {
+          script.setAttribute(key, attr[key])
+        })
+
+        document.head.appendChild(script)
+      })
+    
+      win.getCSS = (url, id = false) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onerror = reject
+        link.onload = link.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          link.onload = link.onreadystatechange = null
+          resolve()
+        }
+        document.head.appendChild(link)
+      })
+    
+      win.activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      win.activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', 'ffffff')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+        if (t === 'dark') activateDarkMode()
+        else if (t === 'light') activateLightMode()
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+      const detectApple = () => {
+        if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+          document.documentElement.classList.add('apple')
+        }
+      }
+      detectApple()
+    })(window)</script><meta name="generator" content="Hexo 7.2.0"></head><body><div id="web_bg"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="https://i.imgur.com/q4xr50n.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">295</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">57</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">42</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> Music</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> Movie</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url('https://raw.githubusercontent.com/CHI-KEKE/Payment/refs/heads/master/pics/Refund/webstore-refund-landing.png')"><nav id="nav"><span id="blog-info"><a href="/" title="平屋慢生活"><span class="site-name">平屋慢生活</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> Music</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> Movie</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">WebStore 退貨退費：數量、退款欄位與跨庫處理</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2026-08-13T07:42:00.000Z" title="Created 2026-08-13 15:42:00">2026-08-13</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-12-18T03:15:30.783Z" title="Updated 2026-12-18 11:15:30">2026-12-18</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Payment/">Payment</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="WebStore 退貨退費：數量、退款欄位與跨庫處理"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><h2 id="全貌"><a href="#全貌" class="headerlink" title="全貌"></a>全貌</h2><p>會員訂單明細會同時使用子單原始資料、後續取消／退貨異動，以及已建立的退款單。這三種資料回答不同問題：<strong>還剩幾件、目前金額是多少、已有多少正式退款紀錄</strong>。</p>
+<pre class="mermaid">flowchart TD
+  TS["TS 原始值"] --> DETAIL["組裝訂單明細"]
+  FLOW["取消／退貨／補退異動"] --> DETAIL
+  REF["正式退款單"] --> DETAIL
+  DETAIL --> CURRENT["目前數量與金額"]
+  DETAIL --> REFUND["退款欄位"]</pre>
+
+<p>退貨申請則是另一條流程：前台建立 <code>ReturnGoodsRequest</code>，排程匯入 ERP 並建立 NMQV2 Task，ERP Worker 後續處理退貨。第六、七個分頁分別說明資料關係與跨庫交接。</p>
+<table>
+<thead>
+<tr>
+<th>本文縮寫</th>
+<th>意義</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>TG</td>
+<td>訂單群組</td>
+</tr>
+<tr>
+<td>TM</td>
+<td>一張訂單主單</td>
+</tr>
+<tr>
+<td>TS</td>
+<td><code>TradesOrderSlave</code>，主單內的一筆商品子單</td>
+</tr>
+</tbody></table>
+<p>程式來源：<code>MemberTradesOrderService.ArrangeRefundInfo</code>、<code>ArrangePartialQtyCancelInfo</code>、<code>ReturnGoodsRequestRepository.CreateReturnGoodsRequest</code>。原稿提到的 <code>MG260204P00004</code>／TS <code>16434</code> 是追查案例識別碼；本文沒有該筆完整欄位值，因此下方試算另用假設數字。</p>
+<h2 id="數量與金額"><a href="#數量與金額" class="headerlink" title="數量與金額"></a>數量與金額</h2><h3 id="原始值如何變成目前值"><a href="#原始值如何變成目前值" class="headerlink" title="原始值如何變成目前值"></a>原始值如何變成目前值</h3><p>在退貨申請情境，<code>ArrangePartialQtyCancelInfo</code> 逐筆處理 TS。數量扣除已取消與已退貨的件數；金額再納入取消、退貨及補退價差。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">目前 Qty = 原始 Qty − CancelQty − ReturnGoodsQty</span><br><span class="line">目前 TotalPayment = 原始 TotalPayment − CancelTotalPayment</span><br><span class="line">                     − ReturnGoodsTotalPayment + OrderSpreadsAmount</span><br></pre></td></tr></table></figure>
+
+<p>原始碼對應：</p>
+<figure class="highlight csharp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">entity.Qty = entity.Qty - entity.OrderSlaveFlowCancelQty</span><br><span class="line">                        - entity.OrderSlaveFlowReturnGoodsQty;</span><br><span class="line">entity.TotalPayment = entity.TotalPayment</span><br><span class="line">    - entity.OrderSlaveFlowCancelTotalPayment</span><br><span class="line">    - entity.OrderSlaveFlowReturnGoodsTotalPayment</span><br><span class="line">    + entity.OrderSlaveFlowOrderSpreadsAmount;</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>輸入</th>
+<th>在公式中的位置</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Qty</code>、<code>TotalPayment</code></td>
+<td>TS 原始基準值</td>
+</tr>
+<tr>
+<td><code>OrderSlaveFlowCancelQty</code>、<code>OrderSlaveFlowReturnGoodsQty</code></td>
+<td>從原始數量扣除</td>
+</tr>
+<tr>
+<td><code>OrderSlaveFlowCancelTotalPayment</code>、<code>OrderSlaveFlowReturnGoodsTotalPayment</code></td>
+<td>依儲存值的正負號帶入相減項</td>
+</tr>
+<tr>
+<td><code>OrderSlaveFlowOrderSpreadsAmount</code></td>
+<td>依儲存值的正負號帶入相加項</td>
+</tr>
+</tbody></table>
+<p>例如原始數量 3 件，取消 1 件、退貨 1 件，目前數量為 <code>3 − 1 − 1 = 1</code> 件。若只示範「取消與退貨金額欄位均為正 300、補收為正 50」這組<strong>假設輸入</strong>，金額會是 <code>900 − 300 − 300 + 50 = 350</code>。原始碼註解對金額正負號的描述與這組假設不同；實際訂單必須核對欄位寫入端及資料值，不能用這個示例推定正式資料的符號。</p>
+<h2 id="退款欄位"><a href="#退款欄位" class="headerlink" title="退款欄位"></a>退款欄位</h2><h3 id="估算欄位與正式退款欄位各自怎麼來"><a href="#估算欄位與正式退款欄位各自怎麼來" class="headerlink" title="估算欄位與正式退款欄位各自怎麼來"></a>估算欄位與正式退款欄位各自怎麼來</h3><p><code>ArrangeRefundInfo</code> 會分別計算 <code>PartialRefundAmount</code> 與 <code>TotalRefundAmount</code>。程式並沒有在這裡寫出「正式退款單出現時，把前者覆蓋成後者」的賦值。</p>
+<pre class="mermaid">flowchart LR
+  FLAG["補退價差小於 0，或有部分數量取消"] --> PART["PartialRefundAmount"]
+  C["CancelTotalPayment"] --> PART
+  S["OrderSpreadsAmount"] --> PART
+  R["同一 TS 的 RefundRequest"] --> FILTER["排除 SalesOrderFee"]
+  FILTER --> TOTAL["TotalRefundAmount"]</pre>
+
+<table>
+<thead>
+<tr>
+<th>欄位</th>
+<th>程式計算方式</th>
+<th>條件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>PartialRefundAmount</code></td>
+<td><code>−CancelTotalPayment + OrderSpreadsAmount</code></td>
+<td><code>IsExistsOrderSpreadAmount</code> 或 <code>IsExistsPartialQtyCancel</code> 為真</td>
+</tr>
+<tr>
+<td><code>TotalRefundAmount</code></td>
+<td><code>−Sum(RefundRequest_Amount)</code>，排除 <code>SalesOrderFee</code></td>
+<td>該 TS 找到商品類退款單</td>
+</tr>
+</tbody></table>
+<p><code>IsExistsOrderSpreadAmount</code> 由 <code>OrderSlaveFlowOrderSpreadsAmount &lt; 0</code> 設定；<code>IsExistsPartialQtyCancel</code> 由 <code>IsPartialQtyCancel(CancelQty, Qty)</code> 判斷。後者在取消數量為 0 時回傳 false，取消數量小於原始購買數量時回傳 true。</p>
+<p><code>ShowRefundInfo</code> 另由使用者可見狀態 <code>RefundProcessing</code>、<code>RefundFinish</code>、<code>RefundFail</code>，或上述兩個部分退款旗標決定。它控制退款資訊區塊是否顯示；前端具體選擇哪個欄位，仍須以對應畫面實作確認。</p>
+<h2 id="運費"><a href="#運費" class="headerlink" title="運費"></a>運費</h2><h3 id="運費類型與退款紀錄是兩件事"><a href="#運費類型與退款紀錄是兩件事" class="headerlink" title="運費類型與退款紀錄是兩件事"></a>運費類型與退款紀錄是兩件事</h3><p><code>ShopShippingType_FeeTypeDef</code> 記錄商店當時使用的運費規則類型。<code>Fixed</code>、<code>Free</code>、<code>OverPrice</code>、<code>PriceRule</code>、<code>WeightBilling</code> 分別對應固定、免運、滿額、多階及重量計費。類型本身不會建立退款單；門檻與金額仍依商店設定及訂單資料判斷。</p>
+<p>運費附在 TM 底下某筆 TS，不保證是第一筆。訂單明細要查<strong>已有的運費退款紀錄</strong>時，先用 TM Code 找出掛載運費的 TS Code，再查 <code>SourceDef = SalesOrderFee</code> 的 <code>RefundRequest</code>。</p>
+<pre class="mermaid">flowchart TD
+  TM["TM Code"] --> SP["找出運費掛載 TS"]
+  SP --> TS["掛載運費的 TS Code"]
+  TS --> FIND{"有 SalesOrderFee 退款單？"}
+  FIND -->|有| SHOW["顯示運費退款資訊"]
+  FIND -->|無| HIDE["不顯示該區塊"]</pre>
+
+<p><code>ArrangeRefundInfo</code> 把運費退款單從商品退款加總中排除，並在找到運費退款單時設定 <code>tm.ShowShippingFeeRefundInfo = true</code>。這是<strong>查詢與顯示</strong>路徑。建立運費退款單是 ERP 端的另一條路徑；已查到 <code>csp_ReturnSalesOrderFee</code>，以及全部取消條件下由 <code>csp_BatchGeneratePaymentRequest</code> 呼叫 <code>csp_GenerateCreditCardRefundRequestSalesOrderFee</code> 的程式。這些來源不足以推定每次退貨都會自動退運費，也不足以單憑 mweb 沒有呼叫入口就斷言所有其餘情境只能人工處理。</p>
+<h2 id="退貨資格"><a href="#退貨資格" class="headerlink" title="退貨資格"></a>退貨資格</h2><h3 id="勾選商品後的檢查順序"><a href="#勾選商品後的檢查順序" class="headerlink" title="勾選商品後的檢查順序"></a>勾選商品後的檢查順序</h3><p><code>ReturnGoodsRequestService</code> 先執行 <code>ValidatSelectedTradesOrderSlaveList</code>，檢查有勾選、退貨原因、TS 是否屬於訂單及可退貨性；若涉及未攤提活動，也在這一步檢查勾選組合。接著 <code>ValidatePartialReturn</code> 依序檢查：</p>
+<table>
+<thead>
+<tr>
+<th>順序</th>
+<th>條件</th>
+<th>結果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><code>IsPartialReturnBlockedByGiftCard()</code> 為 true</td>
+<td>拋出「禮物卡不允許部分退貨」</td>
+</tr>
+<tr>
+<td>2</td>
+<td>商店 <code>IsPartialReturnGoodsEnabled</code> 為 true</td>
+<td>此項檢查通過</td>
+</tr>
+<tr>
+<td>3</td>
+<td>沒有活動，也沒有加價購</td>
+<td>此項檢查通過</td>
+</tr>
+<tr>
+<td>4</td>
+<td>所有 TS 的 <code>HasPartialReturn</code> 都為 true</td>
+<td>此項檢查通過</td>
+</tr>
+<tr>
+<td>5</td>
+<td>沒有選到「不可部分退但可退貨」的 TS</td>
+<td>此項檢查通過</td>
+</tr>
+<tr>
+<td>6</td>
+<td>選到上述 TS，卻漏選同組其他必須一起退的 TS</td>
+<td>拋出「不允許部分退貨」；沒有漏選則通過</td>
+</tr>
+</tbody></table>
+<p>「通過」只表示 <code>ValidatePartialReturn</code> 沒有因這些條件拋出例外；同一申請還有組合商品、加價購等其他驗證。商店開關由 <code>ArrangeShopPartialSetting</code> 取得。</p>
+<h2 id="資料關係"><a href="#資料關係" class="headerlink" title="資料關係"></a>資料關係</h2><h3 id="一筆退貨涉及哪些資料"><a href="#一筆退貨涉及哪些資料" class="headerlink" title="一筆退貨涉及哪些資料"></a>一筆退貨涉及哪些資料</h3><p>原稿標為「四張表」，實際列出的是五張。<code>OrderSlaveFlow</code> 保留 TS 的流程狀態、取消／退貨數量與金額，並記錄退貨申請及 ERP 退貨明細的關聯 Id；退款單則以 TS Code 與來源類型供查詢。</p>
+<pre class="mermaid">flowchart TD
+  subgraph WEB["WebStore DB"]
+    TS["TradesOrderSlave：商品子單"] -->|TS Id| FLOW["OrderSlaveFlow：狀態與異動"]
+    FLOW -->|ReturnGoodsRequestId| REQ["ReturnGoodsRequest：退貨申請"]
+  end
+  subgraph ERP["ERP DB"]
+    RGO["ReturnGoodsOrderSlave：驗退明細"]
+    REF["RefundRequest：退款單"]
+  end
+  FLOW -.->|ReturnGoodsOrderSlaveId| RGO
+  REF -.->|TS Code、SourceDef| TS</pre>
+
+<table>
+<thead>
+<tr>
+<th>資料</th>
+<th>主要用途</th>
+<th>本文可核對的連接欄位</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>TradesOrderSlave</code></td>
+<td>原始商品子單</td>
+<td>TS Id、TS Code</td>
+</tr>
+<tr>
+<td><code>OrderSlaveFlow</code></td>
+<td>狀態、數量／金額異動及關聯 Id</td>
+<td><code>OrderSlaveFlow_TradesOrderSlaveId</code>、<code>OrderSlaveFlow_ReturnGoodsRequestId</code>、<code>OrderSlaveFlow_ReturnGoodsOrderSlaveId</code></td>
+</tr>
+<tr>
+<td><code>ReturnGoodsRequest</code></td>
+<td>前台退貨申請</td>
+<td><code>ReturnGoodsRequest_Id</code>、<code>ReturnGoodsRequest_TradesOrderSlaveId</code></td>
+</tr>
+<tr>
+<td><code>ReturnGoodsOrderSlave</code></td>
+<td>ERP 退貨處理明細</td>
+<td>由 <code>OrderSlaveFlow_ReturnGoodsOrderSlaveId</code> 指向</td>
+</tr>
+<tr>
+<td><code>RefundRequest</code></td>
+<td>退款來源、狀態與金額</td>
+<td><code>RefundRequest_TradesOrderSlaveCode</code>、<code>RefundRequest_SourceDef</code></td>
+</tr>
+</tbody></table>
+<p>前台建立 <code>ReturnGoodsRequest</code> 後，<code>CreateReturnGoodsRequest</code> 把新 Id 回填到 <code>OrderSlaveFlow_ReturnGoodsRequestId</code>，並將申請狀態設為 <code>WaitingToTrans</code>。圖中的虛線表示跨庫 Id／Code 對照，不表示跨庫即時 SQL JOIN，也不暗示每一筆退貨申請都已產生退款單。</p>
+<h2 id="跨庫處理"><a href="#跨庫處理" class="headerlink" title="跨庫處理"></a>跨庫處理</h2><h3 id="退貨申請如何交給-ERP"><a href="#退貨申請如何交給-ERP" class="headerlink" title="退貨申請如何交給 ERP"></a>退貨申請如何交給 ERP</h3><p>退貨與取消申請使用 <code>NMQV2_ImportWebStoreDBRequestDataToERPDB</code> 這支 SQL Server Agent Job。它先匯入 WebStoreDB 的待轉單資料，再掃描 ERPDB 裡待處理的申請，逐筆建立 NMQV2 Task。選取範圍是符合狀態的資料，並非以某個 TG 為參數的付款成功轉單。</p>
+<pre class="mermaid">sequenceDiagram
+  participant W as WebStore DB
+  participant J as SQL Agent Job
+  participant E as ERP DB
+  participant Q as NMQV2 Task
+  participant P as ERP Worker
+  W->>W: 寫入 ReturnGoodsRequest / WaitingToTrans
+  J->>W: 讀取待轉單申請
+  W-->>J: 符合狀態的資料
+  J->>E: csp_ImportWebStoreDBRequestDataToERPDB
+  J->>E: 掃描 ERP 待轉單申請
+  E-->>J: 各申請 Id
+  loop 每筆仍符合狀態的申請
+    J->>E: 更新為 WaitingToProcess
+    J->>Q: 建立 Task，Data 為申請 Id
+  end
+  P->>Q: 取得 Task
+  P->>E: 處理退貨申請
+  P->>E: 呼叫狀態同步 SP
+  E->>W: 回寫申請狀態</pre>
+
+<pre class="mermaid">flowchart TD
+  W["WebStore DB：待轉單申請"] --> J["Job：匯入 ERP DB"]
+  J --> E["ERP DB：待轉單申請"]
+  E --> T["Job：逐筆建立 NMQV2 Task"]
+  T --> P["ERP Worker：處理申請"]
+  P --> S["狀態同步回 WebStore DB"]</pre>
+
+<p><code>ReturnGoodsOrderBatchInsert</code> 處理退貨 Task；取消申請對應 <code>CancelOrderProcess</code>。ERP 後續的退貨明細與退款單產生條件依 Worker 與付款方式而異，不能只從「Task 已建立」推定退款已完成。</p>
+<p>商品退貨與運費退款也分開記錄：商品的退貨處理落在 <code>ReturnGoodsOrderSlave</code>；運費退款以 <code>SourceDef = SalesOrderFee</code> 的 <code>RefundRequest</code> 辨認。即使同一張訂單的多筆 TS 都退貨，也不能把運費當作額外一筆商品退貨明細。</p>
+<p>程式核對位置：<code>ReturnGoodsRequestRepository.CreateReturnGoodsRequest</code>、<code>csp_ImportWebStoreDBRequestDataToERPDB</code>、Job <code>NMQV2_ImportWebStoreDBRequestDataToERPDB</code>、<code>ReturnGoodsOrderBatchInsert</code>、<code>csp_SyncERPDBReturnGoodsRequestStatusToWebStoreDB</code>。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>Author: </span><span class="post-copyright-info"><a href="https://allenlin000.github.io.git">Allen</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>Link: </span><span class="post-copyright-info"><a href="https://allenlin000.github.io.git/2026/08/13/Payment-Refund-WebStores-pure/">https://allenlin000.github.io.git/2026/08/13/Payment-Refund-WebStores-pure/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>Copyright Notice: </span><span class="post-copyright-info">All articles in this blog are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless stating additionally.</span></div></div><div class="tag_share"><div class="post-meta__tag-list"></div><div class="post_share"><div class="social-share" data-image="https://raw.githubusercontent.com/CHI-KEKE/Payment/refs/heads/master/pics/Refund/webstore-refund-landing.png" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><div class="prev-post pull-left"><a href="/2026/08/13/Payment-Refund-WebStores/" title="WebStore 退貨退費：數量、退款欄位與跨庫處理"><img class="cover" src="https://raw.githubusercontent.com/CHI-KEKE/Payment/refs/heads/master/pics/Refund/webstore-refund-landing.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="pagination-info"><div class="label">Previous</div><div class="prev_info">WebStore 退貨退費：數量、退款欄位與跨庫處理</div></div></a></div><div class="next-post pull-right"><a href="/2026/08/14/DB-MySQL-2/" title="MySQL-2"><img class="cover" src="https://raw.githubusercontent.com/CHI-KEKE/pics/refs/heads/main/DB/MySQL/mysql-trap3-landing.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="pagination-info"><div class="label">Next</div><div class="next_info">MySQL-2</div></div></a></div></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="https://i.imgur.com/q4xr50n.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">Allen</div><div class="author-info__description"></div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">295</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">57</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">42</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/CHI-KEKE"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="https://github.com/CHI-KEKE" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:chilly37647@gmail.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">世界上總會有一些溫暖的小角落</div></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Post</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2027/03/16/DeepType-AI-Thinking-Hallucination/" title="Hallucination"><img src="https://raw.githubusercontent.com/CHI-KEKE/pics/refs/heads/main/AI/landing.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Hallucination"/></a><div class="content"><a class="title" href="/2027/03/16/DeepType-AI-Thinking-Hallucination/" title="Hallucination">Hallucination</a><time datetime="2027-03-16T03:10:11.000Z" title="Created 2027-03-16 11:10:11">2027-03-16</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/07/Language-live-buy-web-api-pure/" title="LiveBuy 直播後台的多語系怎麼設計？"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/language/landing.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="LiveBuy 直播後台的多語系怎麼設計？"/></a><div class="content"><a class="title" href="/2026/12/07/Language-live-buy-web-api-pure/" title="LiveBuy 直播後台的多語系怎麼設計？">LiveBuy 直播後台的多語系怎麼設計？</a><time datetime="2026-12-07T06:30:00.000Z" title="Created 2026-12-07 14:30:00">2026-12-07</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/07/Language-live-buy-web-api/" title="LiveBuy 直播後台的多語系怎麼設計？"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/language/landing.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="LiveBuy 直播後台的多語系怎麼設計？"/></a><div class="content"><a class="title" href="/2026/12/07/Language-live-buy-web-api/" title="LiveBuy 直播後台的多語系怎麼設計？">LiveBuy 直播後台的多語系怎麼設計？</a><time datetime="2026-12-07T06:30:00.000Z" title="Created 2026-12-07 14:30:00">2026-12-07</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/27/PromotionReward-%E7%AD%89%E7%B4%9A%E8%A8%88%E7%AE%97%E4%BA%8B%E4%BB%B6/" title="等級計算事件"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/promotion/promotionreward.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="等級計算事件"/></a><div class="content"><a class="title" href="/2026/11/27/PromotionReward-%E7%AD%89%E7%B4%9A%E8%A8%88%E7%AE%97%E4%BA%8B%E4%BB%B6/" title="等級計算事件">等級計算事件</a><time datetime="2026-11-27T09:09:00.000Z" title="Created 2026-11-27 17:09:00">2026-11-27</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/15/PromotionReward-%E6%AD%A3%E5%BC%8F%E7%B5%A6%E5%88%B8%E5%9B%9E%E9%A5%8B%E8%A8%AD%E8%A8%88/" title="正式給券回饋設計"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/promotion/promotionreward.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="正式給券回饋設計"/></a><div class="content"><a class="title" href="/2026/11/15/PromotionReward-%E6%AD%A3%E5%BC%8F%E7%B5%A6%E5%88%B8%E5%9B%9E%E9%A5%8B%E8%A8%AD%E8%A8%88/" title="正式給券回饋設計">正式給券回饋設計</a><time datetime="2026-11-15T06:55:00.000Z" title="Created 2026-11-15 14:55:00">2026-11-15</time></div></div></div></div></div></div></main><footer id="footer" style="background-image: url('https://i.imgur.com/yZlXwed.png')"><div id="footer-wrap"><div class="copyright">&copy;2024 - 2026 By Allen</div><div class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div><div class="footer_custom_text">What you'll find out there is boundless freedom !</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="Read Mode"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="Toggle Between Light And Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Setting"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="Back To Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=4.13.0"></script><script src="/js/main.js?v=4.13.0"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"><script>(() => {
+  const $mermaid = document.querySelectorAll('#article-container .mermaid-wrap, #article-container pre.mermaid')
+  if ($mermaid.length === 0) return
+  const mermaidItems = Array.from($mermaid).map((item, index) => ({
+    item,
+    index,
+    isMermaidWrap: item.classList.contains('mermaid-wrap'),
+    source: (item.classList.contains('mermaid-wrap') ? item.firstElementChild : item).textContent
+  }))
+  const runMermaid = () => {
+    window.loadMermaid = true
+    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default'
+
+    mermaidItems.forEach(({ item, index, isMermaidWrap, source }) => {
+      if (!isMermaidWrap) item.textContent = source
+      const previousSvg = item.nextElementSibling
+      if (previousSvg && previousSvg.tagName.toLowerCase() === 'svg') previousSvg.remove()
+      const mermaidThemeConfig = '%%{init:{ \'theme\':\'' + theme + '\'}}%%\n'
+      const mermaidID = 'mermaid-' + index
+      const mermaidDefinition = mermaidThemeConfig + source
+
+      const renderFn = mermaid.render(mermaidID, mermaidDefinition)
+
+      const insertSvg = (svg) => {
+        const template = document.createElement('template')
+        template.innerHTML = svg
+        template.content.querySelectorAll('marker[id]').forEach(marker => {
+          const oldId = marker.id
+          const newId = mermaidID + '-' + oldId
+          marker.id = newId
+          template.content.querySelectorAll('[marker-start], [marker-mid], [marker-end]').forEach(element => {
+            ;['marker-start', 'marker-mid', 'marker-end'].forEach(attribute => {
+              if (element.getAttribute(attribute) === 'url(#' + oldId + ')') {
+                element.setAttribute(attribute, 'url(#' + newId + ')')
+              }
+            })
+          })
+        })
+        item.insertAdjacentHTML('afterend', template.innerHTML)
+        if (!isMermaidWrap) item.style.display = 'none'
+      }
+
+      const renderV10 = () => {
+        renderFn.then(({ svg }) => insertSvg(svg))
+      }
+
+      const renderV9 = svg => insertSvg(svg)
+
+      typeof renderFn === 'string' ? renderV9(renderFn) : renderV10()
+    })
+  }
+
+  const loadMermaid = () => {
+    window.loadMermaid ? runMermaid() : getScript('https://cdn.jsdelivr.net/npm/mermaid@10.8.0/dist/mermaid.min.js').then(runMermaid)
+  }
+
+  btf.addGlobalFn('themeChange', runMermaid, 'mermaid')
+
+  window.pjax ? loadMermaid() : document.addEventListener('DOMContentLoaded', loadMermaid)
+})()</script></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
