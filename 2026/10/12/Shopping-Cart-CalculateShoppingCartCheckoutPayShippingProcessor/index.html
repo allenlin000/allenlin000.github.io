@@ -1,13 +1,13 @@
-<!DOCTYPE html><html lang="zh" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>CalculateShoppingCartCheckoutPayShippingProcessor | 平屋慢生活</title><meta name="author" content="Allen"><meta name="copyright" content="Allen"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="ffffff"><meta name="description" content="01．處理什麼問題02．API 與流程定位03．DisplayPayTypeList04．CalculateCheckoutPayTypeAsync05．cheapestFeeShippingProfile06．預選與 canDefaultSelectedCheapest07．DisplayShippingTypeList #article-container .cps-paper{--ink:#">
+<!DOCTYPE html><html lang="zh" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>CalculateShoppingCartCheckoutPayShippingProcessor | 平屋慢生活</title><meta name="author" content="Allen"><meta name="copyright" content="Allen"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="ffffff"><meta name="description" content="01．用途02．API 與流程定位03．DisplayPayTypeList04．CalculateCheckoutPayTypeAsync05．cheapestFeeShippingProfile06．預選與 canDefaultSelectedCheapest07．DisplayShippingTypeList #article-container .cps-paper{--ink:#1f24">
 <meta property="og:type" content="article">
 <meta property="og:title" content="CalculateShoppingCartCheckoutPayShippingProcessor">
 <meta property="og:url" content="https://allenlin000.github.io.git/2026/10/12/Shopping-Cart-CalculateShoppingCartCheckoutPayShippingProcessor/">
 <meta property="og:site_name" content="平屋慢生活">
-<meta property="og:description" content="01．處理什麼問題02．API 與流程定位03．DisplayPayTypeList04．CalculateCheckoutPayTypeAsync05．cheapestFeeShippingProfile06．預選與 canDefaultSelectedCheapest07．DisplayShippingTypeList #article-container .cps-paper{--ink:#">
+<meta property="og:description" content="01．用途02．API 與流程定位03．DisplayPayTypeList04．CalculateCheckoutPayTypeAsync05．cheapestFeeShippingProfile06．預選與 canDefaultSelectedCheapest07．DisplayShippingTypeList #article-container .cps-paper{--ink:#1f24">
 <meta property="og:locale">
 <meta property="og:image" content="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/shoppingcart/pay-delivery.png">
 <meta property="article:published_time" content="2026-10-12T02:00:00.000Z">
-<meta property="article:modified_time" content="2026-10-12T10:42:31.507Z">
+<meta property="article:modified_time" content="2026-12-20T13:20:35.449Z">
 <meta property="article:author" content="Allen">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/shoppingcart/pay-delivery.png"><link rel="shortcut icon" href="/img/kiwibird.png"><link rel="canonical" href="https://allenlin000.github.io.git/2026/10/12/Shopping-Cart-CalculateShoppingCartCheckoutPayShippingProcessor/"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=4.13.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
@@ -55,7 +55,7 @@
   isHome: false,
   isHighlightShrink: false,
   isToc: true,
-  postUpdate: '2026-10-12 18:42:31'
+  postUpdate: '2026-12-20 21:20:35'
 }</script><script>(win=>{
       win.saveToLocal = {
         set: (key, value, ttl) => {
@@ -152,7 +152,7 @@
         }
       }
       detectApple()
-    })(window)</script><meta name="generator" content="Hexo 7.2.0"></head><body><div id="web_bg"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="https://i.imgur.com/q4xr50n.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">294</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">57</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">42</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> Music</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> Movie</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url('https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/shoppingcart/pay-delivery.png')"><nav id="nav"><span id="blog-info"><a href="/" title="平屋慢生活"><span class="site-name">平屋慢生活</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> Music</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> Movie</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">CalculateShoppingCartCheckoutPayShippingProcessor</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2026-10-12T02:00:00.000Z" title="Created 2026-10-12 10:00:00">2026-10-12</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-10-12T10:42:31.507Z" title="Updated 2026-10-12 18:42:31">2026-10-12</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Shopping-Cart/">Shopping-Cart</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="CalculateShoppingCartCheckoutPayShippingProcessor"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><div class="tabs" id="shopping-cart-checkout-pay-shipping"><ul class="nav-tabs"><button type="button" class="tab  active" data-href="shopping-cart-checkout-pay-shipping-1">01．處理什麼問題</button><button type="button" class="tab " data-href="shopping-cart-checkout-pay-shipping-2">02．API 與流程定位</button><button type="button" class="tab " data-href="shopping-cart-checkout-pay-shipping-3">03．DisplayPayTypeList</button><button type="button" class="tab " data-href="shopping-cart-checkout-pay-shipping-4">04．CalculateCheckoutPayTypeAsync</button><button type="button" class="tab " data-href="shopping-cart-checkout-pay-shipping-5">05．cheapestFeeShippingProfile</button><button type="button" class="tab " data-href="shopping-cart-checkout-pay-shipping-6">06．預選與 canDefaultSelectedCheapest</button><button type="button" class="tab " data-href="shopping-cart-checkout-pay-shipping-7">07．DisplayShippingTypeList</button></ul><div class="tab-contents"><div class="tab-item-content active" id="shopping-cart-checkout-pay-shipping-1"><style>
+    })(window)</script><meta name="generator" content="Hexo 7.2.0"></head><body><div id="web_bg"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="https://i.imgur.com/q4xr50n.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">282</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">54</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">41</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> Music</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> Movie</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url('https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/shoppingcart/pay-delivery.png')"><nav id="nav"><span id="blog-info"><a href="/" title="平屋慢生活"><span class="site-name">平屋慢生活</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> Music</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> Movie</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">CalculateShoppingCartCheckoutPayShippingProcessor</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2026-10-12T02:00:00.000Z" title="Created 2026-10-12 10:00:00">2026-10-12</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-12-20T13:20:35.449Z" title="Updated 2026-12-20 21:20:35">2026-12-20</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Shopping-Cart/">Shopping-Cart</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="CalculateShoppingCartCheckoutPayShippingProcessor"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><div class="tabs" id="shopping-cart-checkout-pay-shipping"><ul class="nav-tabs"><button type="button" class="tab  active" data-href="shopping-cart-checkout-pay-shipping-1">01．用途</button><button type="button" class="tab " data-href="shopping-cart-checkout-pay-shipping-2">02．API 與流程定位</button><button type="button" class="tab " data-href="shopping-cart-checkout-pay-shipping-3">03．DisplayPayTypeList</button><button type="button" class="tab " data-href="shopping-cart-checkout-pay-shipping-4">04．CalculateCheckoutPayTypeAsync</button><button type="button" class="tab " data-href="shopping-cart-checkout-pay-shipping-5">05．cheapestFeeShippingProfile</button><button type="button" class="tab " data-href="shopping-cart-checkout-pay-shipping-6">06．預選與 canDefaultSelectedCheapest</button><button type="button" class="tab " data-href="shopping-cart-checkout-pay-shipping-7">07．DisplayShippingTypeList</button></ul><div class="tab-contents"><div class="tab-item-content active" id="shopping-cart-checkout-pay-shipping-1"><style>
 #article-container .cps-paper{--ink:#1f2430;--sub:#5b6472;--line:#ece7dc;--card:#fff;background:#fbf9f4;color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:24px;font-family:"Segoe UI","Microsoft JhengHei",sans-serif;line-height:1.85;}
 #article-container .cps-paper *{box-sizing:border-box;}
 #article-container .cps-paper p{color:var(--sub);margin:12px 0;}
@@ -198,6 +198,40 @@
 #article-container .cps-pay-lifecycle>li:nth-child(5):before{background:#517ab0;}
 @media(max-width:600px){ #article-container .cps-matrix table{display:table;}#article-container .cps-matrix thead{display:table-header-group;}#article-container .cps-matrix tbody{display:table-row-group;}#article-container .cps-matrix tr{display:table-row;}#article-container .cps-matrix td,#article-container .cps-matrix th{display:table-cell;padding:8px 6px;font-size:.82rem;} }
 #article-container .cps-flow .cps-branch{margin:12px 0 0;padding:10px 14px;border-left:3px solid #517ab0;background:var(--card);border-radius:0 8px 8px 0;}
+#article-container .cps-switch-figure,#article-container .cps-concept-figure,#article-container .cps-snapshot-figure{margin:18px 0;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow-x:auto;}
+#article-container .cps-switch-track{display:grid;grid-template-columns:minmax(250px,1fr) 44px minmax(250px,1fr);align-items:stretch;min-width:590px;}
+#article-container .cps-switch-case{padding:16px 18px;border-top:4px solid #517ab0;background:#f7f9fc;}
+#article-container .cps-switch-case.after{border-top-color:#12a594;background:#f1faf7;}
+#article-container .cps-switch-title{display:block;margin-bottom:10px;font-weight:700;color:var(--ink);}
+#article-container .cps-fee-row{display:grid;grid-template-columns:1fr auto;gap:18px;padding:7px 0;border-bottom:1px dashed var(--line);color:var(--sub);}
+#article-container .cps-fee-row:last-of-type{border-bottom:0;}
+#article-container .cps-fee-row.winner{color:#20554d;font-weight:700;}
+#article-container .cps-switch-arrow{display:flex;align-items:center;justify-content:center;color:#92502c;font-size:1.55rem;font-weight:700;}
+#article-container .cps-switch-result{margin-top:10px;padding-top:10px;border-top:2px solid currentColor;color:#92502c;font-weight:700;}
+#article-container .cps-figure-caption{margin-top:12px;color:var(--sub);font-size:.9rem;}
+#article-container .cps-concept-stack{min-width:620px;}
+#article-container .cps-concept-row{display:grid;grid-template-columns:150px minmax(240px,1fr) minmax(210px,.8fr);align-items:center;border-bottom:1px solid var(--line);}
+#article-container .cps-concept-row:last-child{border-bottom:0;}
+#article-container .cps-concept-name{padding:16px;font-weight:700;color:#fff;background:#517ab0;}
+#article-container .cps-concept-row:nth-child(2) .cps-concept-name{background:#7b68ee;}
+#article-container .cps-concept-row:nth-child(3) .cps-concept-name{background:#12a594;}
+#article-container .cps-concept-role{position:relative;padding:16px 34px 16px 18px;color:var(--ink);}
+#article-container .cps-concept-role:after{content:"→";position:absolute;right:10px;color:#92502c;font-weight:700;}
+#article-container .cps-concept-boundary{padding:16px;background:#f7f4ed;color:var(--sub);}
+#article-container .cps-snapshot-track{display:flex;min-width:760px;}
+#article-container .cps-snapshot-step{position:relative;flex:1;padding:36px 18px 14px;border-top:3px solid #d7ccb9;color:var(--sub);}
+#article-container .cps-snapshot-step:before{content:attr(data-step);position:absolute;top:-18px;left:18px;display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#517ab0;color:#fff;font-weight:700;}
+#article-container .cps-snapshot-step:not(:last-child):after{content:"→";position:absolute;right:-8px;top:38px;color:#92502c;font-size:1.3rem;font-weight:700;z-index:1;}
+#article-container .cps-snapshot-step:nth-child(2):before{background:#7b68ee;}
+#article-container .cps-snapshot-step:nth-child(3):before{background:#d18a3e;}
+#article-container .cps-snapshot-step:nth-child(4):before{background:#12a594;}
+#article-container .cps-snapshot-step strong{display:block;margin-bottom:7px;}
+#article-container .cps-snapshot-step span{display:block;}
+[data-theme="dark"] #article-container .cps-switch-case{background:#29313b;}
+[data-theme="dark"] #article-container .cps-switch-case.after{background:#243833;}
+[data-theme="dark"] #article-container .cps-fee-row.winner{color:#a7e4d3;}
+[data-theme="dark"] #article-container .cps-concept-boundary{background:#34332f;}
+@media(max-width:600px){ #article-container .cps-switch-figure,#article-container .cps-concept-figure,#article-container .cps-snapshot-figure{padding:14px;}#article-container .cps-figure-caption{font-size:.84rem;} }
 </style>
 <div class="cps-paper" data-article-revision="checkout-options-intro-20261012-v3">
 <div class="cps-hero">
@@ -212,6 +246,9 @@
 <li><strong>本次購物車狀態：</strong>目前配送選擇、配送地區、金額與運費券等資訊，影響篩選與推薦結果。</li>
 </ul>
 <p>執行時也會取得金物流配對設定，確認哪些付款方式能搭配哪些配送方式。</p>
+
+
+<p><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/shoppingcart/CalculatePayDeliveryMappingProcessor/take-flow-from-upper.png"></p>
 <h3>重點產出：寫回兩份顯示清單</h3>
 <p>結果寫入同一份購物車的 <code>CheckoutType</code>，供後續流程與頁面使用。</p>
 <div class="cps-outputs">
@@ -226,7 +263,11 @@
 <p>整理配送方式、地區與運費明細，保留可用選項及推薦標記。</p>
 </div>
 </div>
-<h3>在流程中負責哪一段？</h3>
+
+
+
+<p><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/shoppingcart/CalculatePayDeliveryMappingProcessor/pass-flow-down.png"></p>
+<h3>在整體流程中的角色</h3>
 <ol class="cps-flow" aria-label="金物流選單的主要處理順序">
 <li><strong>前面：準備計算資料</strong>算好商品金物流交集、運費與可用分期。</li>
 <li class="current"><strong>這裡：整理顯示選單</strong>組裝付款與配送清單，供頁面與後續流程使用。</li>
@@ -413,9 +454,29 @@
 <li class="current"><strong>第一次：建立新的付款選單</strong>檢查「至少有一種物流能搭配」，再依付款分類組裝。新清單會取代舊清單。</li>
 <li class="current"><strong>第二次：依本次物流收斂</strong>檢查「能搭配本次採用的物流」，再套用特殊訂單規則。產生新的 List 容器，保留的群組物件沿用第一次的物件。</li>
 </ol>
-<p>已有已選物流時，以該物流篩選；尚未選物流時，以最低費用候選篩選，候選選擇也考慮可否預選。走到這裡不代表消費者一定已經選好物流。</p>
+<div class="mermaid-wrap"><pre class="mermaid-src" hidden>
+  flowchart TD
+    START[&quot;第二次賦值：決定物流篩選基準&quot;]
+    HAS_SELECTED{&quot;已有已選物流？&quot;}
+    SELECTED[&quot;以已選物流作為篩選基準&quot;]
+    CANDIDATE[&quot;綜合最低費用與可否預選&lt;br&#x2F;&gt;選出候選物流&quot;]
+    FILTER[&quot;依採用的物流&lt;br&#x2F;&gt;收斂付款顯示群組&quot;]
+    NOTE[&quot;此處只是取得計算用物流&lt;br&#x2F;&gt;不代表消費者已完成物流選擇&quot;]
+    START --&gt; HAS_SELECTED
+    HAS_SELECTED --&gt;|&quot;是&quot;| SELECTED
+    HAS_SELECTED --&gt;|&quot;否&quot;| CANDIDATE
+    SELECTED --&gt; FILTER
+    CANDIDATE --&gt; FILTER
+    FILTER --&gt; NOTE
+    style START fill:#F5A623,color:#fff
+    style HAS_SELECTED fill:#4A90D9,color:#fff
+    style SELECTED fill:#4A90D9,color:#fff
+    style CANDIDATE fill:#4A90D9,color:#fff
+    style FILTER fill:#7B68EE,color:#fff
+    style NOTE fill:#555555,color:#fff
+  </pre></div>
 
-<h4 id="假設例子：付款清單為什麼會縮小？">假設例子：付款清單為什麼會縮小？</h4>
+<h3 id="假設例子：付款清單為什麼會縮小？">假設例子：付款清單為什麼會縮小？</h3>
 <p>假設來源有信用卡與 ATM，現有配送有宅配與超商取貨；其他門檻皆通過，配對設定如下：</p>
 <div class="cps-table cps-matrix"><table>
 <thead>
@@ -441,7 +502,7 @@
 <li><strong>第二次賦值：</strong> 若本次採用超商取貨，只保留信用卡；若採用宅配，兩者都保留。</li>
 </ul>
 
-<h4 id="為什麼用-statisticstypedefs？">為什麼用 <code>statisticsTypeDefs</code>？</h4>
+<h3 id="為什麼用-statisticstypedefs？">為什麼用 <code>statisticsTypeDefs</code>？</h3>
 <p>顯示清單按 <code>StatisticsTypeDef</code> 組成付款分類，所以也用同一欄位比對本次物流允許的分類白名單。<code>PayProfileTypeDef</code> 則是分類底下的具體付款明細。這次篩選保留或移除整個群組，不會逐一重篩群組內的 <code>PayTypeList</code>。</p>
 
 <details class="cps-detail"><summary>第一次賦值詳情：呼叫順序、分組與各金流規則</summary>
@@ -843,8 +904,9 @@
 </details>
 </section>
 <section class="cps-method-part">
-<h3 id="分組與排序是兩件事">分組與排序是兩件事</h3>
+<h3 id="分組">分組</h3>
 <p><strong>分組依據是付款分類 <code>StatisticsTypeDef</code>。</strong> 同分類的底層付款明細放在群組的 <code>PayTypeList</code>；分期則能在同一分類下產生多個選項，因此分類不是每筆選項的唯一識別。</p>
+<h3 id="排序">排序</h3>
 <p><strong>排序由 <code>StatisticsTypeDefComparer</code> 決定。</strong> 先有市場預設順序，後面的設定符合條件才覆蓋：</p>
 
 <ol class="cps-flow" aria-label="付款分類排序設定的覆蓋順序"><li><strong>市場預設</strong><p>依 <code>SystemDefault:Country</code> 使用 TW 或其他市場的內建順序。</p>
@@ -1188,107 +1250,143 @@
 
 </details>
 </section>
-</div></div><div class="tab-item-content" id="shopping-cart-checkout-pay-shipping-5"><div class="cps-paper" data-article-revision="checkout-cheapest-20261012-v1">
+</div></div><div class="tab-item-content" id="shopping-cart-checkout-pay-shipping-5"><div class="cps-paper" data-article-revision="checkout-cheapest-20261215-v2">
 <section class="cps-cheapest-part">
 <div class="cps-hero"><div class="cps-eyebrow">還沒選物流時，付款選單先以誰為準？</div><h2><code>cheapestFeeShippingProfile</code></h2><p>它是系統算出的最低費用物流候選。購物車尚未選好物流時，先用這個候選決定可以顯示哪些付款方式。</p></div>
 <h3 id="怎麼挑出來？">怎麼挑出來？</h3>
 
-<ol class="cps-flow" aria-label="最低費用物流候選的計算順序"><li><p><strong>先標出各溫層最便宜的明細（<code>CalculateDeliveryTypeIsCheapestFee</code>）</strong></p>
-<p>同一配送方式、地區內，各溫層挑一筆最低費用明細，標記 <code>IsCheapestFee</code>。不符合配送地區的宅配重量計價明細不參與這次挑選。</p>
-</li>
-<li><p><strong>留下可搭配付款的物流（<code>CalculateCheckoutShippingTypeAsync</code>）</strong></p>
-<p>用目前 <code>PayTypeList</code> 的付款分類查 Mapping，留下相容物流，再按配送方式、地區與 <code>Sort</code> 分組。</p>
-</li>
-<li><p><strong>加總後比較費用</strong></p>
-<p>每組加總已標記的各溫層費用，費用低的優先；同價時再看 <code>Sort</code>。例如常溫 60 元＋冷藏 120 元，合計為 180 元。</p>
-</li>
-<li><p><strong>依可否預選調整候選</strong></p>
-<p>原本最便宜的若不可預選，但有其他可預選物流，就改用「可預選中最便宜的」。全部都不可預選時，保留原候選。</p>
-</li></ol>
+<div class="mermaid-wrap"><pre class="mermaid-src" hidden>
+  flowchart TD
+    START[&quot;讀取 DeliveryTypeList&quot;]
+    FILTER[&quot;排除地區不符的宅配重量計價明細&quot;]
+    TEMP[&quot;依配送方式、地區與溫層分組&quot;]
+    DETAIL[&quot;各溫層標記一筆最低費用明細&quot;]
+    COMPATIBLE[&quot;依 PayTypeList 與 Mapping 留下相容物流&quot;]
+    SHIPPING[&quot;依配送方式、地區與 Sort 組成物流群組&quot;]
+    SUM[&quot;加總各溫層的 IsCheapestFee 明細&quot;]
+    RANK[&quot;先比總費用，同價再比 Sort&quot;]
+    CAN{&quot;原本最便宜候選可預選？&quot;}
+    KEEP[&quot;保留原候選&quot;]
+    OTHER{&quot;存在其他可預選物流？&quot;}
+    REPLACE[&quot;改用可預選中費用最低者&quot;]
+    START --&gt; FILTER --&gt; TEMP --&gt; DETAIL --&gt; COMPATIBLE --&gt; SHIPPING --&gt; SUM --&gt; RANK --&gt; CAN
+    CAN --&gt;|&quot;是&quot;| KEEP
+    CAN --&gt;|&quot;否&quot;| OTHER
+    OTHER --&gt;|&quot;是&quot;| REPLACE
+    OTHER --&gt;|&quot;否&quot;| KEEP
+    style START fill:#F5A623,color:#fff
+    style FILTER fill:#7B68EE,color:#fff
+    style TEMP fill:#4A90D9,color:#fff
+    style DETAIL fill:#4A90D9,color:#fff
+    style COMPATIBLE fill:#7B68EE,color:#fff
+    style SHIPPING fill:#4A90D9,color:#fff
+    style SUM fill:#7B68EE,color:#fff
+    style RANK fill:#7B68EE,color:#fff
+    style CAN fill:#4A90D9,color:#fff
+    style OTHER fill:#4A90D9,color:#fff
+    style KEEP fill:#5BA85B,color:#fff
+    style REPLACE fill:#5BA85B,color:#fff
+  </pre></div>
+<p>群組費用會加總各溫層已標記的最低明細。例如常溫 60 元加上冷藏 120 元，群組合計為 180 元。</p>
 <p>因此這個變數最後保存的候選，不一定是所有物流中費用最低的那一個；可否預選也會影響結果。不可預選不等於不能使用。</p>
 
 </section>
 <section class="cps-cheapest-part">
 <h3 id="哪些因素會改變「最便宜」？">哪些因素會改變「最便宜」？</h3>
-<div class="cps-table"><table>
-<thead>
-<tr>
-<th>因子</th>
-<th>對結果的影響</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>可用付款與物流</td>
-<td>無法搭配目前付款方式的物流，不加入候選比較。</td>
-</tr>
-<tr>
-<td>配送地區與商品溫層</td>
-<td>不同地區可能有不同費用；多溫層要加總各溫層最低費用。</td>
-</tr>
-<tr>
-<td>前面已算好的運費</td>
-<td>商品、重量或促銷改變運費，都可能改變最低費用候選。</td>
-</tr>
-<tr>
-<td>已選運費券</td>
-<td>沒選券比較 <code>TotalFee</code>；選券後以群組的 <code>EstimateTotalFee</code> 比較。</td>
-</tr>
-<tr>
-<td>預選資格與 <code>Sort</code></td>
-<td>不可預選時可能換候選；費用相同時以 <code>Sort</code> 由小到大決定先後。</td>
-</tr>
-</tbody></table></div>
+<div class="mermaid-wrap"><pre class="mermaid-src" hidden>
+  flowchart LR
+    PAY[&quot;目前可用的付款與物流&quot;]
+    AREA[&quot;配送地區與商品溫層&quot;]
+    FEE[&quot;商品、重量與促銷算出的運費&quot;]
+    COUPON[&quot;是否已選運費券&quot;]
+    PRESELECT[&quot;CanDefaultSelected&quot;]
+    SORT[&quot;Sort&quot;]
+    RANGE[&quot;限制參與比較的物流&quot;]
+    TOTAL[&quot;決定群組比較費用&quot;]
+    ORDER[&quot;費用排序與同價排序&quot;]
+    ADJUST[&quot;依預選資格調整候選&quot;]
+    RESULT[&quot;cheapestFeeShippingProfile&quot;]
+    PAY --&gt; RANGE
+    AREA --&gt; RANGE
+    AREA --&gt; TOTAL
+    FEE --&gt; TOTAL
+    COUPON --&gt;|&quot;未選券：TotalFee&quot;| TOTAL
+    COUPON --&gt;|&quot;已選券：EstimateTotalFee&quot;| TOTAL
+    RANGE --&gt; ORDER
+    TOTAL --&gt; ORDER
+    SORT --&gt;|&quot;同價時由小到大&quot;| ORDER
+    ORDER --&gt; ADJUST
+    PRESELECT --&gt; ADJUST
+    ADJUST --&gt; RESULT
+    style PAY fill:#4A90D9,color:#fff
+    style AREA fill:#4A90D9,color:#fff
+    style FEE fill:#4A90D9,color:#fff
+    style COUPON fill:#4A90D9,color:#fff
+    style PRESELECT fill:#4A90D9,color:#fff
+    style SORT fill:#4A90D9,color:#fff
+    style RANGE fill:#7B68EE,color:#fff
+    style TOTAL fill:#7B68EE,color:#fff
+    style ORDER fill:#7B68EE,color:#fff
+    style ADJUST fill:#7B68EE,color:#fff
+    style RESULT fill:#5BA85B,color:#fff
+  </pre></div>
+<p>無法搭配目前付款方式的物流不參與比較。不同地區、多溫層、商品重量、促銷與運費券都可能改變比較費用；費用相同時才使用 <code>Sort</code> 決定先後。</p>
 
+
+<p><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/shoppingcart/CalculatePayDeliveryMappingProcessor/cheapest.png"></p>
 <h3 id="例子：運費券讓宅配變成最便宜">例子：運費券讓宅配變成最便宜</h3>
 <p>假設宅配與超商取貨都可用、都允許預選，且上游已算好運費券的預估結果：</p>
-
-<div class="cps-table cps-matrix"><table>
-<thead>
-<tr>
-<th>物流</th>
-<th>沒選運費券</th>
-<th>選宅配運費券</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>宅配</td>
-<td>100 元</td>
-<td>0 元</td>
-</tr>
-<tr>
-<td>超商取貨</td>
-<td>60 元</td>
-<td>60 元</td>
-</tr>
-</tbody></table></div>
-
-<ul>
-<li><strong>沒選券：</strong> 超商取貨 60 元最低，候選是超商取貨。</li>
-<li><strong>選了宅配運費券：</strong> 宅配預估為 0 元，候選改成宅配。</li>
-</ul>
+<figure class="cps-switch-figure" aria-label="運費券套用前後的最低費用候選比較">
+<div class="cps-switch-track">
+<div class="cps-switch-case">
+<span class="cps-switch-title">沒選運費券</span>
+<div class="cps-fee-row"><span>宅配</span><b>100 元</b></div>
+<div class="cps-fee-row winner"><span>超商取貨</span><b>60 元</b></div>
+<div class="cps-switch-result">最低候選：超商取貨</div>
+</div>
+<div class="cps-switch-arrow" aria-hidden="true">→</div>
+<div class="cps-switch-case after">
+<span class="cps-switch-title">選宅配運費券</span>
+<div class="cps-fee-row winner"><span>宅配</span><b>預估 0 元</b></div>
+<div class="cps-fee-row"><span>超商取貨</span><b>60 元</b></div>
+<div class="cps-switch-result">最低候選：宅配</div>
+</div>
+</div>
+<figcaption class="cps-figure-caption">運費券改變的是比較使用的預估費用，因此候選從超商取貨切換為宅配。</figcaption>
+</figure>
 <p>這裡使用上游的運費結果比較，不在這個步驟重新計算運費券優惠。</p>
 
 </section>
 <section class="cps-cheapest-part">
 <h3 id="怎麼影響付款方式？">怎麼影響付款方式？</h3>
 <p>先讀取 <code>shoppingCart.SelectedCheckoutShippingTypeGroup</code>。它是購物車目前的已選物流，可能來自消費者，也可能是前一輪系統預選。</p>
-<div class="cps-table"><table>
-<thead>
-<tr>
-<th>目前狀態</th>
-<th><code>selectedShippingTypeDef</code> 採用誰？</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>已選宅配，即使超商更便宜</td>
-<td>使用已選宅配的物流類型。</td>
-</tr>
-<tr>
-<td>尚未選物流，超商候選最便宜</td>
-<td>使用 <code>cheapestFeeShippingProfile</code> 的物流類型。</td>
-</tr>
-</tbody></table></div>
-<p>採用的物流類型 → 查金物流 Mapping → 取得 <code>statisticsTypeDefs</code> → 第二次篩選 <code>DisplayPayTypeList</code>。特殊訂單條件仍會進一步調整這份白名單。</p>
+<div class="mermaid-wrap"><pre class="mermaid-src" hidden>
+  flowchart TD
+    READ[&quot;讀取 SelectedCheckoutShippingTypeGroup&quot;]
+    SELECTED{&quot;目前已有選中物流？&quot;}
+    USE_SELECTED[&quot;採用已選物流類型&quot;]
+    USE_CHEAPEST[&quot;採用 cheapestFeeShippingProfile 的物流類型&quot;]
+    TYPE[&quot;取得 selectedShippingTypeDef&quot;]
+    MAPPING[&quot;查詢金物流 Mapping&quot;]
+    STATS[&quot;取得 statisticsTypeDefs 白名單&quot;]
+    SPECIAL[&quot;套用特殊訂單條件&quot;]
+    PAY[&quot;第二次篩選 DisplayPayTypeList&quot;]
+    READ --&gt; SELECTED
+    SELECTED --&gt;|&quot;是&quot;| USE_SELECTED
+    SELECTED --&gt;|&quot;否&quot;| USE_CHEAPEST
+    USE_SELECTED --&gt; TYPE
+    USE_CHEAPEST --&gt; TYPE
+    TYPE --&gt; MAPPING --&gt; STATS --&gt; SPECIAL --&gt; PAY
+    style READ fill:#F5A623,color:#fff
+    style SELECTED fill:#4A90D9,color:#fff
+    style USE_SELECTED fill:#5BA85B,color:#fff
+    style USE_CHEAPEST fill:#5BA85B,color:#fff
+    style TYPE fill:#7B68EE,color:#fff
+    style MAPPING fill:#4A90D9,color:#fff
+    style STATS fill:#4A90D9,color:#fff
+    style SPECIAL fill:#7B68EE,color:#fff
+    style PAY fill:#555555,color:#fff
+  </pre></div>
 
 <p><strong>這個步驟先決定付款清單以哪種物流為準。</strong> 它也參與推薦標記的判斷，後面的 <code>PickupShoppingCartCheckoutTypeProcessor</code> 再維護實際的已選物流群組。最低費用候選不等於消費者已選的結果，也不代表配送顯示清單只剩這一種物流。</p>
 
@@ -1332,30 +1430,30 @@
 </ul>
 </details>
 </section>
-</div></div><div class="tab-item-content" id="shopping-cart-checkout-pay-shipping-6"><div class="cps-paper" data-article-revision="checkout-preselect-20261012-v1">
+</div></div><div class="tab-item-content" id="shopping-cart-checkout-pay-shipping-6"><div class="cps-paper" data-article-revision="checkout-preselect-20261215-v2">
 <section class="cps-preselect-part">
 <div class="cps-hero"><div class="cps-eyebrow">系統先選好一項，消費者仍可更改</div><h2>預選與 <code>canDefaultSelectedCheapest</code></h2><p>預選就是消費者還沒自己選時，系統先選好一個選項。它會影響後續運費與可搭配的付款方式，不只是畫面停在哪一項。</p></div>
 <h3 id="三個概念，分開看">三個概念，分開看</h3>
-<div class="cps-table"><table>
-<thead>
-<tr>
-<th>概念</th>
-<th>意思</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>可否預選：<code>CanDefaultSelected</code></td>
-<td>true 表示允許系統預先選它，但不保證選中；false 限制自動挑選策略，不等於物流不能使用。</td>
-</tr>
-<tr>
-<td>推薦標記：<code>IsRecommend</code></td>
-<td>標示本輪計算推薦的配送群組，不等於已經選中。</td>
-</tr>
-<tr>
-<td>已選結果：<code>SelectedCheckoutShippingTypeGroup</code></td>
-<td>購物車目前選中的物流，可能來自消費者，也可能來自前一輪系統預選。</td>
-</tr>
-</tbody></table></div>
+<figure class="cps-concept-figure" aria-label="預選資格、推薦標記與已選結果的三層關係">
+<div class="cps-concept-stack">
+<div class="cps-concept-row">
+<div class="cps-concept-name">資格層</div>
+<div class="cps-concept-role"><code>CanDefaultSelected</code> 限制系統自動挑選策略</div>
+<div class="cps-concept-boundary">true 只表示允許預選；false 不代表物流不能使用</div>
+</div>
+<div class="cps-concept-row">
+<div class="cps-concept-name">推薦層</div>
+<div class="cps-concept-role"><code>IsRecommend</code> 標示本輪推薦的配送群組</div>
+<div class="cps-concept-boundary">推薦標記不等於已經選中</div>
+</div>
+<div class="cps-concept-row">
+<div class="cps-concept-name">結果層</div>
+<div class="cps-concept-role"><code>SelectedCheckoutShippingTypeGroup</code> 保存目前選中的物流</div>
+<div class="cps-concept-boundary">可能來自消費者，也可能來自前一輪系統預選</div>
+</div>
+</div>
+<figcaption class="cps-figure-caption">三個欄位分別回答「能否被自動挑選」、「本輪推薦誰」與「現在實際選中誰」。</figcaption>
+</figure>
 
 <p>預選結果在畫面上通常會呈現勾選狀態，消費者仍可更改。實際畫面呈現由前端負責。</p>
 
@@ -1363,49 +1461,53 @@
 <section class="cps-preselect-part">
 <h3 id="例子：免費的門市自取，為什麼不直接選？">例子：免費的門市自取，為什麼不直接選？</h3>
 <p>假設尚未選物流，以下三種都可用：</p>
-
-<div class="cps-table cps-matrix"><table>
-<thead>
-<tr>
-<th>物流</th>
-<th>運費</th>
-<th>可否預選</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>門市自取</td>
-<td>0 元</td>
-<td>否</td>
-</tr>
-<tr>
-<td>超商取貨</td>
-<td>60 元</td>
-<td>是</td>
-</tr>
-<tr>
-<td>宅配</td>
-<td>100 元</td>
-<td>是</td>
-</tr>
-</tbody></table></div>
-
-<p>免費不代表消費者方便到門市。這個例子中，系統會把最低費用候選改成超商取貨，再用它篩選付款方式。</p>
-<p><strong>門市自取仍可保留在清單，供消費者自行選擇。</strong> 不可預選不是停用；能否完成結帳仍須符合其他條件。</p>
+<div class="mermaid-wrap"><pre class="mermaid-src" hidden>
+  flowchart TD
+    START[&quot;尚未選物流，三種物流都可使用&quot;]
+    LOCATION[&quot;門市自取：0 元，不可預選&quot;]
+    STORE[&quot;超商取貨：60 元，可預選&quot;]
+    HOME[&quot;宅配：100 元，可預選&quot;]
+    CHEAPEST[&quot;原最低候選：門市自取 0 元&quot;]
+    CAN{&quot;門市自取可預選？&quot;}
+    KEEP[&quot;保留門市自取作為候選&quot;]
+    REPLACE[&quot;改用可預選中最低的超商取貨&quot;]
+    PAY[&quot;以超商取貨候選篩選付款方式&quot;]
+    LIST[&quot;顯示清單仍保留門市、超商與宅配&quot;]
+    USER[&quot;消費者仍可自行選擇門市自取&quot;]
+    START --&gt; LOCATION --&gt; CHEAPEST
+    START --&gt; STORE --&gt; CHEAPEST
+    START --&gt; HOME --&gt; CHEAPEST
+    CHEAPEST --&gt; CAN
+    CAN --&gt;|&quot;是&quot;| KEEP
+    CAN --&gt;|&quot;否&quot;| REPLACE --&gt; PAY
+    START --&gt; LIST --&gt; USER
+    style START fill:#F5A623,color:#fff
+    style LOCATION fill:#4A90D9,color:#fff
+    style STORE fill:#4A90D9,color:#fff
+    style HOME fill:#4A90D9,color:#fff
+    style CHEAPEST fill:#4A90D9,color:#fff
+    style CAN fill:#4A90D9,color:#fff
+    style KEEP fill:#5BA85B,color:#fff
+    style REPLACE fill:#5BA85B,color:#fff
+    style PAY fill:#555555,color:#fff
+    style LIST fill:#4A90D9,color:#fff
+    style USER fill:#5BA85B,color:#fff
+  </pre></div>
+<p>免費不代表消費者方便到門市。不可預選只影響自動挑選，不是停用；能否完成結帳仍須符合其他條件。</p>
 
 </section>
 <section class="cps-preselect-part">
 <h3 id="這個布林值，記住的是「原本」的候選">這個布林值，記住的是「原本」的候選</h3>
 <p>在 <code>CalculateCheckoutShippingTypeAsync</code> 中，<code>canDefaultSelectedCheapest</code> 先記錄原本最低費用候選的 <code>CanDefaultSelected</code>。後來換候選時，這個值不會跟著重算。</p>
-
-<ol class="cps-flow" aria-label="原候選資格、替代候選與推薦標記的關係"><li><p><strong>原候選：門市自取 0 元</strong></p>
-<p>原候選不可預選，所以 <code>canDefaultSelectedCheapest = false</code>。</p>
-</li>
-<li><p><strong>換候選：超商取貨 60 元</strong></p>
-<p>改成可預選中最便宜的 <code>cheapestFeeShippingProfile</code>，但布林值仍為 false。</p>
-</li>
-<li><p><strong>推薦標記：不會自動變成 true</strong></p>
-<p><code>IsRecommend</code> 要求該布林值為 true，並符合候選的配送類型與地區。因此這次替代的超商取貨不會被標成推薦。</p>
-</li></ol>
+<figure class="cps-snapshot-figure" aria-label="canDefaultSelectedCheapest 保存原候選資格的變數快照">
+<div class="cps-snapshot-track">
+<div class="cps-snapshot-step" data-step="1"><strong>記錄原候選</strong><span>門市自取 0 元不可預選，因此 <code>canDefaultSelectedCheapest = false</code>。</span></div>
+<div class="cps-snapshot-step" data-step="2"><strong>替換物流候選</strong><span><code>cheapestFeeShippingProfile</code> 改成可預選中最低的超商取貨 60 元。</span></div>
+<div class="cps-snapshot-step" data-step="3"><strong>布林值保留快照</strong><span>候選雖然已換成超商取貨，布林值仍維持原本的 false。</span></div>
+<div class="cps-snapshot-step" data-step="4"><strong>計算推薦標記</strong><span><code>IsRecommend</code> 要求布林值為 true 且配送類型與地區相符，因此本次不標推薦。</span></div>
+</div>
+<figcaption class="cps-figure-caption">候選物件會被替換，但資格布林值保存的是替換前的原始快照。</figcaption>
+</figure>
 <p><strong>沒有推薦標記，不代表後續不能選中。</strong> 這個 Processor 先整理候選與推薦；後面的 <code>PickupShoppingCartCheckoutTypeProcessor</code> 再處理已選結果。</p>
 
 </section>
@@ -1445,98 +1547,127 @@
 </ul>
 </details>
 </section>
-</div></div><div class="tab-item-content" id="shopping-cart-checkout-pay-shipping-7"><div class="cps-paper" data-article-revision="checkout-display-shipping-20261012-v1">
+</div></div><div class="tab-item-content" id="shopping-cart-checkout-pay-shipping-7"><div class="cps-paper" data-article-revision="checkout-display-shipping-20261215-v2">
 <section class="cps-shipping-part">
 <div class="cps-hero"><div class="cps-eyebrow">把配送明細，整理成可選的收貨方式</div><h2><code>DisplayShippingTypeList</code></h2><p>這份清單回答「目前有哪些配送方式可選」，例如宅配、超商取貨、門市自取。每個選項包含配送明細、地區、名稱，以及可否預選與推薦標記。</p></div>
 <h3 id="從哪裡來？">從哪裡來？</h3>
-<p>新建購物車時，<code>CheckoutType.DisplayShippingTypeList</code> 預設為 <code>null</code>。上游先準備 <code>CheckoutType.DeliveryTypeList</code>，包含可用配送明細與已算好的運費，本 Processor 再首次組裝顯示清單。</p>
-<p>快取載入或促銷後重算時，可能已有舊清單。本次會重新組裝並覆寫，不是每次都從 <code>null</code> 開始。</p>
+<div class="mermaid-wrap"><pre class="mermaid-src" hidden>
+  flowchart LR
+    NEW[&quot;新建購物車&quot;]
+    NULL[&quot;DisplayShippingTypeList 預設為 null&quot;]
+    CACHE[&quot;快取載入或促銷後重算&quot;]
+    OLD[&quot;可能已有舊的顯示清單&quot;]
+    UPSTREAM[&quot;上游準備 DeliveryTypeList 與已算好的運費&quot;]
+    BUILD[&quot;本 Processor 重新組裝顯示清單&quot;]
+    WRITE[&quot;整份覆寫 DisplayShippingTypeList&quot;]
+    NEW --&gt; NULL --&gt; BUILD
+    CACHE --&gt; OLD --&gt; BUILD
+    UPSTREAM --&gt; BUILD --&gt; WRITE
+    style NEW fill:#F5A623,color:#fff
+    style CACHE fill:#F5A623,color:#fff
+    style NULL fill:#4A90D9,color:#fff
+    style OLD fill:#4A90D9,color:#fff
+    style UPSTREAM fill:#4A90D9,color:#fff
+    style BUILD fill:#7B68EE,color:#fff
+    style WRITE fill:#5BA85B,color:#fff
+  </pre></div>
+<p>因此首次建立可能從 <code>null</code> 開始，重算則可能從舊清單開始；兩條路徑最後都使用本輪 <code>DeliveryTypeList</code> 重新組裝並覆寫。</p>
 
 </section>
 <section class="cps-shipping-part">
 <h3 id="五個步驟，最後整份賦值一次">五個步驟，最後整份賦值一次</h3>
 <p>主要組裝位置是 <code>CalculateCheckoutShippingTypeAsync</code>：</p>
-
-<ol class="cps-flow" aria-label="配送顯示清單的組裝與賦值流程"><li><p><strong>挑可用物流</strong></p>
-<p>透過金物流 Mapping，留下能搭配目前付款方式的配送明細。</p>
-</li>
-<li><p><strong>整理成配送群組</strong></p>
-<p>依配送類型、地區與 <code>Sort</code> 分組，把各溫層明細放入群組的 <code>DeliveryTypeList</code>。</p>
-</li>
-<li><p><strong>補上資格與推薦</strong></p>
-<p>帶入 <code>CanDefaultSelected</code>，依最低費用候選及原候選資格設定 <code>IsRecommend</code>；特殊零元訂單情境另排除不適用的後付款配送。</p>
-</li>
-<li><p><strong>還原明細選取狀態</strong></p>
-<p>舊清單非空時，依明細 ID 還原 <code>IsSelected</code>；若某溫層完全漏選，補選該溫層明細。</p>
-</li>
-<li><p><strong>補名稱，寫回清單</strong></p>
-<p><code>AssignShippingTypeNameAsync</code> 補上名稱與地區名稱，再執行 <code>DisplayShippingTypeList = shippingTypeGroup</code>。</p>
-</li></ol>
+<div class="mermaid-wrap"><pre class="mermaid-src" hidden>
+  flowchart TD
+    START[&quot;進入 CalculateCheckoutShippingTypeAsync&quot;]
+    EARLY{&quot;配送明細為空且已選海外地區？&quot;}
+    RETURN[&quot;提前返回，不重建也不寫回清單&quot;]
+    FILTER[&quot;透過 Mapping 留下可搭配目前付款的物流&quot;]
+    GROUP[&quot;依配送類型、地區與 Sort 組成配送群組&quot;]
+    QUALIFY[&quot;帶入 CanDefaultSelected 並計算 IsRecommend&quot;]
+    SPECIAL[&quot;特殊零元訂單排除不適用的後付款配送&quot;]
+    RESTORE[&quot;依明細 ID 還原 IsSelected 並補齊漏選溫層&quot;]
+    NAME[&quot;AssignShippingTypeNameAsync 補名稱與地區名稱&quot;]
+    WRITE[&quot;整份賦值 DisplayShippingTypeList&quot;]
+    START --&gt; EARLY
+    EARLY --&gt;|&quot;是&quot;| RETURN
+    EARLY --&gt;|&quot;否&quot;| FILTER --&gt; GROUP --&gt; QUALIFY --&gt; SPECIAL --&gt; RESTORE --&gt; NAME --&gt; WRITE
+    style START fill:#F5A623,color:#fff
+    style EARLY fill:#4A90D9,color:#fff
+    style RETURN fill:#D9534F,color:#fff
+    style FILTER fill:#7B68EE,color:#fff
+    style GROUP fill:#4A90D9,color:#fff
+    style QUALIFY fill:#7B68EE,color:#fff
+    style SPECIAL fill:#7B68EE,color:#fff
+    style RESTORE fill:#7B68EE,color:#fff
+    style NAME fill:#4A90D9,color:#fff
+    style WRITE fill:#5BA85B,color:#fff
+  </pre></div>
 <p><strong>正常完成方法時，配送顯示清單整份賦值一次。</strong> 這裡與 <code>DisplayPayTypeList</code> 的兩次賦值不同。提前返回時，不會走到本次清單寫回。</p>
 
 </section>
 <section class="cps-shipping-part">
 <h3 id="例子：宅配-100-元，超商取貨-60-元">例子：宅配 100 元，超商取貨 60 元</h3>
 <p>假設只有常溫商品，兩種物流都能搭配目前付款、都允許預選，且沒有其他限制。上游提供宅配／本島／常溫 100 元，以及超商取貨／常溫 60 元，整理後得到：</p>
-
-<div class="cps-table cps-matrix"><table>
-<thead>
-<tr>
-<th>顯示選項</th>
-<th>包含的明細</th>
-<th>推薦</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>宅配</td>
-<td>本島常溫、100 元</td>
-<td>否</td>
-</tr>
-<tr>
-<td>超商取貨</td>
-<td>常溫、60 元</td>
-<td>是</td>
-</tr>
-</tbody></table></div>
-
-<p><strong>兩個選項都保留。</strong> 最低費用主要影響推薦與尚未選物流時的付款篩選基礎，不會只留下超商取貨。</p>
-<div class="cps-table"><table>
-<thead>
-<tr>
-<th>原本狀態</th>
-<th>後續 Pickup 在此例的處理</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>還沒有選物流</td>
-<td>預選有推薦標記的超商取貨。</td>
-</tr>
-<tr>
-<td>原本已選宅配</td>
-<td>確認宅配仍在清單中後沿用，不因超商更便宜就強制切換。</td>
-</tr>
-</tbody></table></div>
+<div class="mermaid-wrap"><pre class="mermaid-src" hidden>
+  flowchart TD
+    INPUT[&quot;上游提供兩筆常溫配送明細&quot;]
+    HOME[&quot;宅配：本島常溫 100 元&quot;]
+    STORE[&quot;超商取貨：常溫 60 元&quot;]
+    BUILD[&quot;組成兩個 DisplayShippingTypeList 選項&quot;]
+    KEEP[&quot;宅配與超商取貨都保留&quot;]
+    RECOMMEND[&quot;超商取貨取得 IsRecommend&quot;]
+    SELECTED{&quot;目前已有有效的已選物流？&quot;}
+    PICK[&quot;沒有已選：Pickup 預選推薦的超商取貨&quot;]
+    EXISTING[&quot;已選宅配：確認仍可用後沿用宅配&quot;]
+    INPUT --&gt; HOME --&gt; BUILD
+    INPUT --&gt; STORE --&gt; BUILD
+    BUILD --&gt; KEEP
+    STORE --&gt; RECOMMEND
+    KEEP --&gt; SELECTED
+    RECOMMEND --&gt; SELECTED
+    SELECTED --&gt;|&quot;否&quot;| PICK
+    SELECTED --&gt;|&quot;是&quot;| EXISTING
+    style INPUT fill:#F5A623,color:#fff
+    style HOME fill:#4A90D9,color:#fff
+    style STORE fill:#4A90D9,color:#fff
+    style BUILD fill:#7B68EE,color:#fff
+    style KEEP fill:#5BA85B,color:#fff
+    style RECOMMEND fill:#7B68EE,color:#fff
+    style SELECTED fill:#4A90D9,color:#fff
+    style PICK fill:#5BA85B,color:#fff
+    style EXISTING fill:#5BA85B,color:#fff
+  </pre></div>
+<p><strong>最低費用不會刪除較貴但仍可用的物流。</strong> 它主要影響推薦與尚未選物流時的付款篩選基礎；已選宅配仍可沿用，不會因超商較便宜就被強制切換。</p>
 
 </section>
 <section class="cps-shipping-part">
 <h3 id="可選清單，與目前選中的是兩件事">可選清單，與目前選中的是兩件事</h3>
-<div class="cps-table"><table>
-<thead>
-<tr>
-<th>欄位</th>
-<th>回答的問題</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>DisplayShippingTypeList</code></td>
-<td>目前有哪些配送方式可選？</td>
-</tr>
-<tr>
-<td><code>SelectedCheckoutShippingTypeGroup</code></td>
-<td>這台購物車目前選哪一種？</td>
-</tr>
-</tbody></table></div>
-<p>本 Processor 主要建立顯示清單，也整理物流明細的 <code>IsSelected</code>。後面的 <code>PickupShoppingCartCheckoutTypeProcessor</code> 再維護已選物流群組；後續調整明細選取與運費券結果，外層保存快取，下次重算時再載入更新。</p>
+<div class="mermaid-wrap"><pre class="mermaid-src" hidden>
+  flowchart LR
+    CALCULATE[&quot;本 Processor：建立可選清單並整理明細 IsSelected&quot;]
+    DISPLAY[&quot;DisplayShippingTypeList：目前有哪些配送方式可選&quot;]
+    OLD[&quot;原本的已選物流&quot;]
+    PICKUP[&quot;PickupShoppingCartCheckoutTypeProcessor&quot;]
+    SELECTED[&quot;SelectedCheckoutShippingTypeGroup：目前選哪一種&quot;]
+    ADJUST[&quot;後續調整明細選取與運費券結果&quot;]
+    CACHE[&quot;外層保存快取&quot;]
+    NEXT[&quot;下一次重算載入&quot;]
+    CALCULATE --&gt; DISPLAY
+    DISPLAY --&gt; PICKUP
+    OLD --&gt; PICKUP
+    PICKUP --&gt; SELECTED
+    SELECTED --&gt; ADJUST --&gt; CACHE --&gt; NEXT --&gt; CALCULATE
+    style CALCULATE fill:#7B68EE,color:#fff
+    style DISPLAY fill:#4A90D9,color:#fff
+    style OLD fill:#F5A623,color:#fff
+    style PICKUP fill:#7B68EE,color:#fff
+    style SELECTED fill:#5BA85B,color:#fff
+    style ADJUST fill:#555555,color:#fff
+    style CACHE fill:#555555,color:#fff
+    style NEXT fill:#F5A623,color:#fff
+  </pre></div>
+<p>可選清單回答「有哪些選項」，已選群組回答「現在選哪一個」。兩者由不同步驟維護，再透過快取把結果帶進下一輪重算。</p>
 
 <details class="cps-detail"><summary>保留選取狀態與特殊情境的細節</summary><ul>
 <li>還原使用舊清單中 <code>IsSelected</code> 明細的 ID。只對本次仍存在的明細還原；若某溫層完全沒選中，先取該溫層第一筆 <code>IsCheapestFee</code> 明細，沒有則取第一筆。這段補選在舊清單非空的分支內執行。</li>
@@ -1555,7 +1686,7 @@
 </details>
 </section>
 </div></div></div><div class="tab-to-top"><button type="button" aria-label="scroll to top"><i class="fas fa-arrow-up"></i></button></div></div>
-</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>Author: </span><span class="post-copyright-info"><a href="https://allenlin000.github.io.git">Allen</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>Link: </span><span class="post-copyright-info"><a href="https://allenlin000.github.io.git/2026/10/12/Shopping-Cart-CalculateShoppingCartCheckoutPayShippingProcessor/">https://allenlin000.github.io.git/2026/10/12/Shopping-Cart-CalculateShoppingCartCheckoutPayShippingProcessor/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>Copyright Notice: </span><span class="post-copyright-info">All articles in this blog are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless stating additionally.</span></div></div><div class="tag_share"><div class="post-meta__tag-list"></div><div class="post_share"><div class="social-share" data-image="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/shoppingcart/pay-delivery.png" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><div class="prev-post pull-left"><a href="/2026/10/08/Regular-Order-Queue/" title="定期購通知 Queue 設計"><img class="cover" src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/style/regular-purchase.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="pagination-info"><div class="label">Previous</div><div class="prev_info">定期購通知 Queue 設計</div></div></a></div><div class="next-post pull-right"><a href="/2026/10/13/Regular-Order-migration-process/" title="migration-process"><img class="cover" src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/style/regular-purchase.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="pagination-info"><div class="label">Next</div><div class="next_info">migration-process</div></div></a></div></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="https://i.imgur.com/q4xr50n.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">Allen</div><div class="author-info__description"></div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">294</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">57</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">42</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/CHI-KEKE"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="https://github.com/CHI-KEKE" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:chilly37647@gmail.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">世界上總會有一些溫暖的小角落</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>Contents</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#shopping-cart-checkout-pay-shipping-1"><span class="toc-text">把可用金物流，整理成結帳選項</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#shopping-cart-checkout-pay-shipping-1"><span class="toc-text">承接什麼？前面算好的候選資料</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#shopping-cart-checkout-pay-shipping-1"><span class="toc-text">重點產出：寫回兩份顯示清單</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#shopping-cart-checkout-pay-shipping-1"><span class="toc-text">可以怎麼付款？</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#shopping-cart-checkout-pay-shipping-1"><span class="toc-text">可以怎麼收貨？</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#shopping-cart-checkout-pay-shipping-1"><span class="toc-text">在流程中負責哪一段？</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#shopping-cart-checkout-pay-shipping-2"><span class="toc-text">建立或重算購物車時，都可能經過</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#shopping-cart-checkout-pay-shipping-2"><span class="toc-text">哪些 API 會經過？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#shopping-cart-checkout-pay-shipping-2"><span class="toc-text">促銷前與促銷後，各整理一次</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#shopping-cart-checkout-pay-shipping-3"><span class="toc-text">DisplayPayTypeList：從候選資料到畫面選項</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%BE%9E%E5%93%AA%E8%A3%A1%E9%96%8B%E5%A7%8B%EF%BC%9F"><span class="toc-text">從哪裡開始？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%B8%85%E5%96%AE%E7%9A%84%E4%B8%80%E7%94%9F"><span class="toc-text">清單的一生</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%88%9D%E5%A7%8B%E5%8C%96%EF%BC%9A%E9%A6%96%E6%AC%A1%E5%BB%BA%E7%AB%8B%E8%88%87%E9%87%8D%E7%AE%97%E7%9A%84%E5%B7%AE%E7%95%B0"><span class="toc-text">初始化：首次建立與重算的差異</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%8A%E6%B8%B8%E4%BE%86%E6%BA%90%EF%BC%9A%E5%85%88%E5%BD%A2%E6%88%90-paytypelist"><span class="toc-text">上游來源：先形成 PayTypeList</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%85%A9%E6%AC%A1%E8%B3%A6%E5%80%BC%EF%BC%8C%E5%90%84%E8%87%AA%E5%81%9A%E4%BB%80%E9%BA%BC%EF%BC%9F"><span class="toc-text">兩次賦值，各自做什麼？</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%81%87%E8%A8%AD%E4%BE%8B%E5%AD%90%EF%BC%9A%E4%BB%98%E6%AC%BE%E6%B8%85%E5%96%AE%E7%82%BA%E4%BB%80%E9%BA%BC%E6%9C%83%E7%B8%AE%E5%B0%8F%EF%BC%9F"><span class="toc-text">假設例子：付款清單為什麼會縮小？</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E7%82%BA%E4%BB%80%E9%BA%BC%E7%94%A8-statisticstypedefs%EF%BC%9F"><span class="toc-text">為什麼用 statisticsTypeDefs？</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC%E4%B8%80%E6%AC%A1%E8%B3%A6%E5%80%BC%EF%BC%9A%E7%B5%84%E8%A3%9D%E4%BB%98%E6%AC%BE%E9%A1%AF%E7%A4%BA%E7%BE%A4%E7%B5%84"><span class="toc-text">第一次賦值：組裝付款顯示群組</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC%E4%BA%8C%E6%AC%A1%E8%B3%A6%E5%80%BC%EF%BC%9A%E4%BE%9D%E7%89%A9%E6%B5%81%E8%88%87%E8%A8%82%E5%96%AE%E6%83%85%E5%A2%83%E7%AF%A9%E9%81%B8"><span class="toc-text">第二次賦值：依物流與訂單情境篩選</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E7%82%BA%E4%BB%80%E9%BA%BC%E7%94%A8-statisticstypedefs-%E7%AF%A9%E9%81%B8%EF%BC%9F"><span class="toc-text">為什麼用 statisticsTypeDefs 篩選？</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%9B%A2%E9%96%8B%E9%80%99%E8%A3%A1%E5%BE%8C%EF%BC%8C%E6%B8%85%E5%96%AE%E9%82%84%E6%9C%83%E6%94%B9%E8%AE%8A"><span class="toc-text">離開這裡後，清單還會改變</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%9B%A2%E9%96%8B%E6%9C%AC-processor-%E5%BE%8C%EF%BC%9A%E5%9B%9B%E9%A1%9E%E7%A7%BB%E9%99%A4%E8%A6%8F%E5%89%87"><span class="toc-text">離開本 Processor 後：四類移除規則</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BF%83%E9%8A%B7%E5%BE%8C%E9%87%8D%E5%BB%BA%EF%BC%9A%E5%89%8D%E4%B8%80%E8%BC%AA%E7%A7%BB%E9%99%A4%E4%B8%8D%E4%BB%A3%E8%A1%A8%E6%B0%B8%E4%B9%85%E6%B6%88%E5%A4%B1"><span class="toc-text">促銷後重建：前一輪移除不代表永久消失</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%B8%85%E5%96%AE%E5%85%A7%E5%AE%B9%E6%9B%B4%E6%96%B0%EF%BC%9A%E5%88%86%E6%9C%9F%E6%AF%8F%E6%9C%9F%E9%87%91%E9%A1%8D"><span class="toc-text">清單內容更新：分期每期金額</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%BF%AB%E5%8F%96%E4%BF%9D%E5%AD%98%E3%80%81%E9%82%84%E5%8E%9F%E8%88%87%E5%85%B6%E4%BB%96%E5%90%8C%E5%90%8D%E6%AC%84%E4%BD%8D"><span class="toc-text">快取保存、還原與其他同名欄位</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8E%9F%E5%A7%8B%E7%A2%BC%E4%BE%9D%E6%93%9A"><span class="toc-text">原始碼依據</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#shopping-cart-checkout-pay-shipping-4"><span class="toc-text">CalculateCheckoutPayTypeAsync</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%A0%B8%E5%BF%83%E5%B7%A5%E4%BD%9C%EF%BC%9A%E7%B5%84%E8%A3%9D%E6%96%B0%E7%9A%84%E4%BB%98%E6%AC%BE%E9%81%B8%E5%96%AE"><span class="toc-text">核心工作：組裝新的付款選單</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%A0%B8%E5%BF%83%E5%B7%A5%E4%BD%9C"><span class="toc-text">核心工作</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%88%86%E7%B5%84%E4%BE%9D%E6%93%9A%E8%88%87%E5%85%B1%E9%80%9A%E7%89%A9%E6%B5%81%E6%AA%A2%E6%9F%A5"><span class="toc-text">分組依據與共通物流檢查</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%88%86%E7%B5%84%E8%88%87%E6%8E%92%E5%BA%8F%E6%98%AF%E5%85%A9%E4%BB%B6%E4%BA%8B"><span class="toc-text">分組與排序是兩件事</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%8E%92%E5%BA%8F%E4%BE%9D%E6%93%9A"><span class="toc-text">排序依據</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%8D%E5%90%8C%E9%87%91%E6%B5%81%EF%BC%8C%E5%90%84%E8%87%AA%E8%99%95%E7%90%86%E4%BB%80%E9%BA%BC%EF%BC%9F"><span class="toc-text">不同金流，各自處理什麼？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%8D%E5%90%8C%E9%87%91%E6%B5%81%E8%99%95%E7%90%86%E8%A1%A8%E6%A0%BC"><span class="toc-text">不同金流處理表格</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%88%86%E6%9C%9F%E5%B1%95%E9%96%8B%EF%BC%9A%E4%B8%80%E5%80%8B%E5%88%86%E9%A1%9E%EF%BC%8C%E8%AE%8A%E6%88%90%E5%A4%9A%E5%80%8B%E9%81%B8%E9%A0%85"><span class="toc-text">分期展開：一個分類，變成多個選項</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%88%86%E6%9C%9F%E5%B1%95%E9%96%8B%E9%81%B8%E9%A0%85%E7%9A%84%E9%82%8F%E8%BC%AF"><span class="toc-text">分期展開選項的邏輯</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BF%A1%E7%94%A8%E5%8D%A1%E6%94%AF%E6%8F%B4%E5%8D%A1%E5%88%A5%EF%BC%8C%E4%B9%9F%E6%9C%83%E5%9C%A8%E9%80%99%E8%A3%A1%E8%A3%9C%E4%B8%8A%E5%97%8E%EF%BC%9F"><span class="toc-text">信用卡支援卡別，也會在這裡補上嗎？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BF%A1%E7%94%A8%E5%8D%A1%E6%98%AF%E5%90%A6%E5%9C%A8%E9%80%99%E8%A3%A1%E6%8F%90%E4%BE%9B%E6%94%AF%E6%8F%B4%E5%8D%A1%E5%88%A5%EF%BC%9F"><span class="toc-text">信用卡是否在這裡提供支援卡別？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8E%9F%E5%A7%8B%E7%A2%BC%E4%BE%9D%E6%93%9A"><span class="toc-text">原始碼依據</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#shopping-cart-checkout-pay-shipping-5"><span class="toc-text">cheapestFeeShippingProfile</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%80%8E%E9%BA%BC%E6%8C%91%E5%87%BA%E4%BE%86%EF%BC%9F"><span class="toc-text">怎麼挑出來？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%93%AA%E4%BA%9B%E5%9B%A0%E7%B4%A0%E6%9C%83%E6%94%B9%E8%AE%8A%E3%80%8C%E6%9C%80%E4%BE%BF%E5%AE%9C%E3%80%8D%EF%BC%9F"><span class="toc-text">哪些因素會改變「最便宜」？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BE%8B%E5%AD%90%EF%BC%9A%E9%81%8B%E8%B2%BB%E5%88%B8%E8%AE%93%E5%AE%85%E9%85%8D%E8%AE%8A%E6%88%90%E6%9C%80%E4%BE%BF%E5%AE%9C"><span class="toc-text">例子：運費券讓宅配變成最便宜</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%80%8E%E9%BA%BC%E5%BD%B1%E9%9F%BF%E4%BB%98%E6%AC%BE%E6%96%B9%E5%BC%8F%EF%BC%9F"><span class="toc-text">怎麼影響付款方式？</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#shopping-cart-checkout-pay-shipping-6"><span class="toc-text">預選與 canDefaultSelectedCheapest</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%89%E5%80%8B%E6%A6%82%E5%BF%B5%EF%BC%8C%E5%88%86%E9%96%8B%E7%9C%8B"><span class="toc-text">三個概念，分開看</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BE%8B%E5%AD%90%EF%BC%9A%E5%85%8D%E8%B2%BB%E7%9A%84%E9%96%80%E5%B8%82%E8%87%AA%E5%8F%96%EF%BC%8C%E7%82%BA%E4%BB%80%E9%BA%BC%E4%B8%8D%E7%9B%B4%E6%8E%A5%E9%81%B8%EF%BC%9F"><span class="toc-text">例子：免費的門市自取，為什麼不直接選？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%80%99%E5%80%8B%E5%B8%83%E6%9E%97%E5%80%BC%EF%BC%8C%E8%A8%98%E4%BD%8F%E7%9A%84%E6%98%AF%E3%80%8C%E5%8E%9F%E6%9C%AC%E3%80%8D%E7%9A%84%E5%80%99%E9%81%B8"><span class="toc-text">這個布林值，記住的是「原本」的候選</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#shopping-cart-checkout-pay-shipping-7"><span class="toc-text">DisplayShippingTypeList</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%BE%9E%E5%93%AA%E8%A3%A1%E4%BE%86%EF%BC%9F"><span class="toc-text">從哪裡來？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BA%94%E5%80%8B%E6%AD%A5%E9%A9%9F%EF%BC%8C%E6%9C%80%E5%BE%8C%E6%95%B4%E4%BB%BD%E8%B3%A6%E5%80%BC%E4%B8%80%E6%AC%A1"><span class="toc-text">五個步驟，最後整份賦值一次</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BE%8B%E5%AD%90%EF%BC%9A%E5%AE%85%E9%85%8D-100-%E5%85%83%EF%BC%8C%E8%B6%85%E5%95%86%E5%8F%96%E8%B2%A8-60-%E5%85%83"><span class="toc-text">例子：宅配 100 元，超商取貨 60 元</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8F%AF%E9%81%B8%E6%B8%85%E5%96%AE%EF%BC%8C%E8%88%87%E7%9B%AE%E5%89%8D%E9%81%B8%E4%B8%AD%E7%9A%84%E6%98%AF%E5%85%A9%E4%BB%B6%E4%BA%8B"><span class="toc-text">可選清單，與目前選中的是兩件事</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Post</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2027/03/16/DeepType-AI-Thinking-Hallucination/" title="Hallucination"><img src="https://raw.githubusercontent.com/CHI-KEKE/pics/refs/heads/main/AI/landing.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Hallucination"/></a><div class="content"><a class="title" href="/2027/03/16/DeepType-AI-Thinking-Hallucination/" title="Hallucination">Hallucination</a><time datetime="2027-03-16T03:10:11.000Z" title="Created 2027-03-16 11:10:11">2027-03-16</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/07/Language-live-buy-web-api-pure/" title="LiveBuy 直播後台的多語系怎麼設計？"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/language/landing.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="LiveBuy 直播後台的多語系怎麼設計？"/></a><div class="content"><a class="title" href="/2026/12/07/Language-live-buy-web-api-pure/" title="LiveBuy 直播後台的多語系怎麼設計？">LiveBuy 直播後台的多語系怎麼設計？</a><time datetime="2026-12-07T06:30:00.000Z" title="Created 2026-12-07 14:30:00">2026-12-07</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/07/Language-live-buy-web-api/" title="LiveBuy 直播後台的多語系怎麼設計？"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/language/landing.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="LiveBuy 直播後台的多語系怎麼設計？"/></a><div class="content"><a class="title" href="/2026/12/07/Language-live-buy-web-api/" title="LiveBuy 直播後台的多語系怎麼設計？">LiveBuy 直播後台的多語系怎麼設計？</a><time datetime="2026-12-07T06:30:00.000Z" title="Created 2026-12-07 14:30:00">2026-12-07</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/27/PromotionReward-%E7%AD%89%E7%B4%9A%E8%A8%88%E7%AE%97%E4%BA%8B%E4%BB%B6/" title="等級計算事件"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/promotion/promotionreward.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="等級計算事件"/></a><div class="content"><a class="title" href="/2026/11/27/PromotionReward-%E7%AD%89%E7%B4%9A%E8%A8%88%E7%AE%97%E4%BA%8B%E4%BB%B6/" title="等級計算事件">等級計算事件</a><time datetime="2026-11-27T09:09:00.000Z" title="Created 2026-11-27 17:09:00">2026-11-27</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/15/PromotionReward-%E6%AD%A3%E5%BC%8F%E7%B5%A6%E5%88%B8%E5%9B%9E%E9%A5%8B%E8%A8%AD%E8%A8%88/" title="正式給券回饋設計"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/promotion/promotionreward.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="正式給券回饋設計"/></a><div class="content"><a class="title" href="/2026/11/15/PromotionReward-%E6%AD%A3%E5%BC%8F%E7%B5%A6%E5%88%B8%E5%9B%9E%E9%A5%8B%E8%A8%AD%E8%A8%88/" title="正式給券回饋設計">正式給券回饋設計</a><time datetime="2026-11-15T06:55:00.000Z" title="Created 2026-11-15 14:55:00">2026-11-15</time></div></div></div></div></div></div></main><footer id="footer" style="background-image: url('https://i.imgur.com/yZlXwed.png')"><div id="footer-wrap"><div class="copyright">&copy;2024 - 2026 By Allen</div><div class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div><div class="footer_custom_text">What you'll find out there is boundless freedom !</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="Read Mode"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="Toggle Between Light And Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Setting"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table Of Contents"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="Back To Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=4.13.0"></script><script src="/js/main.js?v=4.13.0"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"><script>(() => {
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>Author: </span><span class="post-copyright-info"><a href="https://allenlin000.github.io.git">Allen</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>Link: </span><span class="post-copyright-info"><a href="https://allenlin000.github.io.git/2026/10/12/Shopping-Cart-CalculateShoppingCartCheckoutPayShippingProcessor/">https://allenlin000.github.io.git/2026/10/12/Shopping-Cart-CalculateShoppingCartCheckoutPayShippingProcessor/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>Copyright Notice: </span><span class="post-copyright-info">All articles in this blog are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless stating additionally.</span></div></div><div class="tag_share"><div class="post-meta__tag-list"></div><div class="post_share"><div class="social-share" data-image="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/shoppingcart/pay-delivery.png" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><div class="prev-post pull-left"><a href="/2026/10/08/Regular-Order-Queue/" title="定期購通知 Queue 設計"><img class="cover" src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/style/regular-purchase.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="pagination-info"><div class="label">Previous</div><div class="prev_info">定期購通知 Queue 設計</div></div></a></div><div class="next-post pull-right"><a href="/2026/10/13/Regular-Order-migration-process/" title="migration-process"><img class="cover" src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/style/regular-purchase.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="pagination-info"><div class="label">Next</div><div class="next_info">migration-process</div></div></a></div></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="https://i.imgur.com/q4xr50n.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">Allen</div><div class="author-info__description"></div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">282</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">54</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">41</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/CHI-KEKE"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="https://github.com/CHI-KEKE" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:chilly37647@gmail.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">世界上總會有一些溫暖的小角落</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>Contents</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#shopping-cart-checkout-pay-shipping-1"><span class="toc-text">把可用金物流，整理成結帳選項</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#shopping-cart-checkout-pay-shipping-1"><span class="toc-text">承接什麼？前面算好的候選資料</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#shopping-cart-checkout-pay-shipping-1"><span class="toc-text">重點產出：寫回兩份顯示清單</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#shopping-cart-checkout-pay-shipping-1"><span class="toc-text">可以怎麼付款？</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#shopping-cart-checkout-pay-shipping-1"><span class="toc-text">可以怎麼收貨？</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#shopping-cart-checkout-pay-shipping-1"><span class="toc-text">在整體流程中的角色</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#shopping-cart-checkout-pay-shipping-2"><span class="toc-text">建立或重算購物車時，都可能經過</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#shopping-cart-checkout-pay-shipping-2"><span class="toc-text">哪些 API 會經過？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#shopping-cart-checkout-pay-shipping-2"><span class="toc-text">促銷前與促銷後，各整理一次</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#shopping-cart-checkout-pay-shipping-3"><span class="toc-text">DisplayPayTypeList：從候選資料到畫面選項</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%BE%9E%E5%93%AA%E8%A3%A1%E9%96%8B%E5%A7%8B%EF%BC%9F"><span class="toc-text">從哪裡開始？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%B8%85%E5%96%AE%E7%9A%84%E4%B8%80%E7%94%9F"><span class="toc-text">清單的一生</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%88%9D%E5%A7%8B%E5%8C%96%EF%BC%9A%E9%A6%96%E6%AC%A1%E5%BB%BA%E7%AB%8B%E8%88%87%E9%87%8D%E7%AE%97%E7%9A%84%E5%B7%AE%E7%95%B0"><span class="toc-text">初始化：首次建立與重算的差異</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%8A%E6%B8%B8%E4%BE%86%E6%BA%90%EF%BC%9A%E5%85%88%E5%BD%A2%E6%88%90-paytypelist"><span class="toc-text">上游來源：先形成 PayTypeList</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%85%A9%E6%AC%A1%E8%B3%A6%E5%80%BC%EF%BC%8C%E5%90%84%E8%87%AA%E5%81%9A%E4%BB%80%E9%BA%BC%EF%BC%9F"><span class="toc-text">兩次賦值，各自做什麼？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%81%87%E8%A8%AD%E4%BE%8B%E5%AD%90%EF%BC%9A%E4%BB%98%E6%AC%BE%E6%B8%85%E5%96%AE%E7%82%BA%E4%BB%80%E9%BA%BC%E6%9C%83%E7%B8%AE%E5%B0%8F%EF%BC%9F"><span class="toc-text">假設例子：付款清單為什麼會縮小？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%82%BA%E4%BB%80%E9%BA%BC%E7%94%A8-statisticstypedefs%EF%BC%9F"><span class="toc-text">為什麼用 statisticsTypeDefs？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC%E4%B8%80%E6%AC%A1%E8%B3%A6%E5%80%BC%EF%BC%9A%E7%B5%84%E8%A3%9D%E4%BB%98%E6%AC%BE%E9%A1%AF%E7%A4%BA%E7%BE%A4%E7%B5%84"><span class="toc-text">第一次賦值：組裝付款顯示群組</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC%E4%BA%8C%E6%AC%A1%E8%B3%A6%E5%80%BC%EF%BC%9A%E4%BE%9D%E7%89%A9%E6%B5%81%E8%88%87%E8%A8%82%E5%96%AE%E6%83%85%E5%A2%83%E7%AF%A9%E9%81%B8"><span class="toc-text">第二次賦值：依物流與訂單情境篩選</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E7%82%BA%E4%BB%80%E9%BA%BC%E7%94%A8-statisticstypedefs-%E7%AF%A9%E9%81%B8%EF%BC%9F"><span class="toc-text">為什麼用 statisticsTypeDefs 篩選？</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%9B%A2%E9%96%8B%E9%80%99%E8%A3%A1%E5%BE%8C%EF%BC%8C%E6%B8%85%E5%96%AE%E9%82%84%E6%9C%83%E6%94%B9%E8%AE%8A"><span class="toc-text">離開這裡後，清單還會改變</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%9B%A2%E9%96%8B%E6%9C%AC-processor-%E5%BE%8C%EF%BC%9A%E5%9B%9B%E9%A1%9E%E7%A7%BB%E9%99%A4%E8%A6%8F%E5%89%87"><span class="toc-text">離開本 Processor 後：四類移除規則</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BF%83%E9%8A%B7%E5%BE%8C%E9%87%8D%E5%BB%BA%EF%BC%9A%E5%89%8D%E4%B8%80%E8%BC%AA%E7%A7%BB%E9%99%A4%E4%B8%8D%E4%BB%A3%E8%A1%A8%E6%B0%B8%E4%B9%85%E6%B6%88%E5%A4%B1"><span class="toc-text">促銷後重建：前一輪移除不代表永久消失</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%B8%85%E5%96%AE%E5%85%A7%E5%AE%B9%E6%9B%B4%E6%96%B0%EF%BC%9A%E5%88%86%E6%9C%9F%E6%AF%8F%E6%9C%9F%E9%87%91%E9%A1%8D"><span class="toc-text">清單內容更新：分期每期金額</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%BF%AB%E5%8F%96%E4%BF%9D%E5%AD%98%E3%80%81%E9%82%84%E5%8E%9F%E8%88%87%E5%85%B6%E4%BB%96%E5%90%8C%E5%90%8D%E6%AC%84%E4%BD%8D"><span class="toc-text">快取保存、還原與其他同名欄位</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8E%9F%E5%A7%8B%E7%A2%BC%E4%BE%9D%E6%93%9A"><span class="toc-text">原始碼依據</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#shopping-cart-checkout-pay-shipping-4"><span class="toc-text">CalculateCheckoutPayTypeAsync</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%A0%B8%E5%BF%83%E5%B7%A5%E4%BD%9C%EF%BC%9A%E7%B5%84%E8%A3%9D%E6%96%B0%E7%9A%84%E4%BB%98%E6%AC%BE%E9%81%B8%E5%96%AE"><span class="toc-text">核心工作：組裝新的付款選單</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%A0%B8%E5%BF%83%E5%B7%A5%E4%BD%9C"><span class="toc-text">核心工作</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%88%86%E7%B5%84%E4%BE%9D%E6%93%9A%E8%88%87%E5%85%B1%E9%80%9A%E7%89%A9%E6%B5%81%E6%AA%A2%E6%9F%A5"><span class="toc-text">分組依據與共通物流檢查</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%88%86%E7%B5%84"><span class="toc-text">分組</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%8E%92%E5%BA%8F"><span class="toc-text">排序</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%8E%92%E5%BA%8F%E4%BE%9D%E6%93%9A"><span class="toc-text">排序依據</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%8D%E5%90%8C%E9%87%91%E6%B5%81%EF%BC%8C%E5%90%84%E8%87%AA%E8%99%95%E7%90%86%E4%BB%80%E9%BA%BC%EF%BC%9F"><span class="toc-text">不同金流，各自處理什麼？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%8D%E5%90%8C%E9%87%91%E6%B5%81%E8%99%95%E7%90%86%E8%A1%A8%E6%A0%BC"><span class="toc-text">不同金流處理表格</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%88%86%E6%9C%9F%E5%B1%95%E9%96%8B%EF%BC%9A%E4%B8%80%E5%80%8B%E5%88%86%E9%A1%9E%EF%BC%8C%E8%AE%8A%E6%88%90%E5%A4%9A%E5%80%8B%E9%81%B8%E9%A0%85"><span class="toc-text">分期展開：一個分類，變成多個選項</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%88%86%E6%9C%9F%E5%B1%95%E9%96%8B%E9%81%B8%E9%A0%85%E7%9A%84%E9%82%8F%E8%BC%AF"><span class="toc-text">分期展開選項的邏輯</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BF%A1%E7%94%A8%E5%8D%A1%E6%94%AF%E6%8F%B4%E5%8D%A1%E5%88%A5%EF%BC%8C%E4%B9%9F%E6%9C%83%E5%9C%A8%E9%80%99%E8%A3%A1%E8%A3%9C%E4%B8%8A%E5%97%8E%EF%BC%9F"><span class="toc-text">信用卡支援卡別，也會在這裡補上嗎？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BF%A1%E7%94%A8%E5%8D%A1%E6%98%AF%E5%90%A6%E5%9C%A8%E9%80%99%E8%A3%A1%E6%8F%90%E4%BE%9B%E6%94%AF%E6%8F%B4%E5%8D%A1%E5%88%A5%EF%BC%9F"><span class="toc-text">信用卡是否在這裡提供支援卡別？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8E%9F%E5%A7%8B%E7%A2%BC%E4%BE%9D%E6%93%9A"><span class="toc-text">原始碼依據</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#shopping-cart-checkout-pay-shipping-5"><span class="toc-text">cheapestFeeShippingProfile</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%80%8E%E9%BA%BC%E6%8C%91%E5%87%BA%E4%BE%86%EF%BC%9F"><span class="toc-text">怎麼挑出來？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%93%AA%E4%BA%9B%E5%9B%A0%E7%B4%A0%E6%9C%83%E6%94%B9%E8%AE%8A%E3%80%8C%E6%9C%80%E4%BE%BF%E5%AE%9C%E3%80%8D%EF%BC%9F"><span class="toc-text">哪些因素會改變「最便宜」？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BE%8B%E5%AD%90%EF%BC%9A%E9%81%8B%E8%B2%BB%E5%88%B8%E8%AE%93%E5%AE%85%E9%85%8D%E8%AE%8A%E6%88%90%E6%9C%80%E4%BE%BF%E5%AE%9C"><span class="toc-text">例子：運費券讓宅配變成最便宜</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%80%8E%E9%BA%BC%E5%BD%B1%E9%9F%BF%E4%BB%98%E6%AC%BE%E6%96%B9%E5%BC%8F%EF%BC%9F"><span class="toc-text">怎麼影響付款方式？</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#shopping-cart-checkout-pay-shipping-6"><span class="toc-text">預選與 canDefaultSelectedCheapest</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%89%E5%80%8B%E6%A6%82%E5%BF%B5%EF%BC%8C%E5%88%86%E9%96%8B%E7%9C%8B"><span class="toc-text">三個概念，分開看</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BE%8B%E5%AD%90%EF%BC%9A%E5%85%8D%E8%B2%BB%E7%9A%84%E9%96%80%E5%B8%82%E8%87%AA%E5%8F%96%EF%BC%8C%E7%82%BA%E4%BB%80%E9%BA%BC%E4%B8%8D%E7%9B%B4%E6%8E%A5%E9%81%B8%EF%BC%9F"><span class="toc-text">例子：免費的門市自取，為什麼不直接選？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%80%99%E5%80%8B%E5%B8%83%E6%9E%97%E5%80%BC%EF%BC%8C%E8%A8%98%E4%BD%8F%E7%9A%84%E6%98%AF%E3%80%8C%E5%8E%9F%E6%9C%AC%E3%80%8D%E7%9A%84%E5%80%99%E9%81%B8"><span class="toc-text">這個布林值，記住的是「原本」的候選</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#shopping-cart-checkout-pay-shipping-7"><span class="toc-text">DisplayShippingTypeList</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%BE%9E%E5%93%AA%E8%A3%A1%E4%BE%86%EF%BC%9F"><span class="toc-text">從哪裡來？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BA%94%E5%80%8B%E6%AD%A5%E9%A9%9F%EF%BC%8C%E6%9C%80%E5%BE%8C%E6%95%B4%E4%BB%BD%E8%B3%A6%E5%80%BC%E4%B8%80%E6%AC%A1"><span class="toc-text">五個步驟，最後整份賦值一次</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BE%8B%E5%AD%90%EF%BC%9A%E5%AE%85%E9%85%8D-100-%E5%85%83%EF%BC%8C%E8%B6%85%E5%95%86%E5%8F%96%E8%B2%A8-60-%E5%85%83"><span class="toc-text">例子：宅配 100 元，超商取貨 60 元</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8F%AF%E9%81%B8%E6%B8%85%E5%96%AE%EF%BC%8C%E8%88%87%E7%9B%AE%E5%89%8D%E9%81%B8%E4%B8%AD%E7%9A%84%E6%98%AF%E5%85%A9%E4%BB%B6%E4%BA%8B"><span class="toc-text">可選清單，與目前選中的是兩件事</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Post</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2027/03/16/DeepType-AI-Thinking-Hallucination/" title="Hallucination"><img src="https://raw.githubusercontent.com/CHI-KEKE/pics/refs/heads/main/AI/landing.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Hallucination"/></a><div class="content"><a class="title" href="/2027/03/16/DeepType-AI-Thinking-Hallucination/" title="Hallucination">Hallucination</a><time datetime="2027-03-16T03:10:11.000Z" title="Created 2027-03-16 11:10:11">2027-03-16</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/07/Language-live-buy-web-api-pure/" title="LiveBuy 直播後台的多語系怎麼設計？"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/language/landing.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="LiveBuy 直播後台的多語系怎麼設計？"/></a><div class="content"><a class="title" href="/2026/12/07/Language-live-buy-web-api-pure/" title="LiveBuy 直播後台的多語系怎麼設計？">LiveBuy 直播後台的多語系怎麼設計？</a><time datetime="2026-12-07T06:30:00.000Z" title="Created 2026-12-07 14:30:00">2026-12-07</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/07/Language-live-buy-web-api/" title="LiveBuy 直播後台的多語系怎麼設計？"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/language/landing.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="LiveBuy 直播後台的多語系怎麼設計？"/></a><div class="content"><a class="title" href="/2026/12/07/Language-live-buy-web-api/" title="LiveBuy 直播後台的多語系怎麼設計？">LiveBuy 直播後台的多語系怎麼設計？</a><time datetime="2026-12-07T06:30:00.000Z" title="Created 2026-12-07 14:30:00">2026-12-07</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/27/PromotionReward-%E7%AD%89%E7%B4%9A%E8%A8%88%E7%AE%97%E4%BA%8B%E4%BB%B6/" title="等級計算事件"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/promotion/promotionreward.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="等級計算事件"/></a><div class="content"><a class="title" href="/2026/11/27/PromotionReward-%E7%AD%89%E7%B4%9A%E8%A8%88%E7%AE%97%E4%BA%8B%E4%BB%B6/" title="等級計算事件">等級計算事件</a><time datetime="2026-11-27T09:09:00.000Z" title="Created 2026-11-27 17:09:00">2026-11-27</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/15/PromotionReward-%E6%AD%A3%E5%BC%8F%E7%B5%A6%E5%88%B8%E5%9B%9E%E9%A5%8B%E8%A8%AD%E8%A8%88/" title="正式給券回饋設計"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/promotion/promotionreward.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="正式給券回饋設計"/></a><div class="content"><a class="title" href="/2026/11/15/PromotionReward-%E6%AD%A3%E5%BC%8F%E7%B5%A6%E5%88%B8%E5%9B%9E%E9%A5%8B%E8%A8%AD%E8%A8%88/" title="正式給券回饋設計">正式給券回饋設計</a><time datetime="2026-11-15T06:55:00.000Z" title="Created 2026-11-15 14:55:00">2026-11-15</time></div></div></div></div></div></div></main><footer id="footer" style="background-image: url('https://i.imgur.com/yZlXwed.png')"><div id="footer-wrap"><div class="copyright">&copy;2024 - 2026 By Allen</div><div class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div><div class="footer_custom_text">What you'll find out there is boundless freedom !</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="Read Mode"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="Toggle Between Light And Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Setting"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table Of Contents"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="Back To Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=4.13.0"></script><script src="/js/main.js?v=4.13.0"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"><script>(() => {
   const $mermaid = document.querySelectorAll('#article-container .mermaid-wrap, #article-container pre.mermaid')
   if ($mermaid.length === 0) return
   const mermaidItems = Array.from($mermaid).map((item, index) => ({

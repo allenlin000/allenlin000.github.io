@@ -1,0 +1,394 @@
+<!DOCTYPE html><html lang="zh" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Stripe-Account | 平屋慢生活</title><meta name="author" content="Allen"><meta name="copyright" content="Allen"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="ffffff"><meta name="description" content="91APP 如何依 Stripe 帳戶類型選擇金鑰、付款流程，以及切換後如何處理舊交易。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Stripe-Account">
+<meta property="og:url" content="https://allenlin000.github.io.git/2026/07/13/Payment-Stripe-account-type-pure/">
+<meta property="og:site_name" content="平屋慢生活">
+<meta property="og:description" content="91APP 如何依 Stripe 帳戶類型選擇金鑰、付款流程，以及切換後如何處理舊交易。">
+<meta property="og:locale">
+<meta property="og:image" content="https://raw.githubusercontent.com/CHI-KEKE/Payment/refs/heads/master/pics/stripe/account.png">
+<meta property="article:published_time" content="2026-07-13T02:07:00.000Z">
+<meta property="article:modified_time" content="2026-12-21T07:55:51.411Z">
+<meta property="article:author" content="Allen">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/CHI-KEKE/Payment/refs/heads/master/pics/stripe/account.png"><link rel="shortcut icon" href="/img/kiwibird.png"><link rel="canonical" href="https://allenlin000.github.io.git/2026/07/13/Payment-Stripe-account-type-pure/"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=4.13.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
+  copy: {
+    success: 'Copy Successful',
+    error: 'Copy Error',
+    noSupport: 'Browser Not Supported'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: 'days',
+  dateSuffix: {
+    just: 'Just now',
+    min: 'minutes ago',
+    hour: 'hours ago',
+    day: 'days ago',
+    month: 'months ago'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.11.1/dist/infinitegrid.min.js',
+    buttonText: 'Load More'
+  },
+  isPhotoFigcaption: false,
+  islazyload: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'Stripe-Account',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  postUpdate: '2026-12-21 15:55:51'
+}</script><script>(win=>{
+      win.saveToLocal = {
+        set: (key, value, ttl) => {
+          if (ttl === 0) return
+          const now = Date.now()
+          const expiry = now + ttl * 86400000
+          const item = {
+            value,
+            expiry
+          }
+          localStorage.setItem(key, JSON.stringify(item))
+        },
+      
+        get: key => {
+          const itemStr = localStorage.getItem(key)
+      
+          if (!itemStr) {
+            return undefined
+          }
+          const item = JSON.parse(itemStr)
+          const now = Date.now()
+      
+          if (now > item.expiry) {
+            localStorage.removeItem(key)
+            return undefined
+          }
+          return item.value
+        }
+      }
+    
+      win.getScript = (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        script.onerror = reject
+        script.onload = script.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          script.onload = script.onreadystatechange = null
+          resolve()
+        }
+
+        Object.keys(attr).forEach(key => {
+          script.setAttribute(key, attr[key])
+        })
+
+        document.head.appendChild(script)
+      })
+    
+      win.getCSS = (url, id = false) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onerror = reject
+        link.onload = link.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          link.onload = link.onreadystatechange = null
+          resolve()
+        }
+        document.head.appendChild(link)
+      })
+    
+      win.activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      win.activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', 'ffffff')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+        if (t === 'dark') activateDarkMode()
+        else if (t === 'light') activateLightMode()
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+      const detectApple = () => {
+        if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+          document.documentElement.classList.add('apple')
+        }
+      }
+      detectApple()
+    })(window)</script><meta name="generator" content="Hexo 7.2.0"></head><body><div id="web_bg"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="https://i.imgur.com/q4xr50n.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">282</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">54</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">41</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> Music</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> Movie</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url('https://raw.githubusercontent.com/CHI-KEKE/Payment/refs/heads/master/pics/stripe/account.png')"><nav id="nav"><span id="blog-info"><a href="/" title="平屋慢生活"><span class="site-name">平屋慢生活</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> Music</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> Movie</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">Stripe-Account</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2026-07-13T02:07:00.000Z" title="Created 2026-07-13 10:07:00">2026-07-13</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-12-21T07:55:51.411Z" title="Updated 2026-12-21 15:55:51">2026-12-21</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Payment/">Payment</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="Stripe-Account"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><h2 id="全貌"><a href="#全貌" class="headerlink" title="全貌"></a>全貌</h2><p>91APP 在 Stripe 有平台帳戶，商店則有自己的 Connected Account，識別碼為 <code>acct_...</code>。結帳時，商店設定決定使用哪個帳戶建立付款；mweb 把選好的 <code>payment_flow</code> 與 <code>stripe_account</code> 交給 PaymentMiddleware。</p>
+<table>
+<thead>
+<tr>
+<th align="left">商店設定</th>
+<th align="left">PaymentMiddleware 使用的流程</th>
+<th align="left">PaymentIntent 建在哪裡</th>
+<th align="left">商店怎麼取得款項</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Standard 系列</td>
+<td align="left"><code>DirectCharge</code></td>
+<td align="left">商店 Connected Account</td>
+<td align="left">付款直接記在商店帳戶。</td>
+</tr>
+<tr>
+<td align="left">Custom 系列</td>
+<td align="left"><code>DestinationCharge</code></td>
+<td align="left">91APP 平台帳戶</td>
+<td align="left">Stripe 依 <code>transfer_data[destination]</code> 將款項轉給商店帳戶。</td>
+</tr>
+</tbody></table>
+<p>Standard 商店自行管理 Stripe 帳戶與費率；Custom 帳戶由平台流程管理，費率由平台設定。這裡的「帳戶類型」決定結帳怎麼走；<code>pk_...</code>、<code>sk_...</code> 的選擇在「金鑰」分頁說明。<a target="_blank" rel="noopener" href="https://docs.stripe.com/connect/direct-charges">Stripe 的 Direct charge</a> 與 <a target="_blank" rel="noopener" href="https://docs.stripe.com/connect/destination-charges">Destination charge</a> 分別對應圖中的兩條路徑。</p>
+<h2 id="設定與切換"><a href="#設定與切換" class="headerlink" title="設定與切換"></a>設定與切換</h2><p><code>GetShopStripeSetting</code> 依 <code>ShopId</code> 讀取 <code>ShopDefault</code> 中的 Stripe 設定，組成 <code>StripeSettingsEntity</code>。付款需要的兩個結果是流程和子帳戶：</p>
+<table>
+<thead>
+<tr>
+<th align="left"><code>ShopDefault</code> Key</th>
+<th align="left">用在什麼地方</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>StripeAccountType</code></td>
+<td align="left">結帳時判斷 Standard／Custom，並選擇對應的金鑰。</td>
+</tr>
+<tr>
+<td align="left"><code>EnableCustomDate</code></td>
+<td align="left">控制 Custom 設定從哪一天開始用於結帳。</td>
+</tr>
+<tr>
+<td align="left"><code>StripeSubAccount</code></td>
+<td align="left">Standard 的 <code>acct_...</code>。</td>
+</tr>
+<tr>
+<td align="left"><code>StripeCustomSubAccount</code></td>
+<td align="left">Custom 正式模式的 <code>acct_...</code>。</td>
+</tr>
+<tr>
+<td align="left"><code>StripeCustomTestSubAccount</code></td>
+<td align="left">Custom 測試模式的 <code>acct_...</code>。</td>
+</tr>
+<tr>
+<td align="left"><code>StripeAccountSettingType</code></td>
+<td align="left">SMS／OSM 設定畫面判斷要顯示哪種欄位、檢查哪個帳戶；這是另一個設定維度。</td>
+</tr>
+</tbody></table>
+<p>程式支援 <code>Standard</code>、<code>StandardUAT</code>、<code>Custom</code>、<code>CustomTest</code>、<code>CustomUAT</code>、<code>CustomUATTest</code> 六種字串。<code>GetSubAccount()</code> 在 Standard 系列取 <code>StripeSubAccount</code>；Custom 正式模式取 <code>StripeCustomSubAccount</code>，Custom 測試模式取 <code>StripeCustomTestSubAccount</code>。</p>
+<h3 id="啟用日期前後，實際用哪個帳戶"><a href="#啟用日期前後，實際用哪個帳戶" class="headerlink" title="啟用日期前後，實際用哪個帳戶"></a>啟用日期前後，實際用哪個帳戶</h3><p>例如資料庫已設 <code>Custom</code>，<code>EnableCustomDate</code> 設為 2027-01-01：在 2026-12-31 讀到的執行時類型是 <code>Standard</code>；2027-01-01 起，新讀取的設定會使用 <code>Custom</code>。日期空白、無法解析或尚未到達時，程式也會走 Standard 分支。</p>
+<table>
+<thead>
+<tr>
+<th align="left">DB 設定</th>
+<th align="left">啟用日前的執行時類型</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>Custom</code></td>
+<td align="left"><code>Standard</code></td>
+</tr>
+<tr>
+<td align="left"><code>CustomTest</code></td>
+<td align="left"><code>Standard</code></td>
+</tr>
+<tr>
+<td align="left"><code>CustomUAT</code></td>
+<td align="left"><code>StandardUAT</code></td>
+</tr>
+<tr>
+<td align="left"><code>CustomUATTest</code></td>
+<td align="left"><code>StandardUAT</code></td>
+</tr>
+</tbody></table>
+<p>這是 <code>GetRuntimeAccountType()</code> 對字串依序執行 <code>Custom → Standard</code>、移除 <code>Test</code> 的結果。<code>StripeSettingsEntity</code> 第一次計算後會在該物件內保存執行時類型；舊交易如何沿用原本流程，見「舊交易」分頁。</p>
+<h2 id="金鑰"><a href="#金鑰" class="headerlink" title="金鑰"></a>金鑰</h2><p>App 與後端用的是兩種金鑰。<code>MobileAppSettingService.GetStripeStaticSetting</code> 讀取 App 的 <code>pk_...</code>：Standard 系列按商店 <code>ShopId</code> 取值；Custom 系列使用 <code>shopId = 0</code> 的平台共用值。App 用 <a target="_blank" rel="noopener" href="https://docs.stripe.com/keys">Publishable Key 初始化 Stripe SDK</a>。</p>
+<p>mweb 的 <code>GetStripeApiKey</code> 按執行時帳戶類型選平台設定中的 Secret Key，放在送往 PaymentMiddleware 的 <code>X-Secret</code>。PaymentMiddleware 把它作為 Stripe API 的 Authorization。Standard 的 <code>sk_...</code> 也來自平台設定，商店帳戶由 <code>Stripe-Account: acct_...</code> 指定。</p>
+<table>
+<thead>
+<tr>
+<th align="left">執行時帳戶類型</th>
+<th align="left">App 的 Publishable Key 來源</th>
+<th align="left">mweb 使用的 Secret Key 設定項</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>Standard</code></td>
+<td align="left">商店的 <code>StandardPublishableKey</code></td>
+<td align="left"><code>StandardAcctLiveSecretKey</code></td>
+</tr>
+<tr>
+<td align="left"><code>StandardUAT</code></td>
+<td align="left">商店的 <code>StandardUATPublishableKey</code></td>
+<td align="left"><code>StandardUATAcctLiveSecretKey</code></td>
+</tr>
+<tr>
+<td align="left"><code>Custom</code></td>
+<td align="left">平台共用的 <code>CustomPublishableKey</code></td>
+<td align="left"><code>CustomAcctLiveSecretKey</code></td>
+</tr>
+<tr>
+<td align="left"><code>CustomTest</code></td>
+<td align="left">平台共用的 <code>CustomTestPublishableKey</code></td>
+<td align="left"><code>CustomAcctTestSecretKey</code></td>
+</tr>
+<tr>
+<td align="left"><code>CustomUAT</code></td>
+<td align="left">平台共用的 <code>CustomUATPublishableKey</code></td>
+<td align="left"><code>CustomUATAcctLiveSecretKey</code></td>
+</tr>
+<tr>
+<td align="left"><code>CustomUATTest</code></td>
+<td align="left">平台共用的 <code>CustomUATTestPublishableKey</code></td>
+<td align="left"><code>CustomUATAcctTestSecretKey</code></td>
+</tr>
+</tbody></table>
+<p>上表的公開金鑰名稱由 <code>&#123;StripeAccountType&#125;PublishableKey</code> 組成；Secret Key 名稱由 <code>GetStripeApiKey</code> 的分支決定。帳戶類型在啟用日前轉成 <code>Standard</code> 或 <code>StandardUAT</code> 時，兩端都會按轉換後的類型選值。</p>
+<h2 id="帳戶綁定"><a href="#帳戶綁定" class="headerlink" title="帳戶綁定"></a>帳戶綁定</h2><p>Standard 商店先把自己的 Stripe 帳戶授權給 91APP 平台。Stripe 導回 mweb 的 <code>StripeOAuthController</code>；<code>StripeService.OAuth</code> 用 code 換回應並記錄 Log。維運在 SMS／OSM 的 <code>StripeSubAccount</code> 欄位填入該商店的 <code>acct_...</code>，<code>UpdateSettingDetails</code> 寫入 <code>ShopDefault</code> 並清除 mweb、Shopping API 的設定快取。</p>
+<p>原稿所附的 OAuth 連結省略 <code>redirect_uri</code>。依 <a target="_blank" rel="noopener" href="https://docs.stripe.com/connect/oauth-standard-accounts">Stripe OAuth 文件</a>，Stripe 會使用平台設定中的第一個導回網址；回呼入口在此系統是 <code>/StripeOAuth</code>。連結中的 <code>client_id</code> 用來識別平台的 Connect 應用程式。</p>
+<h3 id="SMS／OSM-怎麼顯示與檢查帳戶"><a href="#SMS／OSM-怎麼顯示與檢查帳戶" class="headerlink" title="SMS／OSM 怎麼顯示與檢查帳戶"></a>SMS／OSM 怎麼顯示與檢查帳戶</h3><p><code>CreditCardOnceStripePaymentMethodSetting</code> 的 Standard 畫面可編輯 <code>StripeSubAccount</code>，設定狀態依欄位是否有值判斷。Custom 畫面由平台流程管理帳戶；設定狀態同時檢查 <code>StripeCustomSubAccount</code> 與 SCM API 回傳的 <code>IsChargeEnabled</code>。後台這項畫面判斷讀的是 <code>StripeAccountSettingType</code>，結帳流程讀的是「設定與切換」分頁提到的執行時 <code>StripeAccountType</code>。</p>
+<h2 id="付款與費用"><a href="#付款與費用" class="headerlink" title="付款與費用"></a>付款與費用</h2><p>一般信用卡付款先建立 PaymentMethod，再建立並確認 PaymentIntent。<code>StripePlugin.Pay</code> 依 <code>payment_flow</code> 選 <code>DirectChargePaymentFlowStrategy</code> 或 <code>DestinationChargePaymentFlowStrategy</code>。</p>
+<table>
+<thead>
+<tr>
+<th align="left">Stripe 請求</th>
+<th align="left">DirectCharge</th>
+<th align="left">DestinationCharge</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">建立 PaymentMethod</td>
+<td align="left">帶 <code>Stripe-Account: acct_...</code></td>
+<td align="left">用平台帳戶建立。</td>
+</tr>
+<tr>
+<td align="left">建立 PaymentIntent</td>
+<td align="left">帶 <code>Stripe-Account: acct_...</code>、<code>application_fee_amount</code>。</td>
+<td align="left">用平台帳戶建立，並帶 <code>transfer_data[destination]</code>、<code>on_behalf_of</code>、<code>application_fee_amount</code>。</td>
+</tr>
+<tr>
+<td align="left">帳戶資料</td>
+<td align="left">PaymentIntent 屬於商店帳戶。</td>
+<td align="left">建立前先讀子帳戶的 <code>statement_descriptor</code>，有值時加入請求；讀取失敗會記錄 warning 並繼續。</td>
+</tr>
+</tbody></table>
+<h3 id="application-fee-amount-怎麼算"><a href="#application-fee-amount-怎麼算" class="headerlink" title="application_fee_amount 怎麼算"></a><code>application_fee_amount</code> 怎麼算</h3><p>mweb 的 <code>GetStripeApplicationFee</code> 先加商品與運費的 TS 系統使用費。Custom 系列再加 <code>PayProfile</code> 的金流費率計算值與固定費；Standard 系列使用前兩項。算出的值交給 PaymentMiddleware，成為 Stripe 請求的 <code>application_fee_amount</code>。</p>
+<h2 id="舊交易"><a href="#舊交易" class="headerlink" title="舊交易"></a>舊交易</h2><p>新付款會把當時使用的 <code>PaymentFlow</code>、<code>AcctType</code>、<code>SubAcct</code> 寫入 <code>TradesOrderThirdPartyPayment_Info</code>。切換商店設定後，已建立的付款仍有自己的帳戶資料；查詢與取消會從該筆付款資訊取得 <code>payment_flow</code>、子帳戶和選 Secret Key 用的帳戶類型。退款的 NMQ 路徑也從 <code>SalesOrderThirdPartyPayment_Info</code> 取得原交易資料。</p>
+<table>
+<thead>
+<tr>
+<th align="left">後續操作</th>
+<th align="left">從原交易資訊取什麼</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Query／Cancel</td>
+<td align="left"><code>PaymentFlow</code>、<code>SubAcct</code>、<code>AcctType</code>。</td>
+</tr>
+<tr>
+<td align="left">Refund</td>
+<td align="left"><code>PaymentFlow</code>、<code>SubAcct</code>、<code>AcctType</code>；DestinationCharge 另需該筆 Charge 的 Transfer ID。</td>
+</tr>
+</tbody></table>
+<h3 id="舊資料沒有付款資訊時"><a href="#舊資料沒有付款資訊時" class="headerlink" title="舊資料沒有付款資訊時"></a>舊資料沒有付款資訊時</h3><p><code>GetRequestExtendInfoForQueryCancel</code> 在 Info 空白時改用 <code>DirectCharge</code> 與目前的 <code>StripeSubAccount</code>；<code>GetHeadersForQuery</code> 此時選 Standard Key。退款路徑的 <code>GetRefundFlowAndSubAccount</code> 也以 Standard 的子帳戶作為回退來源。若商店後來改過 <code>StripeSubAccount</code>，缺少原交易資訊的舊單就需要核對當時的實際帳戶。</p>
+<h2 id="退款"><a href="#退款" class="headerlink" title="退款"></a>退款</h2><p><code>StripePlugin.Refund</code> 先用 PaymentIntent ID 取得 Charge。DirectCharge 在商店帳戶查詢及退款；DestinationCharge 在平台帳戶查詢，先按 Charge 的 Transfer ID 執行轉帳撤銷，再對 Charge 退款。<a target="_blank" rel="noopener" href="https://docs.stripe.com/api/transfer_reversals">Stripe 的 Transfer Reversal</a> 會把已轉給 Connected Account 的款項轉回平台餘額。</p>
+<p>退 Application Fee 是另一個條件：<code>IsRefundApplicationFee = true</code> 且 <code>ApplicationFeeAmount &gt; 0</code> 時，程式在轉帳撤銷與一般退款之前呼叫 <code>CreateApplicationFeeRefundAsync</code>。這個判斷適用兩種付款流程。</p>
+<h3 id="延伸資料"><a href="#延伸資料" class="headerlink" title="延伸資料"></a>延伸資料</h3><ul>
+<li><a target="_blank" rel="noopener" href="https://docs.google.com/presentation/d/1rf8MKdV2Vh6ofZq6repFjUd-2DUYjhpv9I2ppT0rSYI/edit?slide=id.p#slide=id.p">Stripe Custom Account 需求規劃</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.notion.so/STRIPE-24e558dd52a9800fb4cfefcc627101d9">Stripe 配置 Notion</a></li>
+<li><a target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/1Wc3SB8I2qlHJ5xw2JzrOuXZVUpKAAHs7OsbJAUVeG0A/edit?gid=0#gid=0">帳戶配置總表</a></li>
+</ul>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>Author: </span><span class="post-copyright-info"><a href="https://allenlin000.github.io.git">Allen</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>Link: </span><span class="post-copyright-info"><a href="https://allenlin000.github.io.git/2026/07/13/Payment-Stripe-account-type-pure/">https://allenlin000.github.io.git/2026/07/13/Payment-Stripe-account-type-pure/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>Copyright Notice: </span><span class="post-copyright-info">All articles in this blog are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless stating additionally.</span></div></div><div class="tag_share"><div class="post-meta__tag-list"></div><div class="post_share"><div class="social-share" data-image="https://raw.githubusercontent.com/CHI-KEKE/Payment/refs/heads/master/pics/stripe/account.png" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><div class="prev-post pull-left"><a href="/2026/07/13/Payment-Stripe-paytypeExpress/" title="Stripe-Paytype-Express"><img class="cover" src="https://raw.githubusercontent.com/CHI-KEKE/Payment/refs/heads/master/pics/stripe/paytype-express.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="pagination-info"><div class="label">Previous</div><div class="prev_info">Stripe-Paytype-Express</div></div></a></div><div class="next-post pull-right"><a href="/2026/07/21/Payment-Stripe-3d-auth-case-pure/" title="Stripe 3D Secure 驗證失敗案例：付款已取消，訂單為何仍待付款"><img class="cover" src="https://raw.githubusercontent.com/CHI-KEKE/Payment/refs/heads/master/pics/stripe/3d.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="pagination-info"><div class="label">Next</div><div class="next_info">Stripe 3D Secure 驗證失敗案例：付款已取消，訂單為何仍待付款</div></div></a></div></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="https://i.imgur.com/q4xr50n.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">Allen</div><div class="author-info__description"></div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">282</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">54</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">41</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/CHI-KEKE"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="https://github.com/CHI-KEKE" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:chilly37647@gmail.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">世界上總會有一些溫暖的小角落</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>Contents</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%A8%E8%B2%8C"><span class="toc-number">1.</span> <span class="toc-text">全貌</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%A8%AD%E5%AE%9A%E8%88%87%E5%88%87%E6%8F%9B"><span class="toc-number">2.</span> <span class="toc-text">設定與切換</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%95%9F%E7%94%A8%E6%97%A5%E6%9C%9F%E5%89%8D%E5%BE%8C%EF%BC%8C%E5%AF%A6%E9%9A%9B%E7%94%A8%E5%93%AA%E5%80%8B%E5%B8%B3%E6%88%B6"><span class="toc-number">2.1.</span> <span class="toc-text">啟用日期前後，實際用哪個帳戶</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%87%91%E9%91%B0"><span class="toc-number">3.</span> <span class="toc-text">金鑰</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B8%B3%E6%88%B6%E7%B6%81%E5%AE%9A"><span class="toc-number">4.</span> <span class="toc-text">帳戶綁定</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#SMS%EF%BC%8FOSM-%E6%80%8E%E9%BA%BC%E9%A1%AF%E7%A4%BA%E8%88%87%E6%AA%A2%E6%9F%A5%E5%B8%B3%E6%88%B6"><span class="toc-number">4.1.</span> <span class="toc-text">SMS／OSM 怎麼顯示與檢查帳戶</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%98%E6%AC%BE%E8%88%87%E8%B2%BB%E7%94%A8"><span class="toc-number">5.</span> <span class="toc-text">付款與費用</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#application-fee-amount-%E6%80%8E%E9%BA%BC%E7%AE%97"><span class="toc-number">5.1.</span> <span class="toc-text">application_fee_amount 怎麼算</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%88%8A%E4%BA%A4%E6%98%93"><span class="toc-number">6.</span> <span class="toc-text">舊交易</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%88%8A%E8%B3%87%E6%96%99%E6%B2%92%E6%9C%89%E4%BB%98%E6%AC%BE%E8%B3%87%E8%A8%8A%E6%99%82"><span class="toc-number">6.1.</span> <span class="toc-text">舊資料沒有付款資訊時</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%80%80%E6%AC%BE"><span class="toc-number">7.</span> <span class="toc-text">退款</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%BB%B6%E4%BC%B8%E8%B3%87%E6%96%99"><span class="toc-number">7.1.</span> <span class="toc-text">延伸資料</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Post</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2027/03/16/DeepType-AI-Thinking-Hallucination/" title="Hallucination"><img src="https://raw.githubusercontent.com/CHI-KEKE/pics/refs/heads/main/AI/landing.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Hallucination"/></a><div class="content"><a class="title" href="/2027/03/16/DeepType-AI-Thinking-Hallucination/" title="Hallucination">Hallucination</a><time datetime="2027-03-16T03:10:11.000Z" title="Created 2027-03-16 11:10:11">2027-03-16</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/07/Language-live-buy-web-api-pure/" title="LiveBuy 直播後台的多語系怎麼設計？"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/language/landing.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="LiveBuy 直播後台的多語系怎麼設計？"/></a><div class="content"><a class="title" href="/2026/12/07/Language-live-buy-web-api-pure/" title="LiveBuy 直播後台的多語系怎麼設計？">LiveBuy 直播後台的多語系怎麼設計？</a><time datetime="2026-12-07T06:30:00.000Z" title="Created 2026-12-07 14:30:00">2026-12-07</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/07/Language-live-buy-web-api/" title="LiveBuy 直播後台的多語系怎麼設計？"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/language/landing.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="LiveBuy 直播後台的多語系怎麼設計？"/></a><div class="content"><a class="title" href="/2026/12/07/Language-live-buy-web-api/" title="LiveBuy 直播後台的多語系怎麼設計？">LiveBuy 直播後台的多語系怎麼設計？</a><time datetime="2026-12-07T06:30:00.000Z" title="Created 2026-12-07 14:30:00">2026-12-07</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/27/PromotionReward-%E7%AD%89%E7%B4%9A%E8%A8%88%E7%AE%97%E4%BA%8B%E4%BB%B6/" title="等級計算事件"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/promotion/promotionreward.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="等級計算事件"/></a><div class="content"><a class="title" href="/2026/11/27/PromotionReward-%E7%AD%89%E7%B4%9A%E8%A8%88%E7%AE%97%E4%BA%8B%E4%BB%B6/" title="等級計算事件">等級計算事件</a><time datetime="2026-11-27T09:09:00.000Z" title="Created 2026-11-27 17:09:00">2026-11-27</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/15/PromotionReward-%E6%AD%A3%E5%BC%8F%E7%B5%A6%E5%88%B8%E5%9B%9E%E9%A5%8B%E8%A8%AD%E8%A8%88/" title="正式給券回饋設計"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/promotion/promotionreward.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="正式給券回饋設計"/></a><div class="content"><a class="title" href="/2026/11/15/PromotionReward-%E6%AD%A3%E5%BC%8F%E7%B5%A6%E5%88%B8%E5%9B%9E%E9%A5%8B%E8%A8%AD%E8%A8%88/" title="正式給券回饋設計">正式給券回饋設計</a><time datetime="2026-11-15T06:55:00.000Z" title="Created 2026-11-15 14:55:00">2026-11-15</time></div></div></div></div></div></div></main><footer id="footer" style="background-image: url('https://i.imgur.com/yZlXwed.png')"><div id="footer-wrap"><div class="copyright">&copy;2024 - 2026 By Allen</div><div class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div><div class="footer_custom_text">What you'll find out there is boundless freedom !</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="Read Mode"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="Toggle Between Light And Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Setting"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table Of Contents"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="Back To Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=4.13.0"></script><script src="/js/main.js?v=4.13.0"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"><script>(() => {
+  const $mermaid = document.querySelectorAll('#article-container .mermaid-wrap, #article-container pre.mermaid')
+  if ($mermaid.length === 0) return
+  const mermaidItems = Array.from($mermaid).map((item, index) => ({
+    item,
+    index,
+    isMermaidWrap: item.classList.contains('mermaid-wrap'),
+    source: (item.classList.contains('mermaid-wrap') ? item.firstElementChild : item).textContent
+  }))
+  const runMermaid = () => {
+    window.loadMermaid = true
+    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default'
+
+    mermaidItems.forEach(({ item, index, isMermaidWrap, source }) => {
+      if (!isMermaidWrap) item.textContent = source
+      const previousSvg = item.nextElementSibling
+      if (previousSvg && previousSvg.tagName.toLowerCase() === 'svg') previousSvg.remove()
+      const mermaidThemeConfig = '%%{init:{ \'theme\':\'' + theme + '\'}}%%\n'
+      const mermaidID = 'mermaid-' + index
+      const mermaidDefinition = mermaidThemeConfig + source
+
+      const renderFn = mermaid.render(mermaidID, mermaidDefinition)
+
+      const insertSvg = (svg) => {
+        const template = document.createElement('template')
+        template.innerHTML = svg
+        template.content.querySelectorAll('marker[id]').forEach(marker => {
+          const oldId = marker.id
+          const newId = mermaidID + '-' + oldId
+          marker.id = newId
+          template.content.querySelectorAll('[marker-start], [marker-mid], [marker-end]').forEach(element => {
+            ;['marker-start', 'marker-mid', 'marker-end'].forEach(attribute => {
+              if (element.getAttribute(attribute) === 'url(#' + oldId + ')') {
+                element.setAttribute(attribute, 'url(#' + newId + ')')
+              }
+            })
+          })
+        })
+        item.insertAdjacentHTML('afterend', template.innerHTML)
+        if (!isMermaidWrap) item.style.display = 'none'
+      }
+
+      const renderV10 = () => {
+        renderFn.then(({ svg }) => insertSvg(svg))
+      }
+
+      const renderV9 = svg => insertSvg(svg)
+
+      typeof renderFn === 'string' ? renderV9(renderFn) : renderV10()
+    })
+  }
+
+  const loadMermaid = () => {
+    window.loadMermaid ? runMermaid() : getScript('https://cdn.jsdelivr.net/npm/mermaid@10.8.0/dist/mermaid.min.js').then(runMermaid)
+  }
+
+  btf.addGlobalFn('themeChange', runMermaid, 'mermaid')
+
+  window.pjax ? loadMermaid() : document.addEventListener('DOMContentLoaded', loadMermaid)
+})()</script></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
