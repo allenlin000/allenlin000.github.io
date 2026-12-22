@@ -1,0 +1,342 @@
+<!DOCTYPE html><html lang="zh" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Cybersource-Query | 平屋慢生活</title><meta name="author" content="Allen"><meta name="copyright" content="Allen"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="ffffff"><meta name="description" content="Cybersource 付款回傳與補查如何判斷付款結果。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Cybersource-Query">
+<meta property="og:url" content="https://allenlin000.github.io.git/2026/07/03/Payment-Cybersource-Query-pure/">
+<meta property="og:site_name" content="平屋慢生活">
+<meta property="og:description" content="Cybersource 付款回傳與補查如何判斷付款結果。">
+<meta property="og:locale">
+<meta property="og:image" content="https://raw.githubusercontent.com/CHI-KEKE/Payment/refs/heads/master/pics/Cybersource/Query/landing.png">
+<meta property="article:published_time" content="2026-07-03T02:44:00.000Z">
+<meta property="article:modified_time" content="2026-12-22T06:40:27.193Z">
+<meta property="article:author" content="Allen">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/CHI-KEKE/Payment/refs/heads/master/pics/Cybersource/Query/landing.png"><link rel="shortcut icon" href="/img/kiwibird.png"><link rel="canonical" href="https://allenlin000.github.io.git/2026/07/03/Payment-Cybersource-Query-pure/"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=4.13.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
+  copy: {
+    success: 'Copy Successful',
+    error: 'Copy Error',
+    noSupport: 'Browser Not Supported'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: 'days',
+  dateSuffix: {
+    just: 'Just now',
+    min: 'minutes ago',
+    hour: 'hours ago',
+    day: 'days ago',
+    month: 'months ago'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.11.1/dist/infinitegrid.min.js',
+    buttonText: 'Load More'
+  },
+  isPhotoFigcaption: false,
+  islazyload: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'Cybersource-Query',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  postUpdate: '2026-12-22 14:40:27'
+}</script><script>(win=>{
+      win.saveToLocal = {
+        set: (key, value, ttl) => {
+          if (ttl === 0) return
+          const now = Date.now()
+          const expiry = now + ttl * 86400000
+          const item = {
+            value,
+            expiry
+          }
+          localStorage.setItem(key, JSON.stringify(item))
+        },
+      
+        get: key => {
+          const itemStr = localStorage.getItem(key)
+      
+          if (!itemStr) {
+            return undefined
+          }
+          const item = JSON.parse(itemStr)
+          const now = Date.now()
+      
+          if (now > item.expiry) {
+            localStorage.removeItem(key)
+            return undefined
+          }
+          return item.value
+        }
+      }
+    
+      win.getScript = (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        script.onerror = reject
+        script.onload = script.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          script.onload = script.onreadystatechange = null
+          resolve()
+        }
+
+        Object.keys(attr).forEach(key => {
+          script.setAttribute(key, attr[key])
+        })
+
+        document.head.appendChild(script)
+      })
+    
+      win.getCSS = (url, id = false) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onerror = reject
+        link.onload = link.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          link.onload = link.onreadystatechange = null
+          resolve()
+        }
+        document.head.appendChild(link)
+      })
+    
+      win.activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      win.activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', 'ffffff')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+        if (t === 'dark') activateDarkMode()
+        else if (t === 'light') activateLightMode()
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+      const detectApple = () => {
+        if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+          document.documentElement.classList.add('apple')
+        }
+      }
+      detectApple()
+    })(window)</script><meta name="generator" content="Hexo 7.2.0"></head><body><div id="web_bg"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="https://i.imgur.com/q4xr50n.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">281</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">54</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">41</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> Music</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> Movie</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url('https://raw.githubusercontent.com/CHI-KEKE/Payment/refs/heads/master/pics/Cybersource/Query/landing.png')"><nav id="nav"><span id="blog-info"><a href="/" title="平屋慢生活"><span class="site-name">平屋慢生活</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> Music</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> Movie</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">Cybersource-Query</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2026-07-03T02:44:00.000Z" title="Created 2026-07-03 10:44:00">2026-07-03</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-12-22T06:40:27.193Z" title="Updated 2026-12-22 14:40:27">2026-12-22</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Payment/">Payment</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="Cybersource-Query"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><h2 id="全貌"><a href="#全貌" class="headerlink" title="全貌"></a>全貌</h2><p>Cybersource 付款結果有兩個入口：付款頁回傳的 form-data，以及稍後以 TG Code 補查的 Create Search API。付款剛完成時，搜尋紀錄可能尚未出現；前台因此直接驗證回傳表單，補查則讀取 Cybersource 的交易搜尋結果。</p>
+<p><strong>真正的分流條件是 <code>ExtendInfo</code> 有沒有 <code>TradesOrderGroupCode</code>。</strong> mweb 的 <code>GetQueryPaymentExtendInfo</code> 收到 <code>extendData</code> 時，會將表單欄位 URL decode 後送進 PMW；<code>extendData</code> 為 <code>null</code> 時，改送 <code>TradesOrderGroupCode</code>。PMW 的 <code>CybersourcePlugin.QueryPayment</code> 再依這個欄位選擇處理方式。</p>
+<table>
+<thead>
+<tr>
+<th align="left">入口</th>
+<th align="left">傳入 PMW 的資料</th>
+<th align="left">判斷依據</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">付款回傳</td>
+<td align="left">Cybersource form-data</td>
+<td align="left">驗證 <code>signature</code>，再讀 <code>decision</code></td>
+</tr>
+<tr>
+<td align="left">ReCheck／內部補查</td>
+<td align="left"><code>TradesOrderGroupCode</code></td>
+<td align="left">搜尋同一 TG 的交易紀錄</td>
+</tr>
+</tbody></table>
+<h2 id="付款回傳"><a href="#付款回傳" class="headerlink" title="付款回傳"></a>付款回傳</h2><h3 id="為什麼有兩次轉送"><a href="#為什麼有兩次轉送" class="headerlink" title="為什麼有兩次轉送"></a>為什麼有兩次轉送</h3><p><code>ProcessResponseFormAfterPayment</code> 從第一跳的 <code>req_reference_number</code> 取得 TG Code，並保留整份表單資料。<code>PayChannelReturnPost</code> 回傳自動提交的 HTML 表單，由瀏覽器將資料送到 <code>PayChannelReturn</code>。第二跳才進入原本的付款完成流程。</p>
+<h3 id="PMW-如何判定結果"><a href="#PMW-如何判定結果" class="headerlink" title="PMW 如何判定結果"></a>PMW 如何判定結果</h3><p><code>CybersourcePlugin.QueryPayment</code> 使用 <code>ProfileSecret</code> 重算簽名，再與表單的 <code>signature</code> 比對。簽名不符時會拋出 <code>SecurityException(&quot;&#39;signature&#39; is not match&quot;)</code>；通過後才讀 <code>decision</code>。</p>
+<table>
+<thead>
+<tr>
+<th align="left"><code>decision</code></th>
+<th align="left"><code>ReturnCode</code></th>
+<th align="left">付款結果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>ACCEPT</code></td>
+<td align="left"><code>1000</code> Success</td>
+<td align="left">成功</td>
+</tr>
+<tr>
+<td align="left"><code>DECLINE</code>、<code>ERROR</code>、<code>CANCEL</code></td>
+<td align="left"><code>3000</code> Failed</td>
+<td align="left">失敗</td>
+</tr>
+<tr>
+<td align="left">其他值</td>
+<td align="left"><code>2003</code> WaitingToPay</td>
+<td align="left">暫待確認</td>
+</tr>
+</tbody></table>
+<p>回應的 <code>TransactionId</code> 取自表單的 <code>transaction_id</code>，<code>ReturnMessage</code> 取自 <code>message</code>；<code>Source</code> 設為 <code>FormData</code>，卡別欄位來自 <code>card_type_name</code> 與 <code>req_payment_method</code>。例如 <code>decision=ACCEPT</code> 且簽名正確時，這條路徑直接回傳 <code>1000</code>。</p>
+<h2 id="補查交易"><a href="#補查交易" class="headerlink" title="補查交易"></a>補查交易</h2><h3 id="從-TG-Code-查到交易"><a href="#從-TG-Code-查到交易" class="headerlink" title="從 TG Code 查到交易"></a>從 TG Code 查到交易</h3><p>內部補查呼叫 <code>InternalFinishPayment</code>，並以 <code>isFromWorker=true</code> 執行 <code>FinishPayment</code>。<code>GetQueryPaymentExtendInfo</code> 因 <code>extendData=null</code> 放入 TG Code，PMW 便呼叫 <code>POST /tss/v2/searches</code>，查詢條件為 <code>clientReferenceInformation.code:&#123;TGCode&#125;</code>。這條路徑使用 Cybersource REST API 的 HTTP Signature；付款回傳路徑使用 Secure Acceptance 的 <code>ProfileSecret</code> 驗簽。</p>
+<h3 id="為什麼先找成功交易"><a href="#為什麼先找成功交易" class="headerlink" title="為什麼先找成功交易"></a>為什麼先找成功交易</h3><p>同一 TG 可能有多次付款嘗試。假設第一筆 3D 驗證失敗，消費者在 Cybersource 頁面重試後第二筆成功，搜尋結果會同時包含失敗與成功紀錄。<code>ConvertToQueryPaymentResponse</code> 先掃描所有紀錄尋找 <code>ics_bill</code> 且 <code>reasonCode=100</code> 的成功交易；找不到時，才找 <code>rFlag=ESYSTEM</code> 的失敗交易。</p>
+<table>
+<thead>
+<tr>
+<th align="left">搜尋結果</th>
+<th align="left">目前程式回傳</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">沒有 <code>transactionSummaries</code></td>
+<td align="left"><code>2003</code>，訊息為 <code>there is no transaction</code></td>
+</tr>
+<tr>
+<td align="left">任一筆符合成功條件</td>
+<td align="left"><code>1000</code>，<code>TransactionId</code> 為該筆 <code>id</code></td>
+</tr>
+<tr>
+<td align="left">沒有成功，且任一筆 <code>rFlag=ESYSTEM</code></td>
+<td align="left"><code>3000</code>，訊息串接 application 錯誤</td>
+</tr>
+<tr>
+<td align="left">其餘結果</td>
+<td align="left"><code>2003</code></td>
+</tr>
+</tbody></table>
+<p>曾有一筆 TG <code>TG260703K00025</code> 的 Create Search 回應為 HTTP 201、<code>count=0</code>、<code>totalCount=0</code>，且沒有 <code>_embedded</code>。當次查詢因此回傳 <code>2003</code>。這筆紀錄顯示<strong>查詢當下沒有搜尋結果</strong>；單憑它無法判定交易是否已完成。</p>
+<h2 id="回應欄位"><a href="#回應欄位" class="headerlink" title="回應欄位"></a>回應欄位</h2><p><code>QueryPaymentResponseExtendInfo</code> 記錄資料來自付款表單或交易搜尋；兩條路徑提供的卡別欄位也不同。</p>
+<table>
+<thead>
+<tr>
+<th align="left">欄位</th>
+<th align="left">付款回傳</th>
+<th align="left">Create Search</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>TransactionId</code></td>
+<td align="left">form-data 的 <code>transaction_id</code></td>
+<td align="left">成功時取 <code>transactionSummaries[].id</code>；其他結果為空字串</td>
+</tr>
+<tr>
+<td align="left"><code>Source</code></td>
+<td align="left"><code>FormData</code></td>
+<td align="left">成功、失敗為 <code>Query</code>；待付款未設定</td>
+</tr>
+<tr>
+<td align="left"><code>card_type_name</code>、<code>req_payment_method</code></td>
+<td align="left">form-data 欄位</td>
+<td align="left">空值</td>
+</tr>
+<tr>
+<td align="left"><code>paymentInformation_paymentType_type</code>、<code>paymentInformation_paymentType_method</code></td>
+<td align="left">空值</td>
+<td align="left">成功、失敗時取搜尋紀錄的付款類型；待付款為空值</td>
+</tr>
+</tbody></table>
+<p>付款回傳與搜尋成功都會填入交易 ID，但取值欄位不同。後續追查某筆付款時，先看 <code>Source</code>，再回到該路徑的原始資料核對 ID。</p>
+<h2 id="待付款與例外"><a href="#待付款與例外" class="headerlink" title="待付款與例外"></a>待付款與例外</h2><h3 id="2003-可能來自哪裡"><a href="#2003-可能來自哪裡" class="headerlink" title="2003 可能來自哪裡"></a><code>2003</code> 可能來自哪裡</h3><p>付款回傳的 <code>decision</code> 若不是 <code>ACCEPT</code>、<code>DECLINE</code>、<code>ERROR</code> 或 <code>CANCEL</code>，目前會落入 <code>WaitingToPay</code>。Create Search 沒查到紀錄，或查到紀錄但沒有命中成功與 <code>ESYSTEM</code> 條件，也會回傳同一狀態。查詢端只看 <code>2003</code>，無法分辨這幾種情況。</p>
+<h3 id="付款結果由誰接手"><a href="#付款結果由誰接手" class="headerlink" title="付款結果由誰接手"></a>付款結果由誰接手</h3><p><code>FinishPayment</code> 收到 <code>1000</code> 時更新第三方付款資料，Cybersource 的成功處理會將查到的 <code>TransactionId</code> 寫入 <code>TradesOrderThirdPartyPayment</code>；收到 <code>3000</code> 時走付款失敗處理。由 worker 呼叫而得到 <code>2003</code> 時，<code>FinishPayment</code> 會檢查付款是否逾時；尚未逾時則保留目前狀態，逾時後走逾時處理。是否再次補查，取決於上游再次呼叫內部補查入口。</p>
+<h3 id="目前實作的觀察點"><a href="#目前實作的觀察點" class="headerlink" title="目前實作的觀察點"></a>目前實作的觀察點</h3><table>
+<thead>
+<tr>
+<th align="left">觀察點</th>
+<th align="left">程式中的具體行為</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">搜尋失敗條件</td>
+<td align="left">目前只將 <code>rFlag=ESYSTEM</code> 列為 <code>3000</code>，其餘未命中成功的搜尋結果回 <code>2003</code>。</td>
+</tr>
+<tr>
+<td align="left">未知 <code>decision</code></td>
+<td align="left">目前回 <code>2003</code>；排查時需查看表單原始 <code>decision</code> 與該次查詢紀錄。</td>
+</tr>
+<tr>
+<td align="left">沒有搜尋結果</td>
+<td align="left"><code>Source</code> 未設定，<code>ReturnMessage</code> 為 <code>there is no transaction</code>。</td>
+</tr>
+</tbody></table>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>Author: </span><span class="post-copyright-info"><a href="https://allenlin000.github.io.git">Allen</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>Link: </span><span class="post-copyright-info"><a href="https://allenlin000.github.io.git/2026/07/03/Payment-Cybersource-Query-pure/">https://allenlin000.github.io.git/2026/07/03/Payment-Cybersource-Query-pure/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>Copyright Notice: </span><span class="post-copyright-info">All articles in this blog are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless stating additionally.</span></div></div><div class="tag_share"><div class="post-meta__tag-list"></div><div class="post_share"><div class="social-share" data-image="https://raw.githubusercontent.com/CHI-KEKE/Payment/refs/heads/master/pics/Cybersource/Query/landing.png" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><div class="prev-post pull-left"><a href="/2026/07/02/Payment-Cybersource-Pay/" title="Cybersource-Pay"><img class="cover" src="https://raw.githubusercontent.com/CHI-KEKE/Payment/refs/heads/master/pics/Cybersource/Pay/landing.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="pagination-info"><div class="label">Previous</div><div class="prev_info">Cybersource-Pay</div></div></a></div><div class="next-post pull-right"><a href="/2026/07/03/Payment-Cybersource-Query/" title="Cybersource-Query"><img class="cover" src="https://raw.githubusercontent.com/CHI-KEKE/Payment/refs/heads/master/pics/Cybersource/Query/landing.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="pagination-info"><div class="label">Next</div><div class="next_info">Cybersource-Query</div></div></a></div></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="https://i.imgur.com/q4xr50n.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">Allen</div><div class="author-info__description"></div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">281</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">54</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">41</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/CHI-KEKE"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="https://github.com/CHI-KEKE" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:chilly37647@gmail.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">世界上總會有一些溫暖的小角落</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>Contents</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%A8%E8%B2%8C"><span class="toc-number">1.</span> <span class="toc-text">全貌</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%98%E6%AC%BE%E5%9B%9E%E5%82%B3"><span class="toc-number">2.</span> <span class="toc-text">付款回傳</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%82%BA%E4%BB%80%E9%BA%BC%E6%9C%89%E5%85%A9%E6%AC%A1%E8%BD%89%E9%80%81"><span class="toc-number">2.1.</span> <span class="toc-text">為什麼有兩次轉送</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#PMW-%E5%A6%82%E4%BD%95%E5%88%A4%E5%AE%9A%E7%B5%90%E6%9E%9C"><span class="toc-number">2.2.</span> <span class="toc-text">PMW 如何判定結果</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%A3%9C%E6%9F%A5%E4%BA%A4%E6%98%93"><span class="toc-number">3.</span> <span class="toc-text">補查交易</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%BE%9E-TG-Code-%E6%9F%A5%E5%88%B0%E4%BA%A4%E6%98%93"><span class="toc-number">3.1.</span> <span class="toc-text">從 TG Code 查到交易</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%82%BA%E4%BB%80%E9%BA%BC%E5%85%88%E6%89%BE%E6%88%90%E5%8A%9F%E4%BA%A4%E6%98%93"><span class="toc-number">3.2.</span> <span class="toc-text">為什麼先找成功交易</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9E%E6%87%89%E6%AC%84%E4%BD%8D"><span class="toc-number">4.</span> <span class="toc-text">回應欄位</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%BE%85%E4%BB%98%E6%AC%BE%E8%88%87%E4%BE%8B%E5%A4%96"><span class="toc-number">5.</span> <span class="toc-text">待付款與例外</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#2003-%E5%8F%AF%E8%83%BD%E4%BE%86%E8%87%AA%E5%93%AA%E8%A3%A1"><span class="toc-number">5.1.</span> <span class="toc-text">2003 可能來自哪裡</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BB%98%E6%AC%BE%E7%B5%90%E6%9E%9C%E7%94%B1%E8%AA%B0%E6%8E%A5%E6%89%8B"><span class="toc-number">5.2.</span> <span class="toc-text">付款結果由誰接手</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%9B%AE%E5%89%8D%E5%AF%A6%E4%BD%9C%E7%9A%84%E8%A7%80%E5%AF%9F%E9%BB%9E"><span class="toc-number">5.3.</span> <span class="toc-text">目前實作的觀察點</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Post</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2027/03/16/DeepType-AI-Thinking-Hallucination/" title="Hallucination"><img src="https://raw.githubusercontent.com/CHI-KEKE/pics/refs/heads/main/AI/landing.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Hallucination"/></a><div class="content"><a class="title" href="/2027/03/16/DeepType-AI-Thinking-Hallucination/" title="Hallucination">Hallucination</a><time datetime="2027-03-16T03:10:11.000Z" title="Created 2027-03-16 11:10:11">2027-03-16</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/07/Language-live-buy-web-api-pure/" title="LiveBuy 直播後台的多語系怎麼設計？"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/language/landing.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="LiveBuy 直播後台的多語系怎麼設計？"/></a><div class="content"><a class="title" href="/2026/12/07/Language-live-buy-web-api-pure/" title="LiveBuy 直播後台的多語系怎麼設計？">LiveBuy 直播後台的多語系怎麼設計？</a><time datetime="2026-12-07T06:30:00.000Z" title="Created 2026-12-07 14:30:00">2026-12-07</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/07/Language-live-buy-web-api/" title="LiveBuy 直播後台的多語系怎麼設計？"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/language/landing.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="LiveBuy 直播後台的多語系怎麼設計？"/></a><div class="content"><a class="title" href="/2026/12/07/Language-live-buy-web-api/" title="LiveBuy 直播後台的多語系怎麼設計？">LiveBuy 直播後台的多語系怎麼設計？</a><time datetime="2026-12-07T06:30:00.000Z" title="Created 2026-12-07 14:30:00">2026-12-07</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/27/PromotionReward-%E7%AD%89%E7%B4%9A%E8%A8%88%E7%AE%97%E4%BA%8B%E4%BB%B6/" title="等級計算事件"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/promotion/promotionreward.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="等級計算事件"/></a><div class="content"><a class="title" href="/2026/11/27/PromotionReward-%E7%AD%89%E7%B4%9A%E8%A8%88%E7%AE%97%E4%BA%8B%E4%BB%B6/" title="等級計算事件">等級計算事件</a><time datetime="2026-11-27T09:09:00.000Z" title="Created 2026-11-27 17:09:00">2026-11-27</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/15/PromotionReward-%E6%AD%A3%E5%BC%8F%E7%B5%A6%E5%88%B8%E5%9B%9E%E9%A5%8B%E8%A8%AD%E8%A8%88/" title="正式給券回饋設計"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/promotion/promotionreward.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="正式給券回饋設計"/></a><div class="content"><a class="title" href="/2026/11/15/PromotionReward-%E6%AD%A3%E5%BC%8F%E7%B5%A6%E5%88%B8%E5%9B%9E%E9%A5%8B%E8%A8%AD%E8%A8%88/" title="正式給券回饋設計">正式給券回饋設計</a><time datetime="2026-11-15T06:55:00.000Z" title="Created 2026-11-15 14:55:00">2026-11-15</time></div></div></div></div></div></div></main><footer id="footer" style="background-image: url('https://i.imgur.com/yZlXwed.png')"><div id="footer-wrap"><div class="copyright">&copy;2024 - 2026 By Allen</div><div class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div><div class="footer_custom_text">What you'll find out there is boundless freedom !</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="Read Mode"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="Toggle Between Light And Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Setting"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table Of Contents"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="Back To Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=4.13.0"></script><script src="/js/main.js?v=4.13.0"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"><script>(() => {
+  const $mermaid = document.querySelectorAll('#article-container .mermaid-wrap, #article-container pre.mermaid')
+  if ($mermaid.length === 0) return
+  const mermaidItems = Array.from($mermaid).map((item, index) => ({
+    item,
+    index,
+    isMermaidWrap: item.classList.contains('mermaid-wrap'),
+    source: (item.classList.contains('mermaid-wrap') ? item.firstElementChild : item).textContent
+  }))
+  const runMermaid = () => {
+    window.loadMermaid = true
+    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default'
+
+    mermaidItems.forEach(({ item, index, isMermaidWrap, source }) => {
+      if (!isMermaidWrap) item.textContent = source
+      const previousSvg = item.nextElementSibling
+      if (previousSvg && previousSvg.tagName.toLowerCase() === 'svg') previousSvg.remove()
+      const mermaidThemeConfig = '%%{init:{ \'theme\':\'' + theme + '\'}}%%\n'
+      const mermaidID = 'mermaid-' + index
+      const mermaidDefinition = mermaidThemeConfig + source
+
+      const renderFn = mermaid.render(mermaidID, mermaidDefinition)
+
+      const insertSvg = (svg) => {
+        const template = document.createElement('template')
+        template.innerHTML = svg
+        template.content.querySelectorAll('marker[id]').forEach(marker => {
+          const oldId = marker.id
+          const newId = mermaidID + '-' + oldId
+          marker.id = newId
+          template.content.querySelectorAll('[marker-start], [marker-mid], [marker-end]').forEach(element => {
+            ;['marker-start', 'marker-mid', 'marker-end'].forEach(attribute => {
+              if (element.getAttribute(attribute) === 'url(#' + oldId + ')') {
+                element.setAttribute(attribute, 'url(#' + newId + ')')
+              }
+            })
+          })
+        })
+        item.insertAdjacentHTML('afterend', template.innerHTML)
+        if (!isMermaidWrap) item.style.display = 'none'
+      }
+
+      const renderV10 = () => {
+        renderFn.then(({ svg }) => insertSvg(svg))
+      }
+
+      const renderV9 = svg => insertSvg(svg)
+
+      typeof renderFn === 'string' ? renderV9(renderFn) : renderV10()
+    })
+  }
+
+  const loadMermaid = () => {
+    window.loadMermaid ? runMermaid() : getScript('https://cdn.jsdelivr.net/npm/mermaid@10.8.0/dist/mermaid.min.js').then(runMermaid)
+  }
+
+  btf.addGlobalFn('themeChange', runMermaid, 'mermaid')
+
+  window.pjax ? loadMermaid() : document.addEventListener('DOMContentLoaded', loadMermaid)
+})()</script></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
