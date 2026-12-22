@@ -7,7 +7,7 @@
 <meta property="og:locale">
 <meta property="og:image" content="https://raw.githubusercontent.com/CHI-KEKE/Payment/refs/heads/master/pics/QFPay/Query/landing.png">
 <meta property="article:published_time" content="2026-07-02T03:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-22T06:41:08.756Z">
+<meta property="article:modified_time" content="2026-12-22T06:44:30.988Z">
 <meta property="article:author" content="Allen">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://raw.githubusercontent.com/CHI-KEKE/Payment/refs/heads/master/pics/QFPay/Query/landing.png"><link rel="shortcut icon" href="/img/kiwibird.png"><link rel="canonical" href="https://allenlin000.github.io.git/2026/07/02/Payment-QFPay-QueryPayment%E6%B7%B1%E5%BA%A6%E5%88%86%E6%9E%90-pure/"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=4.13.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
@@ -55,7 +55,7 @@
   isHome: false,
   isHighlightShrink: false,
   isToc: true,
-  postUpdate: '2026-12-22 14:41:08'
+  postUpdate: '2026-12-22 14:44:30'
 }</script><script>(win=>{
       win.saveToLocal = {
         set: (key, value, ttl) => {
@@ -152,7 +152,7 @@
         }
       }
       detectApple()
-    })(window)</script><meta name="generator" content="Hexo 7.2.0"></head><body><div id="web_bg"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="https://i.imgur.com/q4xr50n.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">281</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">54</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">41</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> Music</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> Movie</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url('https://raw.githubusercontent.com/CHI-KEKE/Payment/refs/heads/master/pics/QFPay/Query/landing.png')"><nav id="nav"><span id="blog-info"><a href="/" title="平屋慢生活"><span class="site-name">平屋慢生活</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> Music</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> Movie</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">QFPay QueryPayment 付款查詢流程深度分析</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2026-07-02T03:00:00.000Z" title="Created 2026-07-02 11:00:00">2026-07-02</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-12-22T06:41:08.756Z" title="Updated 2026-12-22 14:41:08">2026-12-22</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Payment/">Payment</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="QFPay QueryPayment 付款查詢流程深度分析"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><h2 id="架構總覽"><a href="#架構總覽" class="headerlink" title="架構總覽"></a>架構總覽</h2><pre class="mermaid">flowchart TD
+    })(window)</script><meta name="generator" content="Hexo 7.2.0"></head><body><div id="web_bg"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="https://i.imgur.com/q4xr50n.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">281</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">54</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">41</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> Music</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> Movie</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url('https://raw.githubusercontent.com/CHI-KEKE/Payment/refs/heads/master/pics/QFPay/Query/landing.png')"><nav id="nav"><span id="blog-info"><a href="/" title="平屋慢生活"><span class="site-name">平屋慢生活</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> Music</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> Movie</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">QFPay QueryPayment 付款查詢流程深度分析</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2026-07-02T03:00:00.000Z" title="Created 2026-07-02 11:00:00">2026-07-02</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-12-22T06:44:30.988Z" title="Updated 2026-12-22 14:44:30">2026-12-22</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Payment/">Payment</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="QFPay QueryPayment 付款查詢流程深度分析"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><h2 id="架構總覽"><a href="#架構總覽" class="headerlink" title="架構總覽"></a>架構總覽</h2><pre class="mermaid">flowchart TD
 
     A["PMW 組出 QFPay 付款頁網址"] --> B["持卡人在 QFPay 付款頁操作"]
     B --> C["MWeb 查詢付款"]
@@ -354,16 +354,16 @@
 <p>外掛每次把請求物件轉成參數時，都會用 <code>GetType().GetProperties()</code> 讀取屬性。這段沒有快取屬性資訊，並行請求多時會重複做這項工作。</p>
 <h2 id="QFPayPlugin-如何選出交易並回傳付款狀態"><a href="#QFPayPlugin-如何選出交易並回傳付款狀態" class="headerlink" title="QFPayPlugin 如何選出交易並回傳付款狀態"></a>QFPayPlugin 如何選出交易並回傳付款狀態</h2><pre class="mermaid">flowchart TD
 
-    A["QFPay 回傳查詢結果"] --> B{"最外層 respcd 為 0000？"}
-    B -->|"否或無回應物件"| C["拋出 ApplicationException"]
-    B -->|"是"| D["篩出同一 TGCode 的成功付款"]
-    D --> E{"找到成功付款？"}
-    E -->|"有"| F["取 syssn 排序第一筆"]
-    E -->|"無"| G["按 syssn 取同一 TGCode 的第一筆"]
-    F --> H{"選中紀錄的 respcd 為 0000？"}
+    A["QFPay 查詢回應"] --> B{"查詢成功？"}
+    B -->|"否"| C["拋出查詢例外"]
+    B -->|"是"| D["篩出同 TG 的成功付款"]
+    D --> E{"有成功付款？"}
+    E -->|"有"| F["取首筆成功付款"]
+    E -->|"無"| G["取同 TG 備選紀錄"]
+    F --> H{"該筆回應碼為 0000？"}
     G --> H
-    H -->|"是"| I["PMW 回 0000 Success"]
-    H -->|"否或無紀錄"| J["PMW 回 2003 WaitingToPay"]</pre>
+    H -->|"是"| I["0000 成功"]
+    H -->|"否或無紀錄"| J["2003 待付款"]</pre>
 
 <h3 id="QFPayPlugin-先從-data-篩出同一-TGCode-的成功付款"><a href="#QFPayPlugin-先從-data-篩出同一-TGCode-的成功付款" class="headerlink" title="QFPayPlugin 先從 data[] 篩出同一 TGCode 的成功付款"></a>QFPayPlugin 先從 data[] 篩出同一 TGCode 的成功付款</h3><p>成功付款要同時符合三個條件：</p>
 <ul>
@@ -397,12 +397,12 @@
 
 <h2 id="QFPayPlugin-統計重複付款，Payment-Console-發出告警"><a href="#QFPayPlugin-統計重複付款，Payment-Console-發出告警" class="headerlink" title="QFPayPlugin 統計重複付款，Payment Console 發出告警"></a>QFPayPlugin 統計重複付款，Payment Console 發出告警</h2><pre class="mermaid">flowchart TD
 
-    A["同一 TGCode 的成功付款"] --> B["QFPayPlugin 回傳 SuccessCount"]
-    B -->|"0 筆"| C["進入備選紀錄判斷"]
-    B -->|"1 筆"| D["回傳該筆 syssn"]
-    B -->|"超過 1 筆"| E["回傳 syssn 排序第一筆"]
-    E --> F["Payment Console 發出告警"]
-    F --> G["商家確認後處理多餘付款"]</pre>
+    A["同一 TG 的成功付款"] --> B["外掛回傳 SuccessCount"]
+    B -->|"0 筆"| C["取備選紀錄"]
+    B -->|"至少 1 筆"| D["回傳首筆 syssn"]
+    D --> E["MWeb 付款結案"]
+    D -->|"多於 1 筆"| F["Payment Console 告警"]
+    F --> G["商家確認多餘付款"]</pre>
 
 <h3 id="PMW-用-SuccessCount-回傳同一-TGCode-的成功付款筆數"><a href="#PMW-用-SuccessCount-回傳同一-TGCode-的成功付款筆數" class="headerlink" title="PMW 用 SuccessCount 回傳同一 TGCode 的成功付款筆數"></a>PMW 用 SuccessCount 回傳同一 TGCode 的成功付款筆數</h3><table>
 <thead>
