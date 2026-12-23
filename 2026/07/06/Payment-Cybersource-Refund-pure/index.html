@@ -1,0 +1,564 @@
+<!DOCTYPE html><html lang="zh" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Cybersource 退款流程從 NMQ 派單到 ERP 結案 | 平屋慢生活</title><meta name="author" content="Allen"><meta name="copyright" content="Allen"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="ffffff"><meta name="description" content="架構總覽flowchart TD     A[&quot;SQL Server Agent&quot;] --&gt;|&quot;建立分群 Task&quot;| B[&quot;NMQ 退款分群 Job&quot;]     C[&quot;ERPDB RefundRequest&quot;] --&gt;|&quot;待處理退款單&quot;| B     B --&gt;|&quot;退款單 ID 清單&quot;| D[&quot;Cybersource Finish Job&quot;]     D --&gt;|&quot;建立或查詢退款&quot;| E[&quot;Pa">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Cybersource 退款流程從 NMQ 派單到 ERP 結案">
+<meta property="og:url" content="https://allenlin000.github.io.git/2026/07/06/Payment-Cybersource-Refund-pure/">
+<meta property="og:site_name" content="平屋慢生活">
+<meta property="og:description" content="架構總覽flowchart TD     A[&quot;SQL Server Agent&quot;] --&gt;|&quot;建立分群 Task&quot;| B[&quot;NMQ 退款分群 Job&quot;]     C[&quot;ERPDB RefundRequest&quot;] --&gt;|&quot;待處理退款單&quot;| B     B --&gt;|&quot;退款單 ID 清單&quot;| D[&quot;Cybersource Finish Job&quot;]     D --&gt;|&quot;建立或查詢退款&quot;| E[&quot;Pa">
+<meta property="og:locale">
+<meta property="og:image" content="https://raw.githubusercontent.com/CHI-KEKE/Payment/refs/heads/master/pics/Cybersource/Query/landing.png">
+<meta property="article:published_time" content="2026-07-06T09:51:00.000Z">
+<meta property="article:modified_time" content="2026-12-23T05:49:00.568Z">
+<meta property="article:author" content="Allen">
+<meta property="article:tag" content="Payment">
+<meta property="article:tag" content="Cybersource">
+<meta property="article:tag" content="Refund">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/CHI-KEKE/Payment/refs/heads/master/pics/Cybersource/Query/landing.png"><link rel="shortcut icon" href="/img/kiwibird.png"><link rel="canonical" href="https://allenlin000.github.io.git/2026/07/06/Payment-Cybersource-Refund-pure/"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=4.13.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
+  copy: {
+    success: 'Copy Successful',
+    error: 'Copy Error',
+    noSupport: 'Browser Not Supported'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: 'days',
+  dateSuffix: {
+    just: 'Just now',
+    min: 'minutes ago',
+    hour: 'hours ago',
+    day: 'days ago',
+    month: 'months ago'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.11.1/dist/infinitegrid.min.js',
+    buttonText: 'Load More'
+  },
+  isPhotoFigcaption: false,
+  islazyload: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'Cybersource 退款流程從 NMQ 派單到 ERP 結案',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  postUpdate: '2026-12-23 13:49:00'
+}</script><script>(win=>{
+      win.saveToLocal = {
+        set: (key, value, ttl) => {
+          if (ttl === 0) return
+          const now = Date.now()
+          const expiry = now + ttl * 86400000
+          const item = {
+            value,
+            expiry
+          }
+          localStorage.setItem(key, JSON.stringify(item))
+        },
+      
+        get: key => {
+          const itemStr = localStorage.getItem(key)
+      
+          if (!itemStr) {
+            return undefined
+          }
+          const item = JSON.parse(itemStr)
+          const now = Date.now()
+      
+          if (now > item.expiry) {
+            localStorage.removeItem(key)
+            return undefined
+          }
+          return item.value
+        }
+      }
+    
+      win.getScript = (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        script.onerror = reject
+        script.onload = script.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          script.onload = script.onreadystatechange = null
+          resolve()
+        }
+
+        Object.keys(attr).forEach(key => {
+          script.setAttribute(key, attr[key])
+        })
+
+        document.head.appendChild(script)
+      })
+    
+      win.getCSS = (url, id = false) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onerror = reject
+        link.onload = link.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          link.onload = link.onreadystatechange = null
+          resolve()
+        }
+        document.head.appendChild(link)
+      })
+    
+      win.activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      win.activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', 'ffffff')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+        if (t === 'dark') activateDarkMode()
+        else if (t === 'light') activateLightMode()
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+      const detectApple = () => {
+        if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+          document.documentElement.classList.add('apple')
+        }
+      }
+      detectApple()
+    })(window)</script><meta name="generator" content="Hexo 7.2.0"></head><body><div id="web_bg"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="https://i.imgur.com/q4xr50n.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">281</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">54</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">41</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> Music</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> Movie</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url('https://raw.githubusercontent.com/CHI-KEKE/Payment/refs/heads/master/pics/Cybersource/Query/landing.png')"><nav id="nav"><span id="blog-info"><a href="/" title="平屋慢生活"><span class="site-name">平屋慢生活</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> Music</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> Movie</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">Cybersource 退款流程從 NMQ 派單到 ERP 結案</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2026-07-06T09:51:00.000Z" title="Created 2026-07-06 17:51:00">2026-07-06</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-12-23T05:49:00.568Z" title="Updated 2026-12-23 13:49:00">2026-12-23</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Payment/">Payment</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="Cybersource 退款流程從 NMQ 派單到 ERP 結案"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><h2 id="架構總覽"><a href="#架構總覽" class="headerlink" title="架構總覽"></a>架構總覽</h2><pre class="mermaid">flowchart TD
+    A["SQL Server Agent"] -->|"建立分群 Task"| B["NMQ 退款分群 Job"]
+    C["ERPDB RefundRequest"] -->|"待處理退款單"| B
+    B -->|"退款單 ID 清單"| D["Cybersource Finish Job"]
+    D -->|"建立或查詢退款"| E["PaymentMiddleware"]
+    E -->|"退款或交易明細 API"| F["Cybersource"]
+    F -.->|"退款 ID 與狀態"| E
+    E -.->|"ReturnCode"| D
+    D -->|"回寫退款 ID 與狀態"| C</pre>
+
+<table>
+<thead>
+<tr>
+<th>系統、Job 或資料表</th>
+<th>在退款流程中的工作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>SQL Server Agent <code>NMQV2_GeneratePaymentMiddleWareRefundRequestGrouping</code></td>
+<td>每小時建立分群 Task，交給 NMQ Worker。</td>
+</tr>
+<tr>
+<td>NMQ <code>PaymentMiddleWareRefundRequestGrouping</code></td>
+<td>由 ERP 的 <code>PaymentMiddleWareRefundRequestService.CreateRefundRequestFinish</code> 撈取待處理單據，依購物車訂單群組派出 Finish Task。</td>
+</tr>
+<tr>
+<td>NMQ <code>CreditCardOnceCybersourceRefundRequestFinish</code></td>
+<td>由 <code>ThirdPartyPaymentRequestFinishProcess</code> 呼叫 <code>DoRefundRequestFinish</code>。一個 Task 可帶多筆退款單 ID，Cybersource 逐筆處理。</td>
+</tr>
+<tr>
+<td>PaymentMiddleware（PMW）<code>CybersourcePlugin</code></td>
+<td>呼叫 Cybersource 建立或查詢退款，再把回應轉成 ERP 使用的 <code>ReturnCode</code>。</td>
+</tr>
+<tr>
+<td><code>ERPDB.dbo.RefundRequest</code>、<code>ERPDB.dbo.OrderSlaveFlow</code></td>
+<td>前者存退款 ID、狀態與結案時間。商品退款完成後，符合條件的訂單子單再更新流程狀態。</td>
+</tr>
+</tbody></table>
+<h3 id="Cybersource-先交出退款-ID，Finish-Job-下一輪再問結果"><a href="#Cybersource-先交出退款-ID，Finish-Job-下一輪再問結果" class="headerlink" title="Cybersource 先交出退款 ID，Finish Job 下一輪再問結果"></a>Cybersource 先交出退款 ID，Finish Job 下一輪再問結果</h3><p>假設 Cybersource 收到退款後回 <code>PENDING</code>，並交出退款 ID <code>R-01</code>。Finish Job 把 <code>R-01</code> 記在退款單上，下一輪再拿這串 ID 去問「這筆退到哪了？」查到 <code>TRANSMITTED</code>，ERP 才把退款單改成 <code>Finish</code>。</p>
+<h2 id="SQL-Server-Agent-建立分群-Task，NMQ-再派出-Finish-Task"><a href="#SQL-Server-Agent-建立分群-Task，NMQ-再派出-Finish-Task" class="headerlink" title="SQL Server Agent 建立分群 Task，NMQ 再派出 Finish Task"></a>SQL Server Agent 建立分群 Task，NMQ 再派出 Finish Task</h2><pre class="mermaid">flowchart TD
+    A["SQL Server Agent"] -->|"查分群 Job 定義"| B["NMQV2DB Job"]
+    B -->|"新增 Ready Task"| C["NMQV2DB Task"]
+    C -->|"Worker 執行"| D["退款分群 Job"]
+    E["ERPDB 待處理退款單"] --> D
+    D -->|"按 TG ID 派單"| F["Cybersource Finish Task"]</pre>
+
+<h3 id="SQL-Server-Agent-每小時建立-PaymentMiddleWareRefundRequestGrouping-Task"><a href="#SQL-Server-Agent-每小時建立-PaymentMiddleWareRefundRequestGrouping-Task" class="headerlink" title="SQL Server Agent 每小時建立 PaymentMiddleWareRefundRequestGrouping Task"></a>SQL Server Agent 每小時建立 PaymentMiddleWareRefundRequestGrouping Task</h3><p>資料庫專案把排程設在每小時第 02 分鐘。排程先確認目前允許執行讀寫 Job，再從 <code>NMQV2DB.dbo.Job</code> 找 <code>PaymentMiddleWareRefundRequestGrouping</code>。有 Job ID 才會在 <code>NMQV2DB.dbo.Task</code> 新增 <code>Ready</code> 任務。</p>
+<h3 id="ERP-依-TradesOrderGroupId-整批派單，Cybersource-Finish-Job-逐筆處理"><a href="#ERP-依-TradesOrderGroupId-整批派單，Cybersource-Finish-Job-逐筆處理" class="headerlink" title="ERP 依 TradesOrderGroupId 整批派單，Cybersource Finish Job 逐筆處理"></a>ERP 依 TradesOrderGroupId 整批派單，Cybersource Finish Job 逐筆處理</h3><ol>
+<li>分群 Job 執行 <code>CreateRefundRequestFinish</code>，透過 <code>csp_GetThirdPartyPaymentRefundData</code> 讀取 <code>ERPDB.dbo.RefundRequest</code>。Cybersource 這個分支會選有效、未結案、狀態為 <code>RefundRequestProcessing</code> 的單據，並關聯有效的 <code>SalesOrderGroup</code>。</li>
+<li>服務用購物車訂單群組的內部 ID（<code>TradesOrderGroupId</code>）分組，把選到的退款單改成 <code>RefundRequestGrouping</code>。這批單據因而先退出下一輪一般撈單的範圍。</li>
+<li>服務建立 <code>CreditCardOnceCybersourceRefundRequestFinish</code> Task，帶入 TG ID、<code>RefundRequestIds</code> 和付款方式。Cybersource 的 <code>RefundTaskBookingTime</code> 回 <code>null</code>，分群服務沿用目前的 Task 時間，沒有為這一通道加上下一筆的間隔。</li>
+</ol>
+<p>分群服務另外也會向各付款通道取 Redo 清單。Cybersource 的 <code>GetRedoRefundRequestList</code> 回 <code>null</code>，所以這個通道走一般撈單條件。</p>
+<h2 id="Cybersource-Finish-Job-用退款-ID-決定新退款或查詢"><a href="#Cybersource-Finish-Job-用退款-ID-決定新退款或查詢" class="headerlink" title="Cybersource Finish Job 用退款 ID 決定新退款或查詢"></a>Cybersource Finish Job 用退款 ID 決定新退款或查詢</h2><pre class="mermaid">flowchart TD
+    A["Finish Job 逐筆讀 RefundRequest"] --> B{"退款單已有退款 ID？"}
+    B -->|"空白"| C["送 Refund"]
+    B -->|"有值"| D["送 RefundQuery"]
+    C --> E["依 PMW 回應寫回 ERPDB"]
+    D --> E</pre>
+
+<h3 id="DoRefundRequestFinish-先找原付款，再逐筆讀退款單"><a href="#DoRefundRequestFinish-先找原付款，再逐筆讀退款單" class="headerlink" title="DoRefundRequestFinish 先找原付款，再逐筆讀退款單"></a>DoRefundRequestFinish 先找原付款，再逐筆讀退款單</h3><p>Job 用 <code>TradesOrderGroupId</code> 從 <code>ERPDB.dbo.SalesOrderThirdPartyPayment</code> 取原付款資料，再依 Task 裡的 <code>RefundRequestIds</code> 逐筆讀 <code>RefundRequest</code>。可處理的狀態是 <code>RefundRequestProcessing</code> 或 <code>RefundRequestGrouping</code>。找不到原付款、退款單，或退款單狀態無法解析時，會拋出例外。</p>
+<p>Cybersource 沿用 <code>CanGroupingRefund</code> 預設的 <code>false</code>，因此走 <code>RefundByRequestId</code>。同一個 TG 的退款單會各自用自己的退款金額處理。Razer 的合併金額退款走另一條分支。</p>
+<h3 id="CybersourcePayChannelService-看-RefundRequest-TransactionId-選操作"><a href="#CybersourcePayChannelService-看-RefundRequest-TransactionId-選操作" class="headerlink" title="CybersourcePayChannelService 看 RefundRequest_TransactionId 選操作"></a>CybersourcePayChannelService 看 RefundRequest_TransactionId 選操作</h3><table>
+<thead>
+<tr>
+<th>退款單狀態欄位</th>
+<th>Finish Job 呼叫</th>
+<th>使用的識別碼</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>RefundRequest_TransactionId</code> 空白</td>
+<td><code>Refund</code>，<code>IsRefund</code> 沿用預設 <code>true</code>。</td>
+<td>讀 <code>SalesOrderThirdPartyPayment_TransactionId</code>，用原付款的 ID 建立退款。</td>
+</tr>
+<tr>
+<td><code>RefundRequest_TransactionId</code> 有值</td>
+<td><code>RefundQuery</code>。</td>
+<td>將退款單上的 ID 放進 <code>ExtendInfo.RefundRequestTransactionId</code>，查既有退款。</td>
+</tr>
+</tbody></table>
+<p>收到回應後，Finish Job 先執行 <code>ChangeRefundRequestStatus</code>，接著回寫退款單，再依退款來源及結案結果處理訂單子單流程。Cybersource 的 <code>RefundDelay</code> 是空實作，位置在回寫後面。</p>
+<h2 id="PMW-如何送出-Cybersource-Refund-與-RefundQuery"><a href="#PMW-如何送出-Cybersource-Refund-與-RefundQuery" class="headerlink" title="PMW 如何送出 Cybersource Refund 與 RefundQuery"></a>PMW 如何送出 Cybersource Refund 與 RefundQuery</h2><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>NMQ 呼叫 PMW</th>
+<th>PMW 呼叫 Cybersource</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>建立退款</td>
+<td><code>POST /Refund/CreditCardOnce_Cybersource/&#123;tgCode&#125;</code></td>
+<td><code>POST /pts/v2/payments/&#123;originalPaymentId&#125;/refunds/</code></td>
+</tr>
+<tr>
+<td>查已建立的退款</td>
+<td><code>POST /RefundQuery/CreditCardOnce_Cybersource</code></td>
+<td><code>GET /tss/v2/transactions/&#123;refundId&#125;</code></td>
+</tr>
+</tbody></table>
+<p>右欄的 <code>refundId</code> 是首次退款回傳的 ID。Cybersource 的交易明細 API 用它找這筆退款。 <a target="_blank" rel="noopener" href="https://developer.cybersource.com/docs/cybs/en-us/txn-search/developer/all/rest/txn-search/txn-details-intro/txn-details-request.html">Cybersource 查詢交易明細</a></p>
+<h3 id="CybersourcePayChannelService-從-ShopSecret-取得店家設定"><a href="#CybersourcePayChannelService-從-ShopSecret-取得店家設定" class="headerlink" title="CybersourcePayChannelService 從 ShopSecret 取得店家設定"></a>CybersourcePayChannelService 從 ShopSecret 取得店家設定</h3><p>兩個操作共用 <code>ShopSecret</code> 的 <code>Cybersource</code> 群組，對外的 HTTP 簽章由 PMW 的 <code>HttpSignatureHelper.GenerateHttpSignatureHeaders</code> 產生。</p>
+<table>
+<thead>
+<tr>
+<th>ERP 傳給 PMW 的標頭</th>
+<th>ShopSecret 欄位</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>x-merchant-id</code></td>
+<td><code>Cybersource_MerchantId</code></td>
+<td>退款 API 簽章設定。</td>
+</tr>
+<tr>
+<td><code>x-secret-key</code></td>
+<td><code>Cybersource_SecretKey</code></td>
+<td>退款 API 簽章設定。</td>
+</tr>
+<tr>
+<td><code>x-merchant-key-id</code></td>
+<td><code>Cybersource_MerchantKeyId</code></td>
+<td>退款 API 簽章設定。</td>
+</tr>
+<tr>
+<td><code>x-profile-id</code></td>
+<td><code>Cybersource_ProfileId</code></td>
+<td>隨通道設定帶入，兩支退款 API 的簽章不取用。</td>
+</tr>
+<tr>
+<td><code>x-profile-access-key</code></td>
+<td><code>Cybersource_ProfileAccessKey</code></td>
+<td>同上。</td>
+</tr>
+<tr>
+<td><code>x-profile-secret</code></td>
+<td><code>Cybersource_ProfileSecret</code></td>
+<td>同上。</td>
+</tr>
+</tbody></table>
+<h3 id="Refund-用原付款-ID-建立退款"><a href="#Refund-用原付款-ID-建立退款" class="headerlink" title="Refund 用原付款 ID 建立退款"></a>Refund 用原付款 ID 建立退款</h3><table>
+<thead>
+<tr>
+<th>送到 Cybersource 的欄位</th>
+<th>資料來源</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>路徑的 <code>originalPaymentId</code></td>
+<td><code>SalesOrderThirdPartyPayment_TransactionId</code>。</td>
+</tr>
+<tr>
+<td><code>clientReferenceInformation.code</code></td>
+<td><code>RefundRequestExtendInfo.TradesOrderGroupCode</code>。</td>
+</tr>
+<tr>
+<td><code>orderInformation.amountDetails.totalAmount</code></td>
+<td><code>RefundRequest_Amount</code>，由 PMW 轉成字串。</td>
+</tr>
+<tr>
+<td><code>orderInformation.amountDetails.currency</code></td>
+<td><code>SalesOrderThirdPartyPayment_CurrencyTypeDef</code>。</td>
+</tr>
+</tbody></table>
+<figure class="highlight http"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">POST /pts/v2/payments/&#123;originalPaymentId&#125;/refunds/</span><br><span class="line"><span class="attribute">Content-Type</span><span class="punctuation">: </span>application/json</span><br><span class="line"></span><br><span class="line">&#123;</span><br><span class="line">  &quot;clientReferenceInformation&quot;: &#123; &quot;code&quot;: &quot;&#123;TradesOrderGroupCode&#125;&quot; &#125;,</span><br><span class="line">  &quot;orderInformation&quot;: &#123;</span><br><span class="line">    &quot;amountDetails&quot;: &#123; &quot;totalAmount&quot;: &quot;&#123;Amount&#125;&quot;, &quot;currency&quot;: &quot;&#123;Currency&#125;&quot; &#125;</span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>Cybersource 的 follow-on refund 以請款或銷售交易的 ID 指向原交易。 <a target="_blank" rel="noopener" href="https://developer.cybersource.com/docs/cybs/en-us/payments/developer/ctv/rest/payments/payments-processing-basic-intro/payments-processing-basic-refund-intro.html">Cybersource Follow-On Refund</a></p>
+<p><code>CybersourceHttpClient.RefundAsync</code> 捕捉 <code>FlurlHttpException</code> 後會嘗試解析回應內文。若收到可解析的退款物件，就用 <code>CybersourceRefundResponseEntity</code> 轉換。讀取或解析失敗時，例外仍可能往上拋。</p>
+<table>
+<thead>
+<tr>
+<th>Cybersource 退款回應的 <code>status</code></th>
+<th>PMW 回傳</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>PENDING</code></td>
+<td><code>4003 RefundPending</code>，回應有 <code>id</code> 時帶回退款 ID。</td>
+</tr>
+<tr>
+<td><code>500</code> 或 <code>DECLINED</code></td>
+<td><code>4000 RefundFailed</code>，訊息來自 <code>errorInformation</code> 的原因、第一筆明細原因及訊息。此處的 <code>500</code> 指回應內容的狀態。</td>
+</tr>
+<tr>
+<td>其他狀態</td>
+<td>拋出 <code>NotImplementedException</code>。</td>
+</tr>
+</tbody></table>
+<h3 id="RefundQuery-用退款-ID-讀取既有退款"><a href="#RefundQuery-用退款-ID-讀取既有退款" class="headerlink" title="RefundQuery 用退款 ID 讀取既有退款"></a>RefundQuery 用退款 ID 讀取既有退款</h3><table>
+<thead>
+<tr>
+<th><code>applicationInformation.status</code></th>
+<th><code>reasonCode</code></th>
+<th>PMW 回傳</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>PENDING</code></td>
+<td>任意</td>
+<td><code>4003 RefundPending</code>。</td>
+</tr>
+<tr>
+<td><code>TRANSMITTED</code></td>
+<td>任意</td>
+<td><code>0000 Success</code>。ERP 用這個結果結案。</td>
+</tr>
+<tr>
+<td>其他</td>
+<td><code>100</code></td>
+<td><code>4003 RefundPending</code>。</td>
+</tr>
+<tr>
+<td>其他</td>
+<td>非 <code>100</code></td>
+<td><code>4002 RefundRejected</code>。</td>
+</tr>
+</tbody></table>
+<p>轉換程式先看 <code>status</code>，前兩個條件都沒命中才看 <code>reasonCode</code>。<code>TRANSMITTED</code> 是這個整合的結案依據。持卡人何時實際看到退款入帳，仍以帳務結果為準。</p>
+<h2 id="ERPDB-的-RefundRequest-如何依-ReturnCode-更新狀態"><a href="#ERPDB-的-RefundRequest-如何依-ReturnCode-更新狀態" class="headerlink" title="ERPDB 的 RefundRequest 如何依 ReturnCode 更新狀態"></a>ERPDB 的 RefundRequest 如何依 ReturnCode 更新狀態</h2><pre class="mermaid">stateDiagram-v2
+    state "RefundRequestProcessing" as Processing
+    state "RefundRequestGrouping" as Grouping
+    state "Finish" as Finish
+    state "RefundRequestFail" as Fail
+    [*] --> Processing
+    Processing --> Grouping: 分群 Job 選入
+    Grouping --> Processing: 4003 待處理
+    Grouping --> Finish: 0000 成功
+    Grouping --> Fail: 4000 或 4002
+    Finish --> [*]
+    Fail --> [*]</pre>
+
+<h3 id="ERP-依-PMW-結果更新-RefundRequest-與結案欄位"><a href="#ERP-依-PMW-結果更新-RefundRequest-與結案欄位" class="headerlink" title="ERP 依 PMW 結果更新 RefundRequest 與結案欄位"></a>ERP 依 PMW 結果更新 RefundRequest 與結案欄位</h3><table>
+<thead>
+<tr>
+<th>PMW 回傳</th>
+<th><code>ERPDB.dbo.RefundRequest</code> 的結果</th>
+<th>下次如何觸發</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>4003 RefundPending</code></td>
+<td><code>RefundRequestProcessing</code>。回應有退款 ID 時寫入 <code>RefundRequest_TransactionId</code>。</td>
+<td>仍符合條件時，下一輪分群 Job 重建 Task。Finish Job 看到退款 ID 就走 <code>RefundQuery</code>。</td>
+</tr>
+<tr>
+<td><code>0000 Success</code></td>
+<td><code>Finish</code>。<code>RefundRequest_IsClosed</code> 設為 <code>true</code>，寫入 <code>ConfirmDate</code>、<code>ConfirmDateTime</code>。預計退款日填執行日加 10 天。</td>
+<td>單據結案。預計退款日是系統填入的日期。</td>
+</tr>
+<tr>
+<td><code>4000 RefundFailed</code> 或 <code>4002 RefundRejected</code></td>
+<td><code>RefundRequestFail</code>。</td>
+<td>Cybersource 的分群流程沒有失敗自動 Redo，需對照單據與金流結果。</td>
+</tr>
+</tbody></table>
+<p><code>RefundRequest_ResponseMsg</code> 最多保存 200 個字元。共用服務的三天內特定錯誤碼重試適用於 Razer、KPay 分支，Cybersource 不在這個分支範圍。</p>
+<h3 id="ERP-如何回寫-OrderSlaveFlow-並同步前台"><a href="#ERP-如何回寫-OrderSlaveFlow-並同步前台" class="headerlink" title="ERP 如何回寫 OrderSlaveFlow 並同步前台"></a>ERP 如何回寫 OrderSlaveFlow 並同步前台</h3><table>
+<thead>
+<tr>
+<th>退款情境</th>
+<th>ERP 結案後的動作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>一般商品退款</td>
+<td>有對應的 <code>ERPDB.dbo.OrderSlaveFlow</code> 時，把內部和使用者看到的流程狀態都改成 <code>RefundFinish</code>，再建立 <code>SyncOrderFlow</code>。</td>
+</tr>
+<tr>
+<td>運費退款（<code>SourceDef = SalesOrderFee</code>）</td>
+<td>更新 <code>RefundRequest</code>，跳過 <code>OrderSlaveFlow</code>。</td>
+</tr>
+<tr>
+<td>多付款方式</td>
+<td>建立 NMQ V3 的 <code>SyncRefundRequestFinishJob</code>。同一訂單子單的退款單都完成後，再更新 <code>OrderSlaveFlow</code> 並建立 <code>SyncOrderFlow</code>。</td>
+</tr>
+</tbody></table>
+<h2 id="同一筆退款從-PENDING-查到-TRANSMITTED"><a href="#同一筆退款從-PENDING-查到-TRANSMITTED" class="headerlink" title="同一筆退款從 PENDING 查到 TRANSMITTED"></a>同一筆退款從 PENDING 查到 TRANSMITTED</h2><pre class="mermaid">sequenceDiagram
+    participant N as NMQ
+    participant E as ERPDB
+    participant P as PMW
+    participant C as Cybersource
+    N->>E: 讀退款單，退款 ID 空白
+    N->>P: Refund 帶原付款 ID
+    P->>C: 建立退款
+    C-->>P: PENDING 與退款 ID
+    P-->>N: 4003 與退款 ID
+    N->>E: 保存退款 ID，回到待處理
+    Note over N,E: 下一輪排程重新分群派單
+    N->>E: 讀到已保存的退款 ID
+    N->>P: RefundQuery 帶退款 ID
+    P->>C: 查退款明細
+    C-->>P: TRANSMITTED
+    P-->>N: 0000
+    N->>E: 寫入 Finish 與確認時間</pre>
+
+<h3 id="用一筆-HKD-300-的模擬退款看兩次-Finish-Task"><a href="#用一筆-HKD-300-的模擬退款看兩次-Finish-Task" class="headerlink" title="用一筆 HKD 300 的模擬退款看兩次 Finish Task"></a>用一筆 HKD 300 的模擬退款看兩次 Finish Task</h3><table>
+<thead>
+<tr>
+<th>時點</th>
+<th>Finish Job 用哪一個 ID</th>
+<th>ERP 結果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>第一輪送 HKD 300 退款</td>
+<td>用原付款 ID <code>P-01</code>。Cybersource 回 <code>PENDING</code> 和 <code>R-01</code>。</td>
+<td>寫入 <code>R-01</code>，退款單回到 <code>RefundRequestProcessing</code>。</td>
+</tr>
+<tr>
+<td>下一輪查既有退款</td>
+<td>用退款 ID <code>R-01</code>。若查回 <code>TRANSMITTED</code>，PMW 會回 <code>0000</code>。</td>
+<td>把退款單改成 <code>Finish</code>。</td>
+</tr>
+<tr>
+<td>下一輪查到仍在處理</td>
+<td>同一個 <code>R-01</code>，PMW 回 <code>4003</code>。</td>
+<td>回到待處理，符合條件時由後續排程再查。</td>
+</tr>
+</tbody></table>
+<h2 id="退款卡住時由-NMQ-Task-和-PMW-回應定位"><a href="#退款卡住時由-NMQ-Task-和-PMW-回應定位" class="headerlink" title="退款卡住時由 NMQ Task 和 PMW 回應定位"></a>退款卡住時由 NMQ Task 和 PMW 回應定位</h2><table>
+<thead>
+<tr>
+<th>看到的現象</th>
+<th>先對照哪一筆資料</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>退款單仍是 <code>RefundRequestGrouping</code></td>
+<td>查 Finish Task 是否已派單，以及錯誤落在呼叫前、等待回應還是回寫時。</td>
+</tr>
+<tr>
+<td>有退款 ID，單據回到 <code>RefundRequestProcessing</code></td>
+<td>查最近一次 PMW 回傳碼與 Cybersource 明細。<code>4003</code> 會再走下一輪的一般撈單。</td>
+</tr>
+<tr>
+<td>退款單是 <code>RefundRequestFail</code></td>
+<td>對照 <code>RefundRequest_ResponseMsg</code>、PMW 回應與 Cybersource 原始結果，確認失敗原因。</td>
+</tr>
+<tr>
+<td>退款單 <code>Finish</code>，訂單流程未同步</td>
+<td>確認來源是否為 <code>SalesOrderFee</code>，以及是否由 <code>SyncRefundRequestFinishJob</code> 等同一子單的其他退款。</td>
+</tr>
+</tbody></table>
+<h3 id="PMW-收到未知的-Refund-status-時會中斷轉換"><a href="#PMW-收到未知的-Refund-status-時會中斷轉換" class="headerlink" title="PMW 收到未知的 Refund status 時會中斷轉換"></a>PMW 收到未知的 Refund status 時會中斷轉換</h3><p>未知狀態會拋 <code>NotImplementedException</code>。如果 Finish Job 在 <code>UpdateRefundRequest</code> 前中斷，退款單可能仍是 <code>RefundRequestGrouping</code>，一般分群不會把它當成待處理單重新選入。此時應對照原 Task、PMW 例外和 Cybersource 是否已受理。</p>
+<h3 id="RefundQuery-持續回-PENDING-時，下一輪用同一退款-ID-查詢"><a href="#RefundQuery-持續回-PENDING-時，下一輪用同一退款-ID-查詢" class="headerlink" title="RefundQuery 持續回 PENDING 時，下一輪用同一退款 ID 查詢"></a>RefundQuery 持續回 PENDING 時，下一輪用同一退款 ID 查詢</h3><p>每輪查到 <code>PENDING</code> 都會回 <code>4003</code>。退款單只要仍符合一般撈單條件，下輪就會再次派單查詢。HTTP 逾時或解析例外要看 Task 和 PMW 記錄。若最後拿到的是 <code>4002</code>，ERP 會保存失敗狀態，再由人工核對。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>Author: </span><span class="post-copyright-info"><a href="https://allenlin000.github.io.git">Allen</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>Link: </span><span class="post-copyright-info"><a href="https://allenlin000.github.io.git/2026/07/06/Payment-Cybersource-Refund-pure/">https://allenlin000.github.io.git/2026/07/06/Payment-Cybersource-Refund-pure/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>Copyright Notice: </span><span class="post-copyright-info">All articles in this blog are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless stating additionally.</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/Payment/">Payment</a><a class="post-meta__tags" href="/tags/Cybersource/">Cybersource</a><a class="post-meta__tags" href="/tags/Refund/">Refund</a></div><div class="post_share"><div class="social-share" data-image="https://raw.githubusercontent.com/CHI-KEKE/Payment/refs/heads/master/pics/Cybersource/Query/landing.png" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><div class="prev-post pull-left"><a href="/2026/07/03/Payment-Cybersource-Cybersource-Query/" title="Cybersource-Query"><img class="cover" src="https://raw.githubusercontent.com/CHI-KEKE/Payment/refs/heads/master/pics/Cybersource/Query/landing.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="pagination-info"><div class="label">Previous</div><div class="prev_info">Cybersource-Query</div></div></a></div><div class="next-post pull-right"><a href="/2026/07/06/Payment-Cybersource-Refund/" title="Cybersource 退款流程從 NMQ 派單到 ERP 結案"><img class="cover" src="https://raw.githubusercontent.com/CHI-KEKE/Payment/refs/heads/master/pics/Cybersource/Query/landing.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="pagination-info"><div class="label">Next</div><div class="next_info">Cybersource 退款流程從 NMQ 派單到 ERP 結案</div></div></a></div></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>Related Articles</span></div><div class="relatedPosts-list"><div><a href="/2026/07/06/Payment-Cybersource-Refund/" title="Cybersource 退款流程從 NMQ 派單到 ERP 結案"><img class="cover" src="https://raw.githubusercontent.com/CHI-KEKE/Payment/refs/heads/master/pics/Cybersource/Query/landing.png" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-07-06</div><div class="title">Cybersource 退款流程從 NMQ 派單到 ERP 結案</div></div></a></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="https://i.imgur.com/q4xr50n.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">Allen</div><div class="author-info__description"></div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">281</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">54</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">41</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/CHI-KEKE"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="https://github.com/CHI-KEKE" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:chilly37647@gmail.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">世界上總會有一些溫暖的小角落</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>Contents</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9E%B6%E6%A7%8B%E7%B8%BD%E8%A6%BD"><span class="toc-number">1.</span> <span class="toc-text">架構總覽</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Cybersource-%E5%85%88%E4%BA%A4%E5%87%BA%E9%80%80%E6%AC%BE-ID%EF%BC%8CFinish-Job-%E4%B8%8B%E4%B8%80%E8%BC%AA%E5%86%8D%E5%95%8F%E7%B5%90%E6%9E%9C"><span class="toc-number">1.1.</span> <span class="toc-text">Cybersource 先交出退款 ID，Finish Job 下一輪再問結果</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#SQL-Server-Agent-%E5%BB%BA%E7%AB%8B%E5%88%86%E7%BE%A4-Task%EF%BC%8CNMQ-%E5%86%8D%E6%B4%BE%E5%87%BA-Finish-Task"><span class="toc-number">2.</span> <span class="toc-text">SQL Server Agent 建立分群 Task，NMQ 再派出 Finish Task</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#SQL-Server-Agent-%E6%AF%8F%E5%B0%8F%E6%99%82%E5%BB%BA%E7%AB%8B-PaymentMiddleWareRefundRequestGrouping-Task"><span class="toc-number">2.1.</span> <span class="toc-text">SQL Server Agent 每小時建立 PaymentMiddleWareRefundRequestGrouping Task</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#ERP-%E4%BE%9D-TradesOrderGroupId-%E6%95%B4%E6%89%B9%E6%B4%BE%E5%96%AE%EF%BC%8CCybersource-Finish-Job-%E9%80%90%E7%AD%86%E8%99%95%E7%90%86"><span class="toc-number">2.2.</span> <span class="toc-text">ERP 依 TradesOrderGroupId 整批派單，Cybersource Finish Job 逐筆處理</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Cybersource-Finish-Job-%E7%94%A8%E9%80%80%E6%AC%BE-ID-%E6%B1%BA%E5%AE%9A%E6%96%B0%E9%80%80%E6%AC%BE%E6%88%96%E6%9F%A5%E8%A9%A2"><span class="toc-number">3.</span> <span class="toc-text">Cybersource Finish Job 用退款 ID 決定新退款或查詢</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#DoRefundRequestFinish-%E5%85%88%E6%89%BE%E5%8E%9F%E4%BB%98%E6%AC%BE%EF%BC%8C%E5%86%8D%E9%80%90%E7%AD%86%E8%AE%80%E9%80%80%E6%AC%BE%E5%96%AE"><span class="toc-number">3.1.</span> <span class="toc-text">DoRefundRequestFinish 先找原付款，再逐筆讀退款單</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#CybersourcePayChannelService-%E7%9C%8B-RefundRequest-TransactionId-%E9%81%B8%E6%93%8D%E4%BD%9C"><span class="toc-number">3.2.</span> <span class="toc-text">CybersourcePayChannelService 看 RefundRequest_TransactionId 選操作</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#PMW-%E5%A6%82%E4%BD%95%E9%80%81%E5%87%BA-Cybersource-Refund-%E8%88%87-RefundQuery"><span class="toc-number">4.</span> <span class="toc-text">PMW 如何送出 Cybersource Refund 與 RefundQuery</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#CybersourcePayChannelService-%E5%BE%9E-ShopSecret-%E5%8F%96%E5%BE%97%E5%BA%97%E5%AE%B6%E8%A8%AD%E5%AE%9A"><span class="toc-number">4.1.</span> <span class="toc-text">CybersourcePayChannelService 從 ShopSecret 取得店家設定</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Refund-%E7%94%A8%E5%8E%9F%E4%BB%98%E6%AC%BE-ID-%E5%BB%BA%E7%AB%8B%E9%80%80%E6%AC%BE"><span class="toc-number">4.2.</span> <span class="toc-text">Refund 用原付款 ID 建立退款</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#RefundQuery-%E7%94%A8%E9%80%80%E6%AC%BE-ID-%E8%AE%80%E5%8F%96%E6%97%A2%E6%9C%89%E9%80%80%E6%AC%BE"><span class="toc-number">4.3.</span> <span class="toc-text">RefundQuery 用退款 ID 讀取既有退款</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#ERPDB-%E7%9A%84-RefundRequest-%E5%A6%82%E4%BD%95%E4%BE%9D-ReturnCode-%E6%9B%B4%E6%96%B0%E7%8B%80%E6%85%8B"><span class="toc-number">5.</span> <span class="toc-text">ERPDB 的 RefundRequest 如何依 ReturnCode 更新狀態</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#ERP-%E4%BE%9D-PMW-%E7%B5%90%E6%9E%9C%E6%9B%B4%E6%96%B0-RefundRequest-%E8%88%87%E7%B5%90%E6%A1%88%E6%AC%84%E4%BD%8D"><span class="toc-number">5.1.</span> <span class="toc-text">ERP 依 PMW 結果更新 RefundRequest 與結案欄位</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#ERP-%E5%A6%82%E4%BD%95%E5%9B%9E%E5%AF%AB-OrderSlaveFlow-%E4%B8%A6%E5%90%8C%E6%AD%A5%E5%89%8D%E5%8F%B0"><span class="toc-number">5.2.</span> <span class="toc-text">ERP 如何回寫 OrderSlaveFlow 並同步前台</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%90%8C%E4%B8%80%E7%AD%86%E9%80%80%E6%AC%BE%E5%BE%9E-PENDING-%E6%9F%A5%E5%88%B0-TRANSMITTED"><span class="toc-number">6.</span> <span class="toc-text">同一筆退款從 PENDING 查到 TRANSMITTED</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%94%A8%E4%B8%80%E7%AD%86-HKD-300-%E7%9A%84%E6%A8%A1%E6%93%AC%E9%80%80%E6%AC%BE%E7%9C%8B%E5%85%A9%E6%AC%A1-Finish-Task"><span class="toc-number">6.1.</span> <span class="toc-text">用一筆 HKD 300 的模擬退款看兩次 Finish Task</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%80%80%E6%AC%BE%E5%8D%A1%E4%BD%8F%E6%99%82%E7%94%B1-NMQ-Task-%E5%92%8C-PMW-%E5%9B%9E%E6%87%89%E5%AE%9A%E4%BD%8D"><span class="toc-number">7.</span> <span class="toc-text">退款卡住時由 NMQ Task 和 PMW 回應定位</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#PMW-%E6%94%B6%E5%88%B0%E6%9C%AA%E7%9F%A5%E7%9A%84-Refund-status-%E6%99%82%E6%9C%83%E4%B8%AD%E6%96%B7%E8%BD%89%E6%8F%9B"><span class="toc-number">7.1.</span> <span class="toc-text">PMW 收到未知的 Refund status 時會中斷轉換</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#RefundQuery-%E6%8C%81%E7%BA%8C%E5%9B%9E-PENDING-%E6%99%82%EF%BC%8C%E4%B8%8B%E4%B8%80%E8%BC%AA%E7%94%A8%E5%90%8C%E4%B8%80%E9%80%80%E6%AC%BE-ID-%E6%9F%A5%E8%A9%A2"><span class="toc-number">7.2.</span> <span class="toc-text">RefundQuery 持續回 PENDING 時，下一輪用同一退款 ID 查詢</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Post</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2027/03/16/DeepType-AI-Thinking-Hallucination/" title="Hallucination"><img src="https://raw.githubusercontent.com/CHI-KEKE/pics/refs/heads/main/AI/landing.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Hallucination"/></a><div class="content"><a class="title" href="/2027/03/16/DeepType-AI-Thinking-Hallucination/" title="Hallucination">Hallucination</a><time datetime="2027-03-16T03:10:11.000Z" title="Created 2027-03-16 11:10:11">2027-03-16</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/07/Language-live-buy-web-api-pure/" title="LiveBuy 直播後台的多語系怎麼設計？"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/language/landing.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="LiveBuy 直播後台的多語系怎麼設計？"/></a><div class="content"><a class="title" href="/2026/12/07/Language-live-buy-web-api-pure/" title="LiveBuy 直播後台的多語系怎麼設計？">LiveBuy 直播後台的多語系怎麼設計？</a><time datetime="2026-12-07T06:30:00.000Z" title="Created 2026-12-07 14:30:00">2026-12-07</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/07/Language-live-buy-web-api/" title="LiveBuy 直播後台的多語系怎麼設計？"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/language/landing.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="LiveBuy 直播後台的多語系怎麼設計？"/></a><div class="content"><a class="title" href="/2026/12/07/Language-live-buy-web-api/" title="LiveBuy 直播後台的多語系怎麼設計？">LiveBuy 直播後台的多語系怎麼設計？</a><time datetime="2026-12-07T06:30:00.000Z" title="Created 2026-12-07 14:30:00">2026-12-07</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/27/PromotionReward-%E7%AD%89%E7%B4%9A%E8%A8%88%E7%AE%97%E4%BA%8B%E4%BB%B6/" title="等級計算事件"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/promotion/promotionreward.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="等級計算事件"/></a><div class="content"><a class="title" href="/2026/11/27/PromotionReward-%E7%AD%89%E7%B4%9A%E8%A8%88%E7%AE%97%E4%BA%8B%E4%BB%B6/" title="等級計算事件">等級計算事件</a><time datetime="2026-11-27T09:09:00.000Z" title="Created 2026-11-27 17:09:00">2026-11-27</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/15/PromotionReward-%E6%AD%A3%E5%BC%8F%E7%B5%A6%E5%88%B8%E5%9B%9E%E9%A5%8B%E8%A8%AD%E8%A8%88/" title="正式給券回饋設計"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/promotion/promotionreward.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="正式給券回饋設計"/></a><div class="content"><a class="title" href="/2026/11/15/PromotionReward-%E6%AD%A3%E5%BC%8F%E7%B5%A6%E5%88%B8%E5%9B%9E%E9%A5%8B%E8%A8%AD%E8%A8%88/" title="正式給券回饋設計">正式給券回饋設計</a><time datetime="2026-11-15T06:55:00.000Z" title="Created 2026-11-15 14:55:00">2026-11-15</time></div></div></div></div></div></div></main><footer id="footer" style="background-image: url('https://i.imgur.com/yZlXwed.png')"><div id="footer-wrap"><div class="copyright">&copy;2024 - 2026 By Allen</div><div class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div><div class="footer_custom_text">What you'll find out there is boundless freedom !</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="Read Mode"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="Toggle Between Light And Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Setting"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table Of Contents"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="Back To Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=4.13.0"></script><script src="/js/main.js?v=4.13.0"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"><script>(() => {
+  const $mermaid = document.querySelectorAll('#article-container .mermaid-wrap, #article-container pre.mermaid')
+  if ($mermaid.length === 0) return
+  const mermaidItems = Array.from($mermaid).map((item, index) => ({
+    item,
+    index,
+    isMermaidWrap: item.classList.contains('mermaid-wrap'),
+    source: (item.classList.contains('mermaid-wrap') ? item.firstElementChild : item).textContent
+  }))
+  const runMermaid = () => {
+    window.loadMermaid = true
+    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default'
+
+    mermaidItems.forEach(({ item, index, isMermaidWrap, source }) => {
+      if (!isMermaidWrap) item.textContent = source
+      const previousSvg = item.nextElementSibling
+      if (previousSvg && previousSvg.tagName.toLowerCase() === 'svg') previousSvg.remove()
+      const mermaidThemeConfig = '%%{init:{ \'theme\':\'' + theme + '\'}}%%\n'
+      const mermaidID = 'mermaid-' + index
+      const mermaidDefinition = mermaidThemeConfig + source
+
+      const renderFn = mermaid.render(mermaidID, mermaidDefinition)
+
+      const insertSvg = (svg) => {
+        const template = document.createElement('template')
+        template.innerHTML = svg
+        template.content.querySelectorAll('marker[id]').forEach(marker => {
+          const oldId = marker.id
+          const newId = mermaidID + '-' + oldId
+          marker.id = newId
+          template.content.querySelectorAll('[marker-start], [marker-mid], [marker-end]').forEach(element => {
+            ;['marker-start', 'marker-mid', 'marker-end'].forEach(attribute => {
+              if (element.getAttribute(attribute) === 'url(#' + oldId + ')') {
+                element.setAttribute(attribute, 'url(#' + newId + ')')
+              }
+            })
+          })
+        })
+        item.insertAdjacentHTML('afterend', template.innerHTML)
+        if (!isMermaidWrap) item.style.display = 'none'
+      }
+
+      const renderV10 = () => {
+        renderFn.then(({ svg }) => insertSvg(svg))
+      }
+
+      const renderV9 = svg => insertSvg(svg)
+
+      typeof renderFn === 'string' ? renderV9(renderFn) : renderV10()
+    })
+  }
+
+  const loadMermaid = () => {
+    window.loadMermaid ? runMermaid() : getScript('https://cdn.jsdelivr.net/npm/mermaid@10.8.0/dist/mermaid.min.js').then(runMermaid)
+  }
+
+  btf.addGlobalFn('themeChange', runMermaid, 'mermaid')
+
+  window.pjax ? loadMermaid() : document.addEventListener('DOMContentLoaded', loadMermaid)
+})()</script></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
