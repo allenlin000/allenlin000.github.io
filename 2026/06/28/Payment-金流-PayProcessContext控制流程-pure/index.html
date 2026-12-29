@@ -1,0 +1,404 @@
+<!DOCTYPE html><html lang="zh" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>PayProcessContext 流程控制 | 平屋慢生活</title><meta name="author" content="Allen"><meta name="copyright" content="Allen"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="ffffff"><meta name="description" content="全貌flowchart TD   UI[&quot;前端送出結帳&quot;] --&gt; API[&quot;WebAPI CreateTradesOrder&quot;]   subgraph WEB[&quot;WebStore／BLV2&quot;]     API --&gt; PIPE[&quot;ThirdPartyProcess 驗證與建單&quot;]     PIPE --&gt; PAY[&quot;ThirdPartyPayApiProcessor&quot;]     DEC{&quot;付款結">
+<meta property="og:type" content="article">
+<meta property="og:title" content="PayProcessContext 流程控制">
+<meta property="og:url" content="https://allenlin000.github.io.git/2026/06/28/Payment-%E9%87%91%E6%B5%81-PayProcessContext%E6%8E%A7%E5%88%B6%E6%B5%81%E7%A8%8B-pure/">
+<meta property="og:site_name" content="平屋慢生活">
+<meta property="og:description" content="全貌flowchart TD   UI[&quot;前端送出結帳&quot;] --&gt; API[&quot;WebAPI CreateTradesOrder&quot;]   subgraph WEB[&quot;WebStore／BLV2&quot;]     API --&gt; PIPE[&quot;ThirdPartyProcess 驗證與建單&quot;]     PIPE --&gt; PAY[&quot;ThirdPartyPayApiProcessor&quot;]     DEC{&quot;付款結">
+<meta property="og:locale">
+<meta property="og:image" content="https://raw.githubusercontent.com/CHI-KEKE/pics/refs/heads/main/Codesss/Arch/ecom/Payment-context/landing.png">
+<meta property="article:published_time" content="2026-06-28T07:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-29T04:52:04.255Z">
+<meta property="article:author" content="Allen">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/CHI-KEKE/pics/refs/heads/main/Codesss/Arch/ecom/Payment-context/landing.png"><link rel="shortcut icon" href="/img/kiwibird.png"><link rel="canonical" href="https://allenlin000.github.io.git/2026/06/28/Payment-%E9%87%91%E6%B5%81-PayProcessContext%E6%8E%A7%E5%88%B6%E6%B5%81%E7%A8%8B-pure/"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=4.13.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
+  copy: {
+    success: 'Copy Successful',
+    error: 'Copy Error',
+    noSupport: 'Browser Not Supported'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: 'days',
+  dateSuffix: {
+    just: 'Just now',
+    min: 'minutes ago',
+    hour: 'hours ago',
+    day: 'days ago',
+    month: 'months ago'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.11.1/dist/infinitegrid.min.js',
+    buttonText: 'Load More'
+  },
+  isPhotoFigcaption: false,
+  islazyload: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'PayProcessContext 流程控制',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  postUpdate: '2026-12-29 12:52:04'
+}</script><script>(win=>{
+      win.saveToLocal = {
+        set: (key, value, ttl) => {
+          if (ttl === 0) return
+          const now = Date.now()
+          const expiry = now + ttl * 86400000
+          const item = {
+            value,
+            expiry
+          }
+          localStorage.setItem(key, JSON.stringify(item))
+        },
+      
+        get: key => {
+          const itemStr = localStorage.getItem(key)
+      
+          if (!itemStr) {
+            return undefined
+          }
+          const item = JSON.parse(itemStr)
+          const now = Date.now()
+      
+          if (now > item.expiry) {
+            localStorage.removeItem(key)
+            return undefined
+          }
+          return item.value
+        }
+      }
+    
+      win.getScript = (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        script.onerror = reject
+        script.onload = script.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          script.onload = script.onreadystatechange = null
+          resolve()
+        }
+
+        Object.keys(attr).forEach(key => {
+          script.setAttribute(key, attr[key])
+        })
+
+        document.head.appendChild(script)
+      })
+    
+      win.getCSS = (url, id = false) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onerror = reject
+        link.onload = link.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          link.onload = link.onreadystatechange = null
+          resolve()
+        }
+        document.head.appendChild(link)
+      })
+    
+      win.activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      win.activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', 'ffffff')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+        if (t === 'dark') activateDarkMode()
+        else if (t === 'light') activateLightMode()
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+      const detectApple = () => {
+        if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+          document.documentElement.classList.add('apple')
+        }
+      }
+      detectApple()
+    })(window)</script><meta name="generator" content="Hexo 7.2.0"></head><body><div id="web_bg"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="https://i.imgur.com/q4xr50n.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">280</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">54</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">41</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> Music</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> Movie</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url('https://raw.githubusercontent.com/CHI-KEKE/pics/refs/heads/main/Codesss/Arch/ecom/Payment-context/landing.png')"><nav id="nav"><span id="blog-info"><a href="/" title="平屋慢生活"><span class="site-name">平屋慢生活</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> Music</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> Movie</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">PayProcessContext 流程控制</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2026-06-28T07:00:00.000Z" title="Created 2026-06-28 15:00:00">2026-06-28</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-12-29T04:52:04.255Z" title="Updated 2026-12-29 12:52:04">2026-12-29</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Payment/">Payment</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="PayProcessContext 流程控制"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><h2 id="全貌"><a href="#全貌" class="headerlink" title="全貌"></a>全貌</h2><pre class="mermaid">flowchart TD
+  UI["前端送出結帳"] --> API["WebAPI CreateTradesOrder"]
+  subgraph WEB["WebStore／BLV2"]
+    API --> PIPE["ThirdPartyProcess 驗證與建單"]
+    PIPE --> PAY["ThirdPartyPayApiProcessor"]
+    DEC{"付款結果"}
+    DEC -->|"同步成功"| POST["後段 Processor"]
+    DEC -->|"Redirect"| CTX["PayProcessContext 記下網址與中斷旗標"]
+    CTX --> REPLY["Controller 回傳轉導資料"]
+    FINISH["FinishPayment 查詢付款"] -->|"成功"| POST
+  end
+  PAY --> PMW["Payment Middleware Pay"]
+  PMW --> DEC
+  REPLY --> PAGE["前端開啟付款頁"]
+  PAGE -->|"付款頁回傳"| FINISH
+  POST --> TASK["發票／ERP 轉單等後續工作"]
+  style UI fill:#F5A623,color:#fff
+  style API fill:#7B68EE,color:#fff
+  style PIPE fill:#7B68EE,color:#fff
+  style PMW fill:#4A90D9,color:#fff
+  style CTX fill:#4A90D9,color:#fff
+  style POST fill:#5BA85B,color:#fff
+  style FINISH fill:#5BA85B,color:#fff</pre>
+
+
+<p>前端送出結帳後，WebAPI 把同一份 <code>PayProcessContext</code> 交給付款 Pipeline。前段 Processor 像迎賓小組：驗資料、建訂單，輪到 <code>ThirdPartyPayApiProcessor</code> 才向 PMW 要付款結果。請求出得去、結果進得來，接下來能否繼續跑，由這份 <code>context</code> 記下來。</p>
+<p><code>context</code> 把兩份工作分得很清楚：一份讓 Pipeline 看，一份留給 Controller 取件。</p>
+<ul>
+<li><code>context.IsFinish</code>：付款服務或 PayChannel 設定；<code>ExecuteProcess</code> 每做完一站就看它一眼，決定本輪是否停下。</li>
+<li><code>context.ThirdPartyPaymentInfo</code>：PayChannel 把交易識別碼與轉導資料交給它保管；Controller 等 Pipeline 退場後再取走。</li>
+</ul>
+<p>同步成功當場叫後段 Processor 上場。需要轉導時，這四位先在場邊等；<code>FinishPayment</code> 查到成功，再帶著同一筆訂單開啟 <code>ThirdPartyFinishProcess</code>。</p>
+<h2 id="付款結果"><a href="#付款結果" class="headerlink" title="付款結果"></a>付款結果</h2><pre class="mermaid">flowchart TD
+  A["PaymentRequest 回傳"] --> B{"IsFlowFinished？"}
+  B -->|"是"| C["IsFinish = true<br>結束本輪"]
+  B -->|"否"| D{"Status"}
+  D -->|"Success"| E["更新付款紀錄<br>繼續本輪"]
+  D -->|"Redirect"| F["PayChannel 寫入 context<br>IsFinish = true"]
+  F --> C
+  D -->|"Fail"| G["取消訂單與返還資源<br>拋出例外"]
+  D -->|"Pending"| H["交給各 PayChannel 的<br>Pending handler"]
+  style A fill:#F5A623,color:#fff
+  style B fill:#4A90D9,color:#fff
+  style D fill:#4A90D9,color:#fff
+  style C fill:#7B68EE,color:#fff
+  style E fill:#5BA85B,color:#fff
+  style G fill:#D9534F,color:#fff
+  style H fill:#7B68EE,color:#fff</pre>
+
+
+<p>PMW 把結果交來，付款服務先翻 <code>IsFlowFinished</code>，再拆 <code>Status</code> 這封信。<code>Redirect</code> 要去付款頁，PayChannel 會把 <code>IsFinish</code> 設成 <code>true</code>；同步 <code>Success</code> 則更新付款紀錄，讓 Pipeline 繼續。<code>Fail</code> 走取消與例外，後段四位這輪等不到叫號。</p>
+<table>
+<thead>
+<tr>
+<th>Pay 回應</th>
+<th>本輪怎麼處理</th>
+<th>後段何時接手</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Redirect</code></td>
+<td>PayChannel 寫入轉導資料、設 <code>IsFinish=true</code></td>
+<td><code>FinishPayment</code> 查到成功後執行</td>
+</tr>
+<tr>
+<td>同步 <code>Success</code></td>
+<td>更新第三方付款紀錄，繼續 Pipeline</td>
+<td>當下執行</td>
+</tr>
+<tr>
+<td><code>Fail</code></td>
+<td>取消訂單、返還相關資源，拋出付款失敗例外</td>
+<td>本輪不執行</td>
+</tr>
+<tr>
+<td><code>Pending</code></td>
+<td>呼叫該 PayChannel 的 Pending handler</td>
+<td>依該 handler 的實作</td>
+</tr>
+</tbody></table>
+<p><code>Pending</code> 登場時，Razer 的 handler 會設 <code>IsFinish=true</code>；QFPay 的 handler 目前沒有修改 <code>context</code>；另有 PayChannel 直接拋出 <code>NotImplementedException</code>。同叫 Pending，這個精神狀態卻各有各的；把它們通通畫成「等 Callback 再繼續」，這個就玩過頭了。</p>
+<p>Provider 如果先亮出 <code>IsFlowFinished=true</code>，付款服務就把 <code>context.IsFinish</code> 設成 <code>true</code> 並返回。它連 <code>Status</code> 的信封都不用拆，這輪先到此為止。</p>
+<h2 id="URL-交接"><a href="#URL-交接" class="headerlink" title="URL 交接"></a>URL 交接</h2><pre class="mermaid">sequenceDiagram
+  participant UI as 前端
+  participant API as WebAPI
+  participant FLOW as PayProcessService
+  participant PMW as PMW
+  participant CTX as context
+  UI->>API: 送出結帳
+  API->>FLOW: CreateTradesOrder
+  FLOW->>PMW: Pay
+  PMW-->>FLOW: RedirectWebUrl + TransactionId
+  FLOW->>CTX: 寫入轉導資料
+  FLOW->>CTX: IsFinish = true
+  FLOW-->>API: 返回
+  API->>CTX: 讀取轉導資料
+  CTX-->>API: 3DS 標記與 URL
+  API-->>UI: ReturnCode + Data</pre>
+
+
+<p>前端：「我需要網址，為了學術用途。」PayChannel 收到 PMW 的 <code>RedirectWebUrl</code>，把 <code>WebPaymentUrl</code>、<code>AppPaymentUrl</code> 與 <code>TransactionId</code> 放進 <code>context.ThirdPartyPaymentInfo</code>。<code>context</code> 先默默潛水，等 <code>CreateTradesOrder</code> 返回，Controller 才來取走這份資料。</p>
+<p><code>Process(context)</code> 的回傳型別是 <code>void</code>。轉導網址沿共享 <code>context</code> 往上帶；Controller 再用 <code>ApiResultEntity.Data</code> 回給前端。只看 <code>ReturnCode</code> 就決定要進訂單完成頁，是這關的新手村讀法：一般 Redirect 也可能回 <code>Success</code>，下一個動作要看 <code>Data.WebPaymentUrl</code>。</p>
+<table>
+<thead>
+<tr>
+<th>Controller 情境</th>
+<th>回傳給前端</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Stripe 等 3DS 驗證，<code>Is3DSecure=true</code></td>
+<td><code>WaitingFor3d</code>，<code>Data</code> 帶 <code>ThirdPartyPaymentInfo</code></td>
+</tr>
+<tr>
+<td>一般第三方轉導</td>
+<td><code>Success</code>，<code>Data</code> 帶 <code>ThirdPartyPaymentInfo</code></td>
+</tr>
+<tr>
+<td>同步完成，沒有轉導資料</td>
+<td><code>Success</code>，<code>Data</code> 可為空</td>
+</tr>
+</tbody></table>
+<p>Razer 需要表單轉導時還會加碼交出 <code>RedirectHttpMethod</code> 和 <code>PostData</code>；手機版 PayMe、BoCPay 會把 App Deep Link 放進 <code>WebPaymentUrl</code>。現主時，前端拿到的是「下一站怎麼去」的資料；付款是否完成，留給金流回傳後的查詢確認。</p>
+<h2 id="IsFinish-怎麼煞車"><a href="#IsFinish-怎麼煞車" class="headerlink" title="IsFinish 怎麼煞車"></a>IsFinish 怎麼煞車</h2><pre class="mermaid">flowchart TD
+  A["ThirdPartyPayApiProcessor 執行完"] --> B{"context.IsFinish？"}
+  B -->|"true"| STOP["break：本輪 Pipeline 停止"]
+  B -->|"false"| POST["後段四個 Processor"]
+  STOP -.->|"付款查詢成功後另開流程"| F["ThirdPartyFinishProcess"]
+  F --> POST
+  style A fill:#F5A623,color:#fff
+  style B fill:#4A90D9,color:#fff
+  style STOP fill:#7B68EE,color:#fff
+  style F fill:#5BA85B,color:#fff</pre>
+
+
+<p><code>IsFinish</code>：「我何德何能，一個 <code>bool</code> 就能攔住後面四位？」<code>ExecuteProcess</code> 每做完一個 Processor 才檢查它，並沒有在呼叫 <code>Process(context)</code> 之前先跳過當前 Processor。<code>IsFinish=true</code> 時，<code>foreach</code> 立刻 <code>break</code>，後面四個才不會在本輪登場。</p>
+<p><code>ExecuteProcess</code>：「你每次改值，我都看在眼裡。」<code>ThirdPartyPayApiProcessor</code> 若遇 <code>Redirect</code>，PayChannel 設完旗標、寫完轉導資料才離開；因此 Controller 仍取得同一份 <code>context</code>。後段若還在皮、想在付款確認前往下跑，這個檢查點就把本輪停住。</p>
+<figure class="highlight csharp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">foreach</span> (<span class="keyword">var</span> processor <span class="keyword">in</span> processorList.OrderBy(i =&gt; i.Metadata.Order))</span><br><span class="line">&#123;</span><br><span class="line">    processor.Value.Process(context);</span><br><span class="line">    <span class="keyword">if</span> (isCheckFinish &amp;&amp; context.IsFinish)</span><br><span class="line">    &#123;</span><br><span class="line">        <span class="keyword">break</span>;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p><code>IsFinish</code>：「什麼都!? <code>Fail</code> 是拋出例外中斷；同步 <code>Success</code> 照常往下。我管的是 <code>isCheckFinish=true</code> 時，這輪迴圈要不要繼續。」<code>CreateTradesOrder</code> 呼叫 <code>ExecuteProcess</code> 時確實傳入 <code>true</code>。<code>ThirdPartyFinishProcess</code> 則是付款確認後另外啟動的流程，不是把原本的 <code>foreach</code> 從斷點接著跑。</p>
+<h2 id="付款後誰接手"><a href="#付款後誰接手" class="headerlink" title="付款後誰接手"></a>付款後誰接手</h2><pre class="mermaid">flowchart TD
+  A["付款頁回傳 PayChannelReturn"] --> C["FinishPayment"]
+  B["內部入口 InternalFinishPayment"] --> C
+  C --> Q["PMW QueryPayment"]
+  Q --> R{"查詢結果"}
+  R -->|"Success"| S["更新付款狀態"]
+  S --> F["ThirdPartyFinishProcess"]
+  F --> I["CreateGlobalInvoiceProcessor"]
+  I --> T["TransferOrderProcessor"]
+  T --> REG["CreateRegularOrderProcessor"]
+  REG --> AFTER["AfterOrderProcessor"]
+  R -->|"Failed"| X["取消訂單"]
+  R -->|"Expired"| Y["逾時處理"]
+  style A fill:#F5A623,color:#fff
+  style B fill:#F5A623,color:#fff
+  style C fill:#7B68EE,color:#fff
+  style Q fill:#4A90D9,color:#fff
+  style R fill:#4A90D9,color:#fff
+  style F fill:#5BA85B,color:#fff
+  style X fill:#D9534F,color:#fff
+  style Y fill:#D9534F,color:#fff</pre>
+
+
+<p>轉導時先停下的四位，現主時輪到 <code>FinishPayment</code> 點名。付款頁回傳可以進 <code>PayChannelReturn</code>；內部入口 <code>InternalFinishPayment</code> 也會呼叫它。<code>FinishPayment</code> 查 PMW 的付款結果，確認 <code>Success</code> 後更新付款狀態，再依序執行 <code>ThirdPartyFinishProcess</code>。這裡查的是同一筆訂單，並非重跑整條建單 Pipeline。</p>
+<table>
+<thead>
+<tr>
+<th>後段 Processor</th>
+<th>實際工作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>CreateGlobalInvoiceProcessor</code></td>
+<td>市場開關啟用時，排入 <code>GenerateMyInvoiceTask</code>；SCM NMQV2 後續產生 <code>MyInvoice</code> 號碼與 PDF。</td>
+</tr>
+<tr>
+<td><code>TransferOrderProcessor</code></td>
+<td>依設定建立 <code>TransferOrderToERP</code> 或 <code>TransToERPTmp</code> 任務。</td>
+</tr>
+<tr>
+<td><code>CreateRegularOrderProcessor</code></td>
+<td>訂單含符合條件的定期購商品時，建立定期購資料。</td>
+</tr>
+<tr>
+<td><code>AfterOrderProcessor</code></td>
+<td>處理快速結帳資料、訂單快照、購物車與快取等收尾工作。</td>
+</tr>
+</tbody></table>
+<p>同步 <code>Success</code> 時，四位在原 Pipeline 接手；轉導後查到 <code>Success</code>，四位在 <code>ThirdPartyFinishProcess</code> 接手。誰說後段什麼都靠 <code>IsFinish</code>？它只決定初次 Pipeline 何時停；<code>FinishPayment</code> 的查詢結果才決定這組工作何時重新登場。</p>
+<p>輪到 <code>CreateGlobalInvoiceProcessor</code> 時，它把 <code>GenerateMyInvoiceTask</code> 排進隊伍；SCM NMQV2 接手產生 <code>MyInvoice</code> 號碼與 PDF。<code>Global.Invoice.Enable</code> 是部署市場設定：TW 設定檔為關閉，HK、MY 為開啟。<code>TradesOrderSlave_IsIssuedInvoice</code> 屬於一般代開電子發票流程，跟這裡的 <code>MyInvoice</code> 各走各的路。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>Author: </span><span class="post-copyright-info"><a href="https://allenlin000.github.io.git">Allen</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>Link: </span><span class="post-copyright-info"><a href="https://allenlin000.github.io.git/2026/06/28/Payment-%E9%87%91%E6%B5%81-PayProcessContext%E6%8E%A7%E5%88%B6%E6%B5%81%E7%A8%8B-pure/">https://allenlin000.github.io.git/2026/06/28/Payment-%E9%87%91%E6%B5%81-PayProcessContext%E6%8E%A7%E5%88%B6%E6%B5%81%E7%A8%8B-pure/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>Copyright Notice: </span><span class="post-copyright-info">All articles in this blog are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless stating additionally.</span></div></div><div class="tag_share"><div class="post-meta__tag-list"></div><div class="post_share"><div class="social-share" data-image="https://raw.githubusercontent.com/CHI-KEKE/pics/refs/heads/main/Codesss/Arch/ecom/Payment-context/landing.png" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><div class="prev-post pull-left"><a href="/2026/06/28/Payment-Stripe-%E9%87%91%E6%B5%81-message/" title="PMW 金流付款失敗完整流程"><img class="cover" src="https://raw.githubusercontent.com/CHI-KEKE/pics/refs/heads/main/Codesss/Arch/ecom/Payment-failMessage/landing.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="pagination-info"><div class="label">Previous</div><div class="prev_info">PMW 金流付款失敗完整流程</div></div></a></div><div class="next-post pull-right"><a href="/2026/06/28/Payment-%E9%87%91%E6%B5%81-PayProcessContext%E6%8E%A7%E5%88%B6%E6%B5%81%E7%A8%8B/" title="PayProcessContext 流程控制"><img class="cover" src="https://raw.githubusercontent.com/CHI-KEKE/pics/refs/heads/main/Codesss/Arch/ecom/Payment-context/landing.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="pagination-info"><div class="label">Next</div><div class="next_info">PayProcessContext 流程控制</div></div></a></div></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="https://i.imgur.com/q4xr50n.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">Allen</div><div class="author-info__description"></div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">280</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">54</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">41</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/CHI-KEKE"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="https://github.com/CHI-KEKE" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:chilly37647@gmail.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">世界上總會有一些溫暖的小角落</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>Contents</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%A8%E8%B2%8C"><span class="toc-number">1.</span> <span class="toc-text">全貌</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%98%E6%AC%BE%E7%B5%90%E6%9E%9C"><span class="toc-number">2.</span> <span class="toc-text">付款結果</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#URL-%E4%BA%A4%E6%8E%A5"><span class="toc-number">3.</span> <span class="toc-text">URL 交接</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#IsFinish-%E6%80%8E%E9%BA%BC%E7%85%9E%E8%BB%8A"><span class="toc-number">4.</span> <span class="toc-text">IsFinish 怎麼煞車</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%98%E6%AC%BE%E5%BE%8C%E8%AA%B0%E6%8E%A5%E6%89%8B"><span class="toc-number">5.</span> <span class="toc-text">付款後誰接手</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Post</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2027/03/16/DeepType-AI-Thinking-Hallucination/" title="Hallucination"><img src="https://raw.githubusercontent.com/CHI-KEKE/pics/refs/heads/main/AI/landing.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Hallucination"/></a><div class="content"><a class="title" href="/2027/03/16/DeepType-AI-Thinking-Hallucination/" title="Hallucination">Hallucination</a><time datetime="2027-03-16T03:10:11.000Z" title="Created 2027-03-16 11:10:11">2027-03-16</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/07/Language-live-buy-web-api-pure/" title="LiveBuy 直播後台的多語系怎麼設計？"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/language/landing.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="LiveBuy 直播後台的多語系怎麼設計？"/></a><div class="content"><a class="title" href="/2026/12/07/Language-live-buy-web-api-pure/" title="LiveBuy 直播後台的多語系怎麼設計？">LiveBuy 直播後台的多語系怎麼設計？</a><time datetime="2026-12-07T06:30:00.000Z" title="Created 2026-12-07 14:30:00">2026-12-07</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/07/Language-live-buy-web-api/" title="LiveBuy 直播後台的多語系怎麼設計？"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/language/landing.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="LiveBuy 直播後台的多語系怎麼設計？"/></a><div class="content"><a class="title" href="/2026/12/07/Language-live-buy-web-api/" title="LiveBuy 直播後台的多語系怎麼設計？">LiveBuy 直播後台的多語系怎麼設計？</a><time datetime="2026-12-07T06:30:00.000Z" title="Created 2026-12-07 14:30:00">2026-12-07</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/27/PromotionReward-%E7%AD%89%E7%B4%9A%E8%A8%88%E7%AE%97%E4%BA%8B%E4%BB%B6/" title="等級計算事件"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/promotion/promotionreward.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="等級計算事件"/></a><div class="content"><a class="title" href="/2026/11/27/PromotionReward-%E7%AD%89%E7%B4%9A%E8%A8%88%E7%AE%97%E4%BA%8B%E4%BB%B6/" title="等級計算事件">等級計算事件</a><time datetime="2026-11-27T09:09:00.000Z" title="Created 2026-11-27 17:09:00">2026-11-27</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/15/PromotionReward-%E6%AD%A3%E5%BC%8F%E7%B5%A6%E5%88%B8%E5%9B%9E%E9%A5%8B%E8%A8%AD%E8%A8%88/" title="正式給券回饋設計"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/promotion/promotionreward.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="正式給券回饋設計"/></a><div class="content"><a class="title" href="/2026/11/15/PromotionReward-%E6%AD%A3%E5%BC%8F%E7%B5%A6%E5%88%B8%E5%9B%9E%E9%A5%8B%E8%A8%AD%E8%A8%88/" title="正式給券回饋設計">正式給券回饋設計</a><time datetime="2026-11-15T06:55:00.000Z" title="Created 2026-11-15 14:55:00">2026-11-15</time></div></div></div></div></div></div></main><footer id="footer" style="background-image: url('https://i.imgur.com/yZlXwed.png')"><div id="footer-wrap"><div class="copyright">&copy;2024 - 2026 By Allen</div><div class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div><div class="footer_custom_text">What you'll find out there is boundless freedom !</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="Read Mode"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="Toggle Between Light And Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Setting"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table Of Contents"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="Back To Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=4.13.0"></script><script src="/js/main.js?v=4.13.0"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"><script>(() => {
+  const $mermaid = document.querySelectorAll('#article-container .mermaid-wrap, #article-container pre.mermaid')
+  if ($mermaid.length === 0) return
+  const mermaidItems = Array.from($mermaid).map((item, index) => ({
+    item,
+    index,
+    isMermaidWrap: item.classList.contains('mermaid-wrap'),
+    source: (item.classList.contains('mermaid-wrap') ? item.firstElementChild : item).textContent
+  }))
+  const runMermaid = () => {
+    window.loadMermaid = true
+    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default'
+
+    mermaidItems.forEach(({ item, index, isMermaidWrap, source }) => {
+      if (!isMermaidWrap) item.textContent = source
+      const previousSvg = item.nextElementSibling
+      if (previousSvg && previousSvg.tagName.toLowerCase() === 'svg') previousSvg.remove()
+      const mermaidThemeConfig = '%%{init:{ \'theme\':\'' + theme + '\'}}%%\n'
+      const mermaidID = 'mermaid-' + index
+      const mermaidDefinition = mermaidThemeConfig + source
+
+      const renderFn = mermaid.render(mermaidID, mermaidDefinition)
+
+      const insertSvg = (svg) => {
+        const template = document.createElement('template')
+        template.innerHTML = svg
+        template.content.querySelectorAll('marker[id]').forEach(marker => {
+          const oldId = marker.id
+          const newId = mermaidID + '-' + oldId
+          marker.id = newId
+          template.content.querySelectorAll('[marker-start], [marker-mid], [marker-end]').forEach(element => {
+            ;['marker-start', 'marker-mid', 'marker-end'].forEach(attribute => {
+              if (element.getAttribute(attribute) === 'url(#' + oldId + ')') {
+                element.setAttribute(attribute, 'url(#' + newId + ')')
+              }
+            })
+          })
+        })
+        item.insertAdjacentHTML('afterend', template.innerHTML)
+        if (!isMermaidWrap) item.style.display = 'none'
+      }
+
+      const renderV10 = () => {
+        renderFn.then(({ svg }) => insertSvg(svg))
+      }
+
+      const renderV9 = svg => insertSvg(svg)
+
+      typeof renderFn === 'string' ? renderV9(renderFn) : renderV10()
+    })
+  }
+
+  const loadMermaid = () => {
+    window.loadMermaid ? runMermaid() : getScript('https://cdn.jsdelivr.net/npm/mermaid@10.8.0/dist/mermaid.min.js').then(runMermaid)
+  }
+
+  btf.addGlobalFn('themeChange', runMermaid, 'mermaid')
+
+  window.pjax ? loadMermaid() : document.addEventListener('DOMContentLoaded', loadMermaid)
+})()</script></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>

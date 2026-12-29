@@ -1,0 +1,699 @@
+<!DOCTYPE html><html lang="zh" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>會員訂單明細 - 退款資訊 | 平屋慢生活</title><meta name="author" content="Allen"><meta name="copyright" content="Allen"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="ffffff"><meta name="description" content="全貌數量與金額退款欄位運費退貨資格資料關係跨庫處理 .srf{   display:block;   font-family:&#39;Segoe UI&#39;,-apple-system,BlinkMacSystemFont,&#39;PingFang TC&#39;,&#39;Microsoft JhengHei&#39;,sans-serif;   background:     radial-gradient(700px 400px">
+<meta property="og:type" content="article">
+<meta property="og:title" content="會員訂單明細 - 退款資訊">
+<meta property="og:url" content="https://allenlin000.github.io.git/2026/08/13/Payment-System-Refund-WebStores/">
+<meta property="og:site_name" content="平屋慢生活">
+<meta property="og:description" content="全貌數量與金額退款欄位運費退貨資格資料關係跨庫處理 .srf{   display:block;   font-family:&#39;Segoe UI&#39;,-apple-system,BlinkMacSystemFont,&#39;PingFang TC&#39;,&#39;Microsoft JhengHei&#39;,sans-serif;   background:     radial-gradient(700px 400px">
+<meta property="og:locale">
+<meta property="og:image" content="https://raw.githubusercontent.com/CHI-KEKE/Payment/refs/heads/master/pics/Refund/webstore-refund-landing.png">
+<meta property="article:published_time" content="2026-08-13T07:42:00.000Z">
+<meta property="article:modified_time" content="2026-12-24T02:13:42.471Z">
+<meta property="article:author" content="Allen">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/CHI-KEKE/Payment/refs/heads/master/pics/Refund/webstore-refund-landing.png"><link rel="shortcut icon" href="/img/kiwibird.png"><link rel="canonical" href="https://allenlin000.github.io.git/2026/08/13/Payment-System-Refund-WebStores/"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=4.13.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
+  copy: {
+    success: 'Copy Successful',
+    error: 'Copy Error',
+    noSupport: 'Browser Not Supported'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: 'days',
+  dateSuffix: {
+    just: 'Just now',
+    min: 'minutes ago',
+    hour: 'hours ago',
+    day: 'days ago',
+    month: 'months ago'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.11.1/dist/infinitegrid.min.js',
+    buttonText: 'Load More'
+  },
+  isPhotoFigcaption: false,
+  islazyload: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '會員訂單明細 - 退款資訊',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: false,
+  postUpdate: '2026-12-24 10:13:42'
+}</script><script>(win=>{
+      win.saveToLocal = {
+        set: (key, value, ttl) => {
+          if (ttl === 0) return
+          const now = Date.now()
+          const expiry = now + ttl * 86400000
+          const item = {
+            value,
+            expiry
+          }
+          localStorage.setItem(key, JSON.stringify(item))
+        },
+      
+        get: key => {
+          const itemStr = localStorage.getItem(key)
+      
+          if (!itemStr) {
+            return undefined
+          }
+          const item = JSON.parse(itemStr)
+          const now = Date.now()
+      
+          if (now > item.expiry) {
+            localStorage.removeItem(key)
+            return undefined
+          }
+          return item.value
+        }
+      }
+    
+      win.getScript = (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        script.onerror = reject
+        script.onload = script.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          script.onload = script.onreadystatechange = null
+          resolve()
+        }
+
+        Object.keys(attr).forEach(key => {
+          script.setAttribute(key, attr[key])
+        })
+
+        document.head.appendChild(script)
+      })
+    
+      win.getCSS = (url, id = false) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onerror = reject
+        link.onload = link.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          link.onload = link.onreadystatechange = null
+          resolve()
+        }
+        document.head.appendChild(link)
+      })
+    
+      win.activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      win.activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', 'ffffff')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+        if (t === 'dark') activateDarkMode()
+        else if (t === 'light') activateLightMode()
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+      const detectApple = () => {
+        if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+          document.documentElement.classList.add('apple')
+        }
+      }
+      detectApple()
+    })(window)</script><meta name="generator" content="Hexo 7.2.0"></head><body><div id="web_bg"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="https://i.imgur.com/q4xr50n.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">280</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">54</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">41</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> Music</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> Movie</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url('https://raw.githubusercontent.com/CHI-KEKE/Payment/refs/heads/master/pics/Refund/webstore-refund-landing.png')"><nav id="nav"><span id="blog-info"><a href="/" title="平屋慢生活"><span class="site-name">平屋慢生活</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> Music</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> Movie</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">會員訂單明細 - 退款資訊</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2026-08-13T07:42:00.000Z" title="Created 2026-08-13 15:42:00">2026-08-13</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-12-24T02:13:42.471Z" title="Updated 2026-12-24 10:13:42">2026-12-24</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Payment/">Payment</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="會員訂單明細 - 退款資訊"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><div class="tabs" id="退費計算"><ul class="nav-tabs"><button type="button" class="tab  active" data-href="退費計算-1">全貌</button><button type="button" class="tab " data-href="退費計算-2">數量與金額</button><button type="button" class="tab " data-href="退費計算-3">退款欄位</button><button type="button" class="tab " data-href="退費計算-4">運費</button><button type="button" class="tab " data-href="退費計算-5">退貨資格</button><button type="button" class="tab " data-href="退費計算-6">資料關係</button><button type="button" class="tab " data-href="退費計算-7">跨庫處理</button></ul><div class="tab-contents"><div class="tab-item-content active" id="退費計算-1"><style>
+.srf{
+  display:block;
+  font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,'PingFang TC','Microsoft JhengHei',sans-serif;
+  background:
+    radial-gradient(700px 400px at 90% -5%, rgba(255,182,72,.18), transparent 60%),
+    radial-gradient(900px 500px at -5% 10%, rgba(124,108,247,.10), transparent 55%),
+    #fbf9f4;
+  color:#1f2430!important;
+  line-height:1.75;
+  border-radius:20px;
+  padding:1px 0 28px;
+  margin:0 0 20px;
+  overflow:hidden;
+  --ink:#1f2430; --sub:#5b6472; --card:#ffffff; --line:#ece7dc;
+  --brand:#ff6b4a; --brand2:#ffb648; --teal:#12a594; --violet:#7c6cf7; --blue:#3b82f6; --danger:#e5484d;
+  --shadow:0 10px 30px -12px rgba(31,36,48,.15);
+}
+.srf *{box-sizing:border-box;}
+.srf a{color:var(--brand)!important;text-decoration:none;}
+.srf a:hover{text-decoration:underline;}
+.srf .srf-hero{padding:48px 6vw 34px;text-align:center;position:relative;overflow:hidden;}
+.srf .srf-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(255,182,72,.10), transparent 70%);pointer-events:none;}
+.srf .srf-eyebrow{display:inline-block;font-size:.78rem;letter-spacing:.16em;color:var(--brand)!important;text-transform:uppercase;font-weight:700;margin-bottom:12px;background:rgba(255,107,74,.1);padding:6px 14px;border-radius:999px;}
+.srf .srf-hero h1{font-size:1.7rem;margin:0 0 12px;color:var(--ink)!important;font-weight:800;}
+.srf .srf-hero p{color:var(--sub)!important;max-width:700px;margin:0 auto;font-size:1rem;}
+.srf .srf-badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px;}
+.srf .srf-badge{background:var(--card);border:1px solid var(--line);padding:6px 14px;border-radius:999px;font-size:.8rem;color:var(--sub)!important;box-shadow:var(--shadow);}
+.srf .srf-container{padding:0 5vw;}
+.srf section{margin-bottom:44px;}
+.srf .srf-section-head{display:flex;align-items:center;gap:12px;margin-bottom:18px;}
+.srf .srf-section-head .srf-chip{flex:none;width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-weight:800;background:linear-gradient(135deg,#1f2430,#485068);color:#fff!important;font-size:1rem;box-shadow:var(--shadow);}
+.srf .srf-section-head.ok .srf-chip{background:linear-gradient(135deg,#12a594,#5ee6bf);}
+.srf .srf-section-head.warn .srf-chip{background:linear-gradient(135deg,#ff6b4a,#ffb648);}
+.srf .srf-section-head.purple .srf-chip{background:linear-gradient(135deg,#7c6cf7,#a78bfa);}
+.srf .srf-section-head h2{margin:0;font-size:1.3rem;font-weight:800;color:var(--ink)!important;}
+.srf h3{font-size:1.08rem;margin:26px 0 10px;color:var(--ink)!important;border-left:4px solid var(--brand);padding-left:10px;}
+.srf p{color:var(--sub)!important;}
+.srf .srf-card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:18px 22px;margin:14px 0;}
+.srf table{width:100%;border-collapse:separate;border-spacing:0;background:var(--card)!important;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:14px 0 22px;font-size:.88rem;box-shadow:var(--shadow);}
+.srf thead th{background:#f3f0e8!important;color:var(--ink)!important;text-align:left;padding:13px 16px;font-weight:800;border-bottom:1px solid var(--line);}
+.srf tbody td{padding:13px 16px;border-bottom:1px solid var(--line);color:#3b4150!important;vertical-align:top;background:var(--card)!important;}
+.srf tbody tr:last-child td{border-bottom:none;}
+.srf tbody tr:hover td{background:#fffaf2!important;}
+.srf tbody td strong{color:var(--ink)!important;}
+.srf tbody td code{color:#c2410c!important;}
+.srf code{font-family:Consolas,'SFMono-Regular','Liberation Mono',Menlo,monospace;background:#f1eee6!important;color:#c2410c!important;padding:2px 7px;border-radius:6px;font-size:.88em;border:1px solid #e9e3d5;}
+.srf pre.srf-pre{background:#1c1f2b!important;border:none;border-radius:16px;padding:20px 22px;overflow-x:auto;margin:16px 0;position:relative;color:#e9ecf7!important;font-size:.85rem!important;line-height:1.7!important;font-family:Consolas,'SFMono-Regular','Liberation Mono',Menlo,monospace!important;white-space:pre!important;box-shadow:var(--shadow);}
+.srf pre.srf-pre::before{content:attr(data-lang);position:absolute;top:12px;right:16px;font-size:.65rem;letter-spacing:.08em;text-transform:uppercase;color:#8a92b2!important;font-family:'Segoe UI',sans-serif;}
+.srf .kw{color:#ff9d6c!important;} .srf .str{color:#c3e88d!important;} .srf .cm{color:#6b7394!important;font-style:italic;} .srf .fn{color:#7fd0ff!important;} .srf .type{color:#ffd479!important;} .srf .num{color:#c3e88d!important;} .srf .op{color:#ff6b9d!important;}
+.srf .srf-callout{border-radius:16px;padding:18px 22px;margin:18px 0;border:1px solid transparent;display:flex;gap:14px;}
+.srf .srf-callout .srf-icon{font-size:1.3rem;flex:none;}
+.srf .srf-callout.info{background:#eff6ff;border-color:#bfdbfe;}
+.srf .srf-callout.warn{background:#fffbeb;border-color:#fde68a;}
+.srf .srf-callout.danger{background:#fef2f2;border-color:#fecaca;}
+.srf .srf-callout.ok{background:#ecfdf5;border-color:#a7f3d0;}
+.srf .srf-callout p{margin:0;font-size:.92rem;color:#3b4150!important;}
+.srf .srf-callout strong{color:var(--ink)!important;}
+.srf .srf-file-path{font-family:Consolas,monospace;font-size:.76rem;color:var(--sub)!important;background:#f1eee6!important;display:inline-block;padding:3px 10px;border-radius:6px;margin:4px 0 12px;border:1px solid var(--line);}
+.srf .srf-tag{display:inline-block;font-size:.72rem;font-weight:800;padding:3px 11px;border-radius:999px;letter-spacing:.02em;}
+.srf .srf-tag.danger{background:#fee2e2!important;color:#b91c1c!important;}
+.srf .srf-tag.ok{background:#dcfce7!important;color:#15803d!important;}
+.srf .srf-tag.warn{background:#fef3c7!important;color:#b45309!important;}
+.srf .srf-tag.info{background:#e0f2fe!important;color:#0369a1!important;}
+.srf .srf-tag.purple{background:#ede9fe!important;color:#6d28d9!important;}
+.srf .srf-summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:18px 0;}
+.srf .srf-summary-grid .srf-box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow);border-top:4px solid var(--brand);position:relative;overflow:hidden;}
+.srf .srf-summary-grid .srf-box.trait{border-top-color:var(--brand);}
+.srf .srf-summary-grid .srf-box.risk{border-top-color:var(--brand2);}
+.srf .srf-summary-grid .srf-box.fix{border-top-color:var(--teal);}
+.srf .srf-summary-grid .srf-box h4{margin:0 0 8px;color:var(--ink)!important;font-size:.85rem;text-transform:uppercase;letter-spacing:.04em;}
+.srf .srf-summary-grid .srf-box p{margin:0;font-size:.87rem;color:var(--sub)!important;}
+@media (max-width:780px){.srf .srf-summary-grid{grid-template-columns:1fr;}}
+.srf .srf-flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:20px 0;}
+.srf .srf-flow .srf-step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px;font-size:.85rem;font-weight:700;color:var(--ink)!important;box-shadow:var(--shadow);}
+.srf .srf-flow .srf-step.cond{background:#fffbeb;border-color:#fde68a;color:#b45309!important;}
+.srf .srf-flow .srf-arrow{color:var(--violet)!important;font-size:1.2rem;font-weight:900;}
+.srf .srf-steps{display:flex;flex-direction:column;gap:14px;margin:16px 0 22px;}
+.srf .srf-stepcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;position:relative;padding-left:60px;box-shadow:var(--shadow);}
+.srf .srf-stepcard .srf-stepnum{position:absolute;left:16px;top:16px;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff!important;font-weight:800;font-size:.9rem;display:flex;align-items:center;justify-content:center;}
+.srf .srf-stepcard.cond .srf-stepnum{background:linear-gradient(135deg,#ffb454,#c97f2a);}
+.srf .srf-stepcard .srf-step-title{font-weight:700;color:var(--ink)!important;font-size:1rem;margin-bottom:4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.srf .srf-stepcard p{margin:6px 0;font-size:.9rem;color:var(--sub)!important;}
+.srf .srf-checklist{list-style:none;padding:0;margin:16px 0;}
+.srf .srf-checklist li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line);color:var(--sub)!important;}
+.srf .srf-checklist li:last-child{border-bottom:none;}
+.srf .srf-checklist li::before{content:"✓";flex:none;width:22px;height:22px;border-radius:7px;background:#dcfce7;color:#15803d!important;font-size:.75rem;display:flex;align-items:center;justify-content:center;margin-top:2px;font-weight:900;}
+.srf .srf-evidence{border:1px solid var(--line);background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:18px 20px;margin:16px 0 22px;}
+.srf .srf-evidence .srf-evidence-head{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+.srf .srf-evidence .srf-evidence-head .srf-tag{background:var(--ink)!important;color:#fff!important;}
+.srf .risk-num{counter-reset:risknum;list-style:none;padding:0;margin:14px 0;}
+.srf .risk-num li{counter-increment:risknum;position:relative;padding:12px 16px 12px 48px;margin-bottom:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--sub)!important;box-shadow:var(--shadow);}
+.srf .risk-num li::before{content:counter(risknum);position:absolute;left:12px;top:12px;width:24px;height:24px;border-radius:50%;background:var(--danger);color:#fff!important;font-size:.78rem;font-weight:800;display:flex;align-items:center;justify-content:center;}
+.srf footer{text-align:center;padding:30px 5vw 6px;color:var(--sub)!important;font-size:.82rem;border-top:1px solid var(--line);margin-top:8px;}
+@media (max-width:680px){.srf .srf-summary-grid{grid-template-columns:1fr;}}
+
+.srf .srf-container{padding-top:26px;}
+.srf .srf-container > section > p:first-of-type{font-size:1.01rem;color:#354052!important;}
+.srf .srf-diagram{background:#fff;border:1px solid #ece7dc;border-radius:14px;padding:16px;margin:20px 0 26px;overflow-x:auto;box-shadow:0 8px 24px -18px rgba(31,36,48,.25);}
+.srf .srf-diagram .mermaid{min-width:720px;color:#1f2430!important;}
+.srf .srf-diagram svg{max-width:none;min-width:720px;height:auto;}
+.srf :is(#srf-1,#srf-2,#srf-3,#srf-4,#srf-5) .srf-diagram :is(.mermaid,svg){min-width:0;width:100%;max-width:100%;}
+.srf #srf-7 .srf-diagram svg{min-width:1080px;}
+.srf .srf-diagram.mobile-only{display:none;}
+html[data-theme=dark] .srf .srf-diagram{background:#1c1f2b;border-color:#3f4359;}
+.srf .srf-table-scroll{max-width:100%;overflow-x:auto;margin:14px 0 22px;}
+.srf .srf-table-scroll table{min-width:560px;margin:0;}
+.srf .srf-container > section > pre{background:#1c1f2b!important;color:#e9ecf7!important;border-radius:12px;padding:18px 20px;overflow-x:auto;white-space:pre;}
+.srf .srf-container > section > pre code{background:transparent!important;color:#e9ecf7!important;border:0;padding:0;font-size:.86rem;white-space:pre;}
+.srf .srf-container > section > h3{margin-top:28px;}
+.srf .srf-container > section > p{max-width:76ch;}
+.srf .srf-container > section > table th,.srf .srf-container > section > table td{overflow-wrap:anywhere;}
+@media(max-width:680px){.srf .srf-container{padding:20px 20px 0;}.srf .srf-diagram{padding:12px;}.srf :is(#srf-1,#srf-2,#srf-3,#srf-4,#srf-5) .srf-diagram :is(.mermaid,svg){min-width:480px;width:480px;max-width:none;}.srf #srf-7 .srf-diagram.mobile-only svg{min-width:0;width:100%;max-width:100%;}.srf .srf-diagram.desktop-only{display:none;}.srf .srf-diagram.mobile-only{display:block;}}
+</style>
+<div class="srf">
+<div class="srf-container"><section id="srf-1">
+<div class="srf-section-head"><div class="srf-chip">01</div><h2>全貌</h2></div>
+<div class="srf-diagram " role="img" aria-label="CreateRequest 寫入 WebStoreDB.dbo.ReturnGoodsRequest；SQL Agent 匯入 ERPDB.dbo.ReturnGoodsRequest；退貨頁查詢執行 ArrangePartialQtyCancelInfo">
+<div class="mermaid-wrap"><pre class="mermaid-src" hidden>
+  flowchart TD
+  A{&quot;會員操作&quot;}
+  A --&gt;|開啟退貨頁| D1[&quot;GetDetail：同步查退貨明細&quot;]
+  D1 --&gt; D2[&quot;★ ArrangePartialQtyCancelInfo：重算數量與金額&quot;]
+  D2 --&gt;|確認後送出| S[&quot;CreateRequest&quot;]
+  S --&gt;|新增申請| W[(&quot;WebStoreDB.dbo.&lt;br&#x2F;&gt;ReturnGoodsRequest&quot;)]
+  W --&gt;|待轉單| J[&quot;SQL Agent：跨庫匯入&quot;]
+  J --&gt;|沿用申請 Id 新增| E[(&quot;ERPDB.dbo.&lt;br&#x2F;&gt;ReturnGoodsRequest&quot;)]
+  E --&gt; T[&quot;NMQV2：ReturnGoodsOrderBatchInsert&quot;]
+  A --&gt;|查看會員訂單| O[&quot;ArrangeRefundInfo：整理退款欄位&quot;]
+  classDef focus fill:#dbeafe,stroke:#2563eb,stroke-width:3px,color:#12366b
+  class D2 focus
+  </pre></div>
+</div>
+<p>「我想退一件，這筆還剩多少能退？」我開了退貨頁，又點進會員訂單明細。兩個頁面同時翻單，我卻先得弄清楚它們各自在查什麼。</p>
+<p>退貨頁把商品子單 TS 的原始資料攤開，拿 <code>OrderSlaveFlow</code> 的異動逐筆對帳，先算出我現在還能退幾件、金額剩多少。</p>
+<p>「上次退的那筆也算進去了嗎？」我轉頭問會員訂單明細。它把 <code>RefundRequest</code> 往前一推：「已經建立的退款單，到我這裡看。」一張訂單，眼前先分成「還能退多少」和「已經退過什麼」兩本帳。</p>
+<div class="srf-table-scroll"><table>
+<thead>
+<tr>
+<th>縮寫</th>
+<th>意義</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>TG</td>
+<td>訂單群組</td>
+</tr>
+<tr>
+<td>TM</td>
+<td>一張訂單主單</td>
+</tr>
+<tr>
+<td>TS</td>
+<td><code>TradesOrderSlave</code>，主單內的一筆商品子單</td>
+</tr>
+</tbody></table></div>
+</section></div></div></div><div class="tab-item-content" id="退費計算-2"><div class="srf">
+<div class="srf-container"><section id="srf-2">
+<div class="srf-section-head"><div class="srf-chip">02</div><h2>數量與金額</h2></div>
+<div class="srf-diagram " role="img" aria-label="開啟退貨頁或送出申請時，依 TradesOrderSlave 與 OrderSlaveFlow 重算 TS 數量和金額">
+<div class="mermaid-wrap"><pre class="mermaid-src" hidden>
+  flowchart TD
+  OPEN[&quot;開啟退貨頁：GetDetail&quot;] --&gt; REV[&quot;退貨用訂單明細查詢&quot;]
+  SUB[&quot;送出退貨申請：CreateRequest&quot;] --&gt; REV
+  REV --&gt; CALC[&quot;★ ArrangePartialQtyCancelInfo&quot;]
+  TS[(&quot;TradesOrderSlave&lt;br&#x2F;&gt;原始數量與金額&quot;)] --&gt; CALC
+  FLOW[(&quot;OrderSlaveFlow&lt;br&#x2F;&gt;取消、退貨與先退的部分金額&quot;)] --&gt; CALC
+  CALC --&gt; OUT[&quot;重算 TS.Qty 與 TS.TotalPayment&quot;]
+  OUT --&gt; PAGE[&quot;退貨頁顯示&quot;]
+  OUT --&gt; CHECK[&quot;送出申請時驗證&quot;]
+  classDef focus fill:#dbeafe,stroke:#2563eb,stroke-width:3px,color:#12366b
+  class CALC focus
+  </pre></div>
+</div>
+<h3 id="如何算出這筆訂單剩下可退的數量與金額">如何算出這筆訂單剩下可退的數量與金額</h3>
+<p>我一開退貨頁，<code>GetDetail</code> 就請 <code>GetReturnGoodsRequestDetail</code> 取出退貨用明細，再交給 <code>GetMemberTradesOrderDetailForReverseFlow(..., ReturnGoodsRequest)</code> 重算 TS。我看完數字按送出，<code>CreateRequest</code> 又取了一次。「剛才不是算過了？」我問。退貨頁把重新取得的明細攤開：開頁時看到的數字，送出時還得再核對。</p>
+<p>「取消過幾件、退過幾件，我都看在眼裡。」<code>OrderSlaveFlow</code> 把異動紀錄攤開，件數和金額各扣各的。我以為對完帳了，它又推來 <code>OrderSpreadsAmount</code>：「加碼！還有後台先退的金額。」後台對待出貨的 TS 做「部分金額取消」時，指定金額會轉成負數，加進 <code>OrderSlaveFlow_OrderSpreadsAmount</code>；重算時，這個負數仍放在公式的加項。</p>
+<pre><code class="language-text">目前 Qty = 原始 Qty − CancelQty − ReturnGoodsQty
+目前 TotalPayment = 原始 TotalPayment − CancelTotalPayment
+                     − ReturnGoodsTotalPayment + OrderSpreadsAmount
+</code></pre>
+<pre><code class="language-csharp">entity.Qty = entity.Qty - entity.OrderSlaveFlowCancelQty
+                        - entity.OrderSlaveFlowReturnGoodsQty;
+entity.TotalPayment = entity.TotalPayment
+    - entity.OrderSlaveFlowCancelTotalPayment
+    - entity.OrderSlaveFlowReturnGoodsTotalPayment
+    + entity.OrderSlaveFlowOrderSpreadsAmount;
+</code></pre>
+<div class="srf-table-scroll"><table>
+<thead>
+<tr>
+<th>輸入</th>
+<th>在公式中的位置</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Qty</code>、<code>TotalPayment</code></td>
+<td>TS 原始基準值</td>
+</tr>
+<tr>
+<td><code>OrderSlaveFlowCancelQty</code>、<code>OrderSlaveFlowReturnGoodsQty</code></td>
+<td>從原始數量扣除</td>
+</tr>
+<tr>
+<td><code>OrderSlaveFlowCancelTotalPayment</code>、<code>OrderSlaveFlowReturnGoodsTotalPayment</code></td>
+<td>直接代入公式中的減項</td>
+</tr>
+<tr>
+<td><code>OrderSlaveFlowOrderSpreadsAmount</code></td>
+<td>直接代入公式中的加項</td>
+</tr>
+</tbody></table></div>
+<p>假設原本買三件，取消一件、退貨一件，我掰著手指算出 <code>3 − 1 − 1 = 1</code>。金額這本帳又多一道：原始 900，取消扣 300、退貨扣 300，我剛想寫下 300，<code>OrderSlaveFlow</code> 又遞來先退的 50，欄位存的是 <code>−50</code>。最後變成 <code>900 − 300 − 300 + (−50) = 250</code>。我問「剩多少」，它連先退的那筆也算給我看。</p>
+</section></div></div></div><div class="tab-item-content" id="退費計算-3"><div class="srf">
+<div class="srf-container"><section id="srf-3">
+<div class="srf-section-head"><div class="srf-chip">03</div><h2>退款欄位</h2></div>
+<p>「現在剩多少我知道了。上次退的那筆在哪裡？」我回到會員訂單明細。它把 <code>PartialRefundAmount</code> 和 <code>TotalRefundAmount</code> 分開記，<code>ShowRefundInfo</code> 再決定退款區塊何時出現在畫面上。</p>
+<div class="srf-diagram " role="img" aria-label="會員訂單查詢在 ArrangeRefundInfo 中以部分數量取消金額、先退的部分金額及商品退款單計算兩個退款欄位">
+<div class="mermaid-wrap"><pre class="mermaid-src" hidden>
+  flowchart TD
+  API[&quot;會員訂單 GetDetail&quot;] --&gt; ARR[&quot;ArrangeRefundInfo&quot;]
+  ARR --&gt; PART[&quot;PartialRefundAmount&quot;]
+  ARR --&gt; TOTAL[&quot;TotalRefundAmount&quot;]
+  CANCEL[&quot;部分數量取消的金額&quot;] --&gt; PART
+  PARTIAL[&quot;後台：待出貨 TS&lt;br&#x2F;&gt;部分金額取消&quot;] --&gt; RECEIPT[(&quot;RechargeReceipt&lt;br&#x2F;&gt;OrderSpreads：負數&quot;)]
+  RECEIPT --&gt; SPREAD[(&quot;OrderSlaveFlow&lt;br&#x2F;&gt;OrderSpreadsAmount&quot;)]
+  SPREAD --&gt; PART
+  REF[(&quot;ERPDB.dbo.&lt;br&#x2F;&gt;RefundRequest&quot;)] --&gt; FILTER[&quot;排除 SalesOrderFee&quot;]
+  FILTER --&gt; TOTAL
+  </pre></div>
+</div>
+<h3 id="會員訂單明細如何計算兩種退款金額">會員訂單明細如何計算兩種退款金額</h3>
+<p><code>MemberTradesOrderController.GetDetail</code> 把查詢交給 <code>ArrangeRefundInfo</code>。我指著兩個退款金額問：「上次那筆放哪裡？」它攤開兩本帳：部分取消和先退金額歸 <code>PartialRefundAmount</code>；這筆 TS 已建立的商品退款單，歸 <code>TotalRefundAmount</code>。</p>
+<div class="srf-table-scroll"><table>
+<thead>
+<tr>
+<th>欄位</th>
+<th>程式計算方式</th>
+<th>條件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>PartialRefundAmount</code></td>
+<td><code>−CancelTotalPayment + OrderSpreadsAmount</code></td>
+<td><code>IsExistsOrderSpreadAmount</code> 或 <code>IsExistsPartialQtyCancel</code> 為真</td>
+</tr>
+<tr>
+<td><code>TotalRefundAmount</code></td>
+<td><code>−Sum(RefundRequest_Amount)</code>，排除 <code>SalesOrderFee</code></td>
+<td>該 TS 找到商品類退款單</td>
+</tr>
+</tbody></table></div>
+<h3 id="部分退款金額從哪裡來">部分退款金額從哪裡來</h3>
+<p>我追著 <code>PartialRefundAmount</code> 那欄看。<code>ArrangeRefundInfo</code> 先翻先退金額，再翻部分取消的件數，兩邊都有各自的紀錄。</p>
+<p><strong>先退一部分金額</strong></p>
+<p>商店還要出貨，後台卻先退 200 元。貨出得去，錢反而先退回來。「這是怎麼記的？」我看它把待出貨的 TS 叫出來，這次動的是金額，商品仍留在單上。</p>
+<ol>
+<li>後台對待出貨的 TS 選「部分金額取消」，把 200 元填進去。</li>
+<li><code>RechargeReceiptService.CreatePartialAmount</code> 建立 <code>OrderSpreads</code> 類型的 <code>RechargeReceipt</code>。我看到金額是 <code>−200</code>，差點把它看成還要再付 200；後台指著剛填的退費金額：「負號記的是這次先退。」</li>
+<li><code>−200</code> 加進 ERPDB 的 <code>OrderSlaveFlow_OrderSpreadsAmount</code>，隨後同步到 WebStoreDB。會員訂單明細一看欄位小於 0，就把 <code>IsExistsOrderSpreadAmount = true</code> 帶進退款欄位的判斷。</li>
+</ol>
+<p><strong>只取消部分件數</strong></p>
+<p>「只按取消一件，能不能叫部分取消？」<code>IsPartialQtyCancel(CancelQty, Qty)</code> 把取消的件數和原始購買件數排在一起。取消數量得大於零，又得小於原始購買件數，才輪得到部分取消旗標出場。</p>
+<ul>
+<li><code>CancelQty = 0</code>，一件都沒取消，<code>IsExistsPartialQtyCancel = false</code>。</li>
+<li><code>0 &lt; CancelQty &lt; Qty</code> 還有商品留在單上，<code>IsExistsPartialQtyCancel = true</code>。</li>
+</ul>
+<h3 id="何時顯示退款資訊區塊">何時顯示退款資訊區塊</h3>
+<p>「兩筆帳都有了，畫面會顯示嗎？」我去看 <code>ShowRefundInfo</code>。訂單狀態只要是 <code>RefundProcessing</code>、<code>RefundFinish</code> 或 <code>RefundFail</code>，退款區塊就會出現；兩個部分退款旗標有任一個為 true，也會顯示。</p>
+</section></div></div></div><div class="tab-item-content" id="退費計算-4"><div class="srf">
+<div class="srf-container"><section id="srf-4">
+<div class="srf-section-head"><div class="srf-chip">04</div><h2>運費</h2></div>
+<p>商品金額對完，我的雜念還沒完：訂單收的運費呢？退貨頁拿出商店的運費規則；會員訂單明細則去找運費有沒有退款單。同一筆運費，兩個頁面查的是不同階段。</p>
+<div class="srf-diagram " role="img" aria-label="退貨頁讀運費規則；會員訂單查 ERPDB 的 SalesOrderFee 退款單並決定是否顯示">
+<div class="mermaid-wrap"><pre class="mermaid-src" hidden>
+  flowchart TD
+  PAGE[&quot;退貨頁 GetDetail&quot;] --&gt; RULE[&quot;ArrangeShippingFeeType&quot;]
+  RULE --&gt; TYPE[&quot;ShopShippingType_FeeTypeDef&lt;br&#x2F;&gt;運費規則&quot;]
+  ORDER[&quot;會員訂單 GetDetail&quot;] --&gt; INFO[&quot;ArrangeRefundInfo&quot;]
+  REF[(&quot;ERPDB.dbo.RefundRequest&lt;br&#x2F;&gt;SourceDef &#x3D; SalesOrderFee&quot;)] --&gt; INFO
+  INFO --&gt; FIND{&quot;找到運費退款單？&quot;}
+  FIND --&gt;|有| SHOW[&quot;顯示運費退款資訊&quot;]
+  FIND --&gt;|無| HIDE[&quot;不顯示該區塊&quot;]
+  </pre></div>
+</div>
+<h3 id="退貨頁如何取得商店的運費規則">退貨頁如何取得商店的運費規則</h3>
+<p>「哪有什麼一口價？我得先看這家店怎麼收。」退貨頁跑 <code>GetMemberTradesOrderDetailForReverseFlow</code> 時，叫 <code>ArrangeShippingFeeType</code> 把 <code>ShopShippingType_FeeTypeDef</code> 拿出來。五種規則各有自己的算法。</p>
+<ul>
+<li><code>Fixed</code> 是固定運費</li>
+<li><code>Free</code> 是免運</li>
+<li><code>OverPrice</code> 是滿額規則</li>
+<li><code>PriceRule</code> 是多階運費</li>
+<li><code>WeightBilling</code> 是依重量計費</li>
+</ul>
+<h3 id="會員訂單明細如何顯示運費退款">會員訂單明細如何顯示運費退款</h3>
+<p>「運費掛在哪件？」我指著整張訂單。<code>ArrangeRefundInfo</code> 先拿這張 TM 的 TM Code 找掛運費的 TS Code，運費可能掛在其中任一筆 TS 上。找到那一筆，它立刻拿 TS Code 去翻 <code>SourceDef = SalesOrderFee</code> 的 <code>RefundRequest</code>。</p>
+<p>「商品退款總額把運費和有的沒的也算進去？」我看見運費退款單，正要往商品那本帳塞，<code>ArrangeRefundInfo</code> 把兩本帳分開：商品退款總額略過 <code>SalesOrderFee</code>，運費退款資訊則在 <code>tm.ShowShippingFeeRefundInfo</code> 設為 true 後顯示。</p>
+<p>「那運費退款單又是誰開的？」ERP 把入口指出來。一邊是後台人員按退費，另一邊是請款排程翻到符合條件的全取消訂單。兩邊開出的運費單都會寫進 <code>ERPDB.dbo.RefundRequest</code>。</p>
+<div class="srf-table-scroll"><table>
+<thead>
+<tr>
+<th>觸發入口</th>
+<th>執行鏈路</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ERP 後台操作「退還消費者自付運費」</td>
+<td><code>SalesOrderController.ReturnSalesOrderFee</code> → <code>SalesOrderManager.ReturnSalesOrderFee</code> → <code>csp_ReturnSalesOrderFee</code>，寫入 <code>ERPDB.dbo.RefundRequest</code></td>
+</tr>
+<tr>
+<td>請款排程處理符合條件的全部取消訂單</td>
+<td>SQL Agent Job <code>Batch_ERPDB_GeneratePaymentRequest</code> → <code>csp_BatchGeneratePaymentRequest</code> → <code>csp_GenerateCreditCardRefundRequestSalesOrderFee</code>，寫入 <code>ERPDB.dbo.RefundRequest</code></td>
+</tr>
+</tbody></table></div>
+</section></div></div></div><div class="tab-item-content" id="退費計算-5"><div class="srf">
+<div class="srf-container"><section id="srf-5">
+<div class="srf-section-head"><div class="srf-chip">05</div><h2>退貨資格</h2></div>
+<div class="srf-diagram " role="img" aria-label="送出退貨申請時先檢查選取商品，再檢查部分退貨條件">
+<div class="mermaid-wrap"><pre class="mermaid-src" hidden>
+  flowchart LR
+  START[&quot;CreateRequest&quot;] --&gt; SELECT{&quot;選取商品檢查&quot;}
+  SELECT --&gt;|通過| PART{&quot;部分退貨檢查&quot;}
+  SELECT -.-&gt;|失敗| STOP[&quot;拒絕申請&quot;]
+  PART -.-&gt;|失敗| STOP
+  PART --&gt;|通過| NEXT[&quot;繼續其他驗證&quot;]
+  </pre></div>
+</div>
+<h3 id="送出退貨申請時如何檢查商品與部分退貨資格">送出退貨申請時如何檢查商品與部分退貨資格</h3>
+<p>金額查清楚，我勾了一件、填完原因，按下送出。<code>ReturnGoodsRequestV2Controller.CreateRequest</code> 把申請交給 <code>ReturnGoodsRequestService.CreateReturnGoodsRequest</code>。選取的 TS、退貨原因與商品資格像迎賓小組，申請才進門就先被逐一核對；接著還要檢查能否部分退貨。碰到未攤提活動，驗證還會攤開我選的商品組合；少勾同組必須一起退的商品，申請就停在這一關。</p>
+<div class="srf-table-scroll"><table>
+<thead>
+<tr>
+<th>順序</th>
+<th>條件</th>
+<th>結果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><code>IsPartialReturnBlockedByGiftCard()</code> 為 true</td>
+<td>「先停，這張是受限制的禮物卡。」驗證把申請擋在第一關，拋出「禮物卡不允許部分退貨」。</td>
+</tr>
+<tr>
+<td>2</td>
+<td>商店 <code>IsPartialReturnGoodsEnabled</code> 為 true</td>
+<td>商店把開關亮給驗證看，部分退貨這一關放行。</td>
+</tr>
+<tr>
+<td>3</td>
+<td>沒有活動，也沒有加價購</td>
+<td>活動和加價購兩項都沒有，這項檢查通過。</td>
+</tr>
+<tr>
+<td>4</td>
+<td>所有 TS 的 <code>HasPartialReturn</code> 都為 true</td>
+<td>驗證把 TS 一張張點過，每一張都允許部分退貨，這項通過。</td>
+</tr>
+<tr>
+<td>5</td>
+<td>沒有選到「不可部分退但可退貨」的 TS</td>
+<td>沒有選到受部分退貨限制的商品，這項檢查通過。</td>
+</tr>
+<tr>
+<td>6</td>
+<td>選到上述 TS，卻漏選同組其他必須一起退的 TS</td>
+<td>驗證點名同組必須一起退的 TS，發現清單上少了一筆，就拋出「不允許部分退貨」。必須同退的商品到齊時，這項檢查通過。</td>
+</tr>
+</tbody></table></div>
+<p>「我過了吧？」<code>ValidatePartialReturn</code> 把這關放過去，後頭的組合商品、加價購還在等著檢查。剛才商店的開關是 <code>ArrangeShopPartialSetting</code> 拿來的，現在輪到申請繼續往下走。</p>
+</section></div></div></div><div class="tab-item-content" id="退費計算-6"><div class="srf">
+<div class="srf-container"><section id="srf-6">
+<div class="srf-section-head"><div class="srf-chip">06</div><h2>資料關係</h2></div>
+<div class="srf-diagram " role="img" aria-label="WebStoreDB 的申請與流程欄位匯入 ERPDB；ERP 以申請建立退貨明細，退款單按 TS Code 查詢">
+<div class="mermaid-wrap"><pre class="mermaid-src" hidden>
+  flowchart TD
+  subgraph WEB[&quot;WebStore DB&quot;]
+    TS[&quot;TradesOrderSlave：商品子單&quot;] --&gt;|TS Id| WFLOW[&quot;OrderSlaveFlow：前台狀態與異動&quot;]
+    WFLOW --&gt;|ReturnGoodsRequestId| WREQ[&quot;ReturnGoodsRequest：前台申請&quot;]
+  end
+  subgraph ERP[&quot;ERP DB&quot;]
+    EFLOW[&quot;OrderSlaveFlow：ERP 流程欄位&quot;]
+    EREQ[&quot;ReturnGoodsRequest：匯入後的申請&quot;] --&gt;|ReturnGoodsOrderBatchInsert| RGO[&quot;ReturnGoodsOrderSlave：退貨明細&quot;]
+    REF[&quot;RefundRequest：退款單&quot;]
+  end
+  WFLOW --&gt;|匯入時更新| EFLOW
+  WREQ --&gt;|SQL Agent 匯入，沿用申請 Id| EREQ
+  EFLOW -.-&gt;|ReturnGoodsOrderSlaveId| RGO
+  REF -.-&gt;|TS Code、SourceDef| TS
+  </pre></div>
+</div>
+<h3 id="退貨申請如何連到-erp-退貨明細與退款單">退貨申請如何連到 ERP 退貨明細與退款單</h3>
+<p>退貨申請的 Id 從 WebStoreDB 一路帶到 ERPDB，兩邊的 <code>ReturnGoodsRequest</code> 都認同一串。等我問「那退款單呢？」會員訂單明細轉手拿 TS Code 去 <code>ERPDB.dbo.RefundRequest</code> 找。兩個號碼到這裡各有各的工作。</p>
+<div class="srf-table-scroll"><table>
+<thead>
+<tr>
+<th>資料</th>
+<th>主要用途</th>
+<th>連接欄位</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>WebStoreDB.dbo.TradesOrderSlave</code></td>
+<td>退貨頁先從這張商品子單翻出原始資料。</td>
+<td>TS Id、TS Code</td>
+</tr>
+<tr>
+<td><code>WebStoreDB.dbo.OrderSlaveFlow</code></td>
+<td>商品後來取消、退貨，件數或金額動過幾次，退貨頁到這裡翻異動和關聯 Id。</td>
+<td><code>OrderSlaveFlow_TradesOrderSlaveId</code>、<code>OrderSlaveFlow_ReturnGoodsRequestId</code>、<code>OrderSlaveFlow_ReturnGoodsOrderSlaveId</code></td>
+</tr>
+<tr>
+<td><code>WebStoreDB.dbo.ReturnGoodsRequest</code></td>
+<td>會員送出後，前台把退貨申請和它的 Id 放在這裡。</td>
+<td><code>ReturnGoodsRequest_Id</code>、<code>ReturnGoodsRequest_TradesOrderSlaveId</code></td>
+</tr>
+<tr>
+<td><code>ERPDB.dbo.OrderSlaveFlow</code></td>
+<td>ERP 往自己的流程表看狀態，也從這裡追到退貨明細。</td>
+<td><code>OrderSlaveFlow_ReturnGoodsRequestId</code>、<code>OrderSlaveFlow_ReturnGoodsOrderSlaveId</code></td>
+</tr>
+<tr>
+<td><code>ERPDB.dbo.ReturnGoodsRequest</code></td>
+<td>跨庫匯入後，NMQV2 拿著相同的申請 Id 來這裡接單。</td>
+<td><code>ReturnGoodsRequest_Id</code></td>
+</tr>
+<tr>
+<td><code>ERPDB.dbo.ReturnGoodsOrderSlave</code></td>
+<td>ERP 把建好的退貨明細放在這張表。</td>
+<td>由 <code>OrderSlaveFlow_ReturnGoodsOrderSlaveId</code> 指向</td>
+</tr>
+<tr>
+<td><code>ERPDB.dbo.RefundRequest</code></td>
+<td>會員訂單明細拿 TS Code 來翻退款來源、狀態與金額。</td>
+<td><code>RefundRequest_TradesOrderSlaveCode</code>、<code>RefundRequest_SourceDef</code></td>
+</tr>
+</tbody></table></div>
+<p>前台 Repository 的 <code>CreateReturnGoodsRequest</code> 把新申請 Id 寫進 <code>OrderSlaveFlow_ReturnGoodsRequestId</code>，再將申請設為 <code>WaitingToTrans</code>。「這串號碼何德何能，要陪申請走兩個資料庫？」我問。到了跨庫匯入，SQL Agent 用的還是同一串 Id，ERP 才能接上前台那張申請。</p>
+</section></div></div></div><div class="tab-item-content" id="退費計算-7"><div class="srf">
+<div class="srf-container"><section id="srf-7">
+<div class="srf-section-head"><div class="srf-chip">07</div><h2>跨庫處理</h2></div>
+<div class="srf-diagram desktop-only" role="img" aria-label="WebStore 待轉單申請經 SQL Agent Job 匯入 ERP，建立 NMQV2 Task 交 Worker 處理">
+<div class="mermaid-wrap"><pre class="mermaid-src" hidden>
+  sequenceDiagram
+  participant W as WebStoreDB
+  participant J as SQL Agent Job
+  participant I as ERP 匯入 SP
+  participant E as ERPDB
+  participant Q as NMQV2DB.Task
+  participant P as NMQV2 Process
+  W-&gt;&gt;W: CreateRequest INSERT dbo.ReturnGoodsRequest &#x2F; WaitingToTrans
+  J-&gt;&gt;I: csp_ImportWebStoreDBRequestDataToERPDB
+  I-&gt;&gt;W: 讀取 WaitingToTrans 的 dbo.ReturnGoodsRequest
+  W--&gt;&gt;I: 退貨申請資料
+  I-&gt;&gt;E: INSERT dbo.ReturnGoodsRequest，沿用 Id
+  J-&gt;&gt;E: 掃描 WaitingToTrans 的退貨申請
+  E--&gt;&gt;J: ReturnGoodsRequest_Id
+  loop 每筆申請
+    J-&gt;&gt;E: 更新為 WaitingToProcess
+    J-&gt;&gt;Q: INSERT Task，Job&#x3D;ReturnGoodsOrderBatchInsert，Data&#x3D;Id
+  end
+  P-&gt;&gt;Q: 領取 ReturnGoodsOrderBatchInsert Task
+  Q--&gt;&gt;P: Task_Data &#x3D; ReturnGoodsRequest_Id
+  P-&gt;&gt;E: BatchInsertReturnGoodsOrder(Id)，建立退貨明細
+  P-&gt;&gt;E: 更新申請狀態 Finish，呼叫狀態同步 SP
+  E-&gt;&gt;W: 回寫 ReturnGoodsRequest 狀態
+  </pre></div>
+</div>
+<div class="srf-diagram mobile-only" role="img" aria-label="手機版依序顯示 WebStore、Job、ERP、NMQV2 Worker 與狀態同步">
+<div class="mermaid-wrap"><pre class="mermaid-src" hidden>
+  flowchart TD
+  W[&quot;WebStoreDB.dbo.&lt;br&#x2F;&gt;ReturnGoodsRequest&quot;] --&gt; J[&quot;SQL Agent：匯入申請&quot;]
+  J --&gt; E[&quot;ERPDB.dbo.&lt;br&#x2F;&gt;ReturnGoodsRequest&quot;]
+  E --&gt; T[&quot;NMQV2 Task：ReturnGoodsOrderBatchInsert&quot;]
+  T --&gt; P[&quot;NMQV2 Process：依申請 Id 建立退貨明細&quot;]
+  P --&gt; S[&quot;申請狀態同步回 WebStoreDB&quot;]
+  </pre></div>
+</div>
+<h3 id="退貨申請如何跨庫並交給-nmqv2-處理">退貨申請如何跨庫並交給 NMQV2 處理</h3>
+<ol>
+<li><strong>前台建立申請。</strong> 「這張送出了。」<code>ReturnGoodsRequestV2Controller.CreateRequest</code> 呼叫 Service，Repository 把申請寫進 <code>WebStoreDB.dbo.ReturnGoodsRequest</code>，留下 <code>WaitingToTrans</code> 和等著轉單的申請 Id。</li>
+<li><strong>跨庫匯入。</strong> SQL Agent Job <code>NMQV2_ImportWebStoreDBRequestDataToERPDB</code> 呼叫 <code>csp_ImportWebStoreDBRequestDataToERPDB</code>，把申請搬到 <code>ERPDB.dbo.ReturnGoodsRequest</code>。「號碼也要換嗎？」我問。它翻給我看，<code>ReturnGoodsRequest_Id</code> 還是前台那串。</li>
+<li><strong>建立 NMQV2 Task。</strong> 同一支 Job 將 ERPDB 申請改為 <code>WaitingToProcess</code>，在 <code>NMQV2DB.dbo.Task</code> 建立 <code>ReturnGoodsOrderBatchInsert</code>。「單子都進 ERP 了，還要把號碼交給誰？」我看 Worker 取出 <code>Task_Data</code>：裡頭就是那串申請 Id，接下來由它據此處理退貨。</li>
+<li><strong>ERP 處理與回寫。</strong> <code>ReturnGoodsOrderBatchInsertProcess.DoJob</code> 拿申請 Id 呼叫 <code>BatchInsertReturnGoodsOrder(id)</code>，建立退貨單與明細。ERPDB 將申請狀態改成 <code>Finish</code>，<code>csp_SyncERPDBReturnGoodsRequestStatusToWebStoreDB</code> 再把狀態送回 WebStoreDB。「我送出的那張申請呢？」我從前台追到 ERP 又追回前台，看到處理結果終於回來，差點淚崩。</li>
+</ol>
+</section></div></div></div></div><div class="tab-to-top"><button type="button" aria-label="scroll to top"><i class="fas fa-arrow-up"></i></button></div></div>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>Author: </span><span class="post-copyright-info"><a href="https://allenlin000.github.io.git">Allen</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>Link: </span><span class="post-copyright-info"><a href="https://allenlin000.github.io.git/2026/08/13/Payment-System-Refund-WebStores/">https://allenlin000.github.io.git/2026/08/13/Payment-System-Refund-WebStores/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>Copyright Notice: </span><span class="post-copyright-info">All articles in this blog are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless stating additionally.</span></div></div><div class="tag_share"><div class="post-meta__tag-list"></div><div class="post_share"><div class="social-share" data-image="https://raw.githubusercontent.com/CHI-KEKE/Payment/refs/heads/master/pics/Refund/webstore-refund-landing.png" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><div class="prev-post pull-left"><a href="/2026/08/04/Payment-Stripe-Refund/" title="Refund"><img class="cover" src="https://raw.githubusercontent.com/CHI-KEKE/Payment/refs/heads/master/pics/stripe/refund-landing.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="pagination-info"><div class="label">Previous</div><div class="prev_info">Refund</div></div></a></div><div class="next-post pull-right"><a href="/2026/08/14/DB-MySQL-2/" title="MySQL-2"><img class="cover" src="https://raw.githubusercontent.com/CHI-KEKE/pics/refs/heads/main/DB/MySQL/mysql-trap3-landing.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="pagination-info"><div class="label">Next</div><div class="next_info">MySQL-2</div></div></a></div></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="https://i.imgur.com/q4xr50n.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">Allen</div><div class="author-info__description"></div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">280</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">54</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">41</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/CHI-KEKE"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="https://github.com/CHI-KEKE" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:chilly37647@gmail.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">世界上總會有一些溫暖的小角落</div></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Post</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2027/03/16/DeepType-AI-Thinking-Hallucination/" title="Hallucination"><img src="https://raw.githubusercontent.com/CHI-KEKE/pics/refs/heads/main/AI/landing.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Hallucination"/></a><div class="content"><a class="title" href="/2027/03/16/DeepType-AI-Thinking-Hallucination/" title="Hallucination">Hallucination</a><time datetime="2027-03-16T03:10:11.000Z" title="Created 2027-03-16 11:10:11">2027-03-16</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/07/Language-live-buy-web-api-pure/" title="LiveBuy 直播後台的多語系怎麼設計？"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/language/landing.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="LiveBuy 直播後台的多語系怎麼設計？"/></a><div class="content"><a class="title" href="/2026/12/07/Language-live-buy-web-api-pure/" title="LiveBuy 直播後台的多語系怎麼設計？">LiveBuy 直播後台的多語系怎麼設計？</a><time datetime="2026-12-07T06:30:00.000Z" title="Created 2026-12-07 14:30:00">2026-12-07</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/07/Language-live-buy-web-api/" title="LiveBuy 直播後台的多語系怎麼設計？"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/language/landing.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="LiveBuy 直播後台的多語系怎麼設計？"/></a><div class="content"><a class="title" href="/2026/12/07/Language-live-buy-web-api/" title="LiveBuy 直播後台的多語系怎麼設計？">LiveBuy 直播後台的多語系怎麼設計？</a><time datetime="2026-12-07T06:30:00.000Z" title="Created 2026-12-07 14:30:00">2026-12-07</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/27/PromotionReward-%E7%AD%89%E7%B4%9A%E8%A8%88%E7%AE%97%E4%BA%8B%E4%BB%B6/" title="等級計算事件"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/promotion/promotionreward.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="等級計算事件"/></a><div class="content"><a class="title" href="/2026/11/27/PromotionReward-%E7%AD%89%E7%B4%9A%E8%A8%88%E7%AE%97%E4%BA%8B%E4%BB%B6/" title="等級計算事件">等級計算事件</a><time datetime="2026-11-27T09:09:00.000Z" title="Created 2026-11-27 17:09:00">2026-11-27</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/15/PromotionReward-%E6%AD%A3%E5%BC%8F%E7%B5%A6%E5%88%B8%E5%9B%9E%E9%A5%8B%E8%A8%AD%E8%A8%88/" title="正式給券回饋設計"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/promotion/promotionreward.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="正式給券回饋設計"/></a><div class="content"><a class="title" href="/2026/11/15/PromotionReward-%E6%AD%A3%E5%BC%8F%E7%B5%A6%E5%88%B8%E5%9B%9E%E9%A5%8B%E8%A8%AD%E8%A8%88/" title="正式給券回饋設計">正式給券回饋設計</a><time datetime="2026-11-15T06:55:00.000Z" title="Created 2026-11-15 14:55:00">2026-11-15</time></div></div></div></div></div></div></main><footer id="footer" style="background-image: url('https://i.imgur.com/yZlXwed.png')"><div id="footer-wrap"><div class="copyright">&copy;2024 - 2026 By Allen</div><div class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div><div class="footer_custom_text">What you'll find out there is boundless freedom !</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="Read Mode"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="Toggle Between Light And Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Setting"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="Back To Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=4.13.0"></script><script src="/js/main.js?v=4.13.0"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"><script>(() => {
+  const $mermaid = document.querySelectorAll('#article-container .mermaid-wrap, #article-container pre.mermaid')
+  if ($mermaid.length === 0) return
+  const mermaidItems = Array.from($mermaid).map((item, index) => ({
+    item,
+    index,
+    isMermaidWrap: item.classList.contains('mermaid-wrap'),
+    source: (item.classList.contains('mermaid-wrap') ? item.firstElementChild : item).textContent
+  }))
+  const runMermaid = () => {
+    window.loadMermaid = true
+    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default'
+
+    mermaidItems.forEach(({ item, index, isMermaidWrap, source }) => {
+      if (!isMermaidWrap) item.textContent = source
+      const previousSvg = item.nextElementSibling
+      if (previousSvg && previousSvg.tagName.toLowerCase() === 'svg') previousSvg.remove()
+      const mermaidThemeConfig = '%%{init:{ \'theme\':\'' + theme + '\'}}%%\n'
+      const mermaidID = 'mermaid-' + index
+      const mermaidDefinition = mermaidThemeConfig + source
+
+      const renderFn = mermaid.render(mermaidID, mermaidDefinition)
+
+      const insertSvg = (svg) => {
+        const template = document.createElement('template')
+        template.innerHTML = svg
+        template.content.querySelectorAll('marker[id]').forEach(marker => {
+          const oldId = marker.id
+          const newId = mermaidID + '-' + oldId
+          marker.id = newId
+          template.content.querySelectorAll('[marker-start], [marker-mid], [marker-end]').forEach(element => {
+            ;['marker-start', 'marker-mid', 'marker-end'].forEach(attribute => {
+              if (element.getAttribute(attribute) === 'url(#' + oldId + ')') {
+                element.setAttribute(attribute, 'url(#' + newId + ')')
+              }
+            })
+          })
+        })
+        item.insertAdjacentHTML('afterend', template.innerHTML)
+        if (!isMermaidWrap) item.style.display = 'none'
+      }
+
+      const renderV10 = () => {
+        renderFn.then(({ svg }) => insertSvg(svg))
+      }
+
+      const renderV9 = svg => insertSvg(svg)
+
+      typeof renderFn === 'string' ? renderV9(renderFn) : renderV10()
+    })
+  }
+
+  const loadMermaid = () => {
+    window.loadMermaid ? runMermaid() : getScript('https://cdn.jsdelivr.net/npm/mermaid@10.8.0/dist/mermaid.min.js').then(runMermaid)
+  }
+
+  btf.addGlobalFn('themeChange', runMermaid, 'mermaid')
+
+  window.pjax ? loadMermaid() : document.addEventListener('DOMContentLoaded', loadMermaid)
+})()</script></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
