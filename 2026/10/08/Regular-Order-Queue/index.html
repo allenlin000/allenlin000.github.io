@@ -1,13 +1,13 @@
-<!DOCTYPE html><html lang="zh" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>定期購通知 Queue 設計 | 平屋慢生活</title><meta name="author" content="Allen"><meta name="copyright" content="Allen"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="ffffff"><meta name="description" content="需求把「通知」記錄下來雙層 Queue不同通知要拆成不同 Job重複發送問題 .rqa{font-family:-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,&quot;Noto Sans TC&quot;,sans-serif;color:#1a1a2e;background:#f0f2f5;padding:22px;border-radius:12px;font-size">
+<!DOCTYPE html><html lang="zh" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>定期購通知 Queue 設計 | 平屋慢生活</title><meta name="author" content="Allen"><meta name="copyright" content="Allen"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="ffffff"><meta name="description" content="全貌與對象建立與防重首送與重試重複與併發改善設計 .rqa{font-family:-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,&quot;Noto Sans TC&quot;,sans-serif;color:#1a1a2e;background:#f0f2f5;padding:24px;border-radius:12px;font-size:16px;line-hei">
 <meta property="og:type" content="article">
 <meta property="og:title" content="定期購通知 Queue 設計">
 <meta property="og:url" content="https://allenlin000.github.io.git/2026/10/08/Regular-Order-Queue/">
 <meta property="og:site_name" content="平屋慢生活">
-<meta property="og:description" content="需求把「通知」記錄下來雙層 Queue不同通知要拆成不同 Job重複發送問題 .rqa{font-family:-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,&quot;Noto Sans TC&quot;,sans-serif;color:#1a1a2e;background:#f0f2f5;padding:22px;border-radius:12px;font-size">
+<meta property="og:description" content="全貌與對象建立與防重首送與重試重複與併發改善設計 .rqa{font-family:-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,&quot;Noto Sans TC&quot;,sans-serif;color:#1a1a2e;background:#f0f2f5;padding:24px;border-radius:12px;font-size:16px;line-hei">
 <meta property="og:locale">
 <meta property="og:image" content="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/style/regular-purchase.png">
 <meta property="article:published_time" content="2026-10-08T03:42:00.000Z">
-<meta property="article:modified_time" content="2026-10-13T05:35:33.200Z">
+<meta property="article:modified_time" content="2026-12-30T07:34:16.522Z">
 <meta property="article:author" content="Allen">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/style/regular-purchase.png"><link rel="shortcut icon" href="/img/kiwibird.png"><link rel="canonical" href="https://allenlin000.github.io.git/2026/10/08/Regular-Order-Queue/"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=4.13.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
@@ -55,7 +55,7 @@
   isHome: false,
   isHighlightShrink: false,
   isToc: true,
-  postUpdate: '2026-10-13 13:35:33'
+  postUpdate: '2026-12-30 15:34:16'
 }</script><script>(win=>{
       win.saveToLocal = {
         set: (key, value, ttl) => {
@@ -152,568 +152,187 @@
         }
       }
       detectApple()
-    })(window)</script><meta name="generator" content="Hexo 7.2.0"></head><body><div id="web_bg"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="https://i.imgur.com/q4xr50n.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">279</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">54</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">41</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> Music</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> Movie</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url('https://pub-d7e550ef212547d888a6e01348459946.r2.dev/style/regular-purchase.png')"><nav id="nav"><span id="blog-info"><a href="/" title="平屋慢生活"><span class="site-name">平屋慢生活</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> Music</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> Movie</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">定期購通知 Queue 設計</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2026-10-08T03:42:00.000Z" title="Created 2026-10-08 11:42:00">2026-10-08</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-10-13T05:35:33.200Z" title="Updated 2026-10-13 13:35:33">2026-10-13</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Regular-Order/">Regular-Order</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="定期購通知 Queue 設計"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><div class="tabs" id="time"><ul class="nav-tabs"><button type="button" class="tab  active" data-href="time-1">需求</button><button type="button" class="tab " data-href="time-2">把「通知」記錄下來</button><button type="button" class="tab " data-href="time-3">雙層 Queue</button><button type="button" class="tab " data-href="time-4">不同通知要拆成不同 Job</button><button type="button" class="tab " data-href="time-5">重複發送問題</button></ul><div class="tab-contents"><div class="tab-item-content active" id="time-1"><style>
-.rqa{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC",sans-serif;color:#1a1a2e;background:#f0f2f5;padding:22px;border-radius:12px;font-size:16px;line-height:1.8;overflow:hidden}
+    })(window)</script><meta name="generator" content="Hexo 7.2.0"></head><body><div id="web_bg"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="https://i.imgur.com/q4xr50n.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">279</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">54</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">41</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> Music</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> Movie</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url('https://pub-d7e550ef212547d888a6e01348459946.r2.dev/style/regular-purchase.png')"><nav id="nav"><span id="blog-info"><a href="/" title="平屋慢生活"><span class="site-name">平屋慢生活</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> Music</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> Movie</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">定期購通知 Queue 設計</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2026-10-08T03:42:00.000Z" title="Created 2026-10-08 11:42:00">2026-10-08</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-12-30T07:34:16.522Z" title="Updated 2026-12-30 15:34:16">2026-12-30</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Regular-Order/">Regular-Order</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="定期購通知 Queue 設計"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><div class="tabs" id="regular-notify-queue"><ul class="nav-tabs"><button type="button" class="tab  active" data-href="regular-notify-queue-1">全貌與對象</button><button type="button" class="tab " data-href="regular-notify-queue-2">建立與防重</button><button type="button" class="tab " data-href="regular-notify-queue-3">首送與重試</button><button type="button" class="tab " data-href="regular-notify-queue-4">重複與併發</button><button type="button" class="tab " data-href="regular-notify-queue-5">改善設計</button></ul><div class="tab-contents"><div class="tab-item-content active" id="regular-notify-queue-1"><style>
+.rqa{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC",sans-serif;color:#1a1a2e;background:#f0f2f5;padding:24px;border-radius:12px;font-size:16px;line-height:1.8;overflow:hidden}
 .rqa *{box-sizing:border-box}
-#article-container .rqa p{color:#4a5568;margin:10px 0;line-height:1.85}
-#article-container .rqa h2{font-size:22px;color:#1a1a2e;margin:34px 0 16px;padding:0 0 9px;border-bottom:2px solid #e2e8f0}
-#article-container .rqa h2:before,#article-container .rqa h3:before{display:none}
-#article-container .rqa h3{font-size:17px;color:#44475a;margin:24px 0 12px;padding:0}
-#article-container .rqa code{font-family:"Fira Code",Consolas,monospace;background:#f1f3f5;color:#d63384;padding:1px 5px;border-radius:3px;font-size:.88em;overflow-wrap:anywhere}
-.rqa-hero{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);color:#fff;border-radius:12px;padding:32px 36px;margin-bottom:24px;position:relative;overflow:hidden}
-.rqa-hero:after{content:"";position:absolute;width:180px;height:180px;border:1px solid rgba(189,147,249,.28);border-radius:50%;right:-70px;top:-80px}
-.rqa-hero .rqa-eyebrow{font-size:12px;letter-spacing:1.2px;color:#bd93f9;font-weight:700;margin-bottom:9px}
-#article-container .rqa .rqa-hero h1{color:#fff;font-size:27px;line-height:1.45;margin:0 0 10px}
-#article-container .rqa .rqa-hero p{color:#cdd6f4;margin:0;max-width:720px}
-.rqa-purpose{background:transparent;border-left:3px solid #bd93f9;padding:7px 0 7px 16px;margin:18px 0 28px;font-weight:700;color:#1a1a2e}
-.rqa-section-head{display:flex;align-items:center;gap:11px;margin:34px 0 16px}
-.rqa-section-chip{width:34px;height:34px;border-radius:8px;background:#f3f0ff;color:#7048e8;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex:none}
-.rqa-section-title{font-size:20px;font-weight:800;color:#1a1a2e}
-.rqa-card{background:#fff;border-radius:10px;padding:20px 22px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.08);border-left:4px solid #868e96}
-.rqa-card.blue{border-left-color:#4dabf7}.rqa-card.green{border-left-color:#51cf66}.rqa-card.orange{border-left-color:#ff922b}.rqa-card.purple{border-left-color:#bd93f9}.rqa-card.red{border-left-color:#ff5555}.rqa-card.teal{border-left-color:#20c997}
-.rqa-card-title{font-size:17px;font-weight:800;color:#1a1a2e;margin-bottom:6px}
-.rqa-card-sub{font-size:14px;color:#6272a4}
-.rqa-grid-2,.rqa-grid-3{display:grid;gap:14px;margin:16px 0}
-.rqa-grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.rqa-grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.rqa-map{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.08)}
-.rqa-map-head,.rqa-map-row{display:grid;grid-template-columns:minmax(0,1fr) 56px minmax(0,1.2fr);gap:12px;align-items:center}
-.rqa-map-head{font-size:13px;color:#6272a4;padding:12px 18px;background:#f1f3f5;font-weight:700}
-.rqa-map-row{padding:18px;border-top:1px solid #e2e8f0}
-.rqa-map-event{border-left:4px solid var(--map-color);padding-left:12px;font-weight:800;color:#1a1a2e}
-.rqa-map-arrow{text-align:center;color:#adb5bd;font-size:22px}
-.rqa-map-purpose{font-weight:700;color:#1a1a2e}
-.rqa-map-desc{font-size:14px;color:#6272a4;margin-top:2px}
-.rqa-table-scroll{overflow-x:auto;margin:16px 0 24px}
-#article-container .rqa table.rqa-table{width:auto;max-width:100%;border-collapse:collapse;background:#fff;font-size:14px;margin:0;box-shadow:0 1px 4px rgba(0,0,0,.06)}
-#article-container .rqa table.rqa-table.full{width:100%;min-width:620px}
-#article-container .rqa table.rqa-table th{background:#f1f3f5;color:#495057;text-align:left;padding:11px 14px;border:0;border-bottom:2px solid #dee2e6;font-weight:700}
-#article-container .rqa table.rqa-table td{background:#fff;color:#4a5568;padding:12px 14px;border:0;border-bottom:1px solid #f1f3f5;vertical-align:top;line-height:1.75}
-#article-container .rqa table.rqa-table tr:last-child td{border-bottom:0}
-.rqa-timeline{margin:20px 0 8px}
-.rqa-tl-row{display:grid;grid-template-columns:78px 18px minmax(0,1fr);min-height:92px}
-.rqa-tl-time{text-align:right;padding:8px 12px 0 0;color:#868e96;font-size:12px;font-weight:700}
-.rqa-tl-axis{position:relative}
-.rqa-tl-axis:before{content:"";position:absolute;left:8px;top:15px;bottom:-8px;width:2px;background:#e2e8f0}
-.rqa-tl-row:last-child .rqa-tl-axis:before{display:none}
-.rqa-tl-dot{position:absolute;left:2px;top:11px;width:14px;height:14px;border-radius:50%;background:var(--tl-color);border:3px solid #fff;box-shadow:0 0 0 1px var(--tl-color)}
-.rqa-tl-card{background:transparent;border:0;border-bottom:1px solid #dce3ed;padding:9px 4px 18px 14px;margin:0 0 10px 10px}
-.rqa-tl-title{font-weight:800;color:#1a1a2e}
-.rqa-badge{display:inline-block;font-size:12px;font-weight:700;border-radius:4px;padding:2px 8px;margin-top:7px}
-.rqa-badge.blue{background:#e7f5ff;color:#1971c2}.rqa-badge.green{background:#ebfbee;color:#2f9e44}.rqa-badge.orange{background:#fff4e6;color:#d9480f}.rqa-badge.purple{background:#f3f0ff;color:#7048e8}.rqa-badge.red{background:#fff5f5;color:#c92a2a}.rqa-badge.gray{background:#f1f3f5;color:#495057}.rqa-badge.teal{background:#e6fcf5;color:#0f9177}
-.rqa-concept{background:#fff;border-top:4px solid var(--concept-color);border-radius:10px;padding:18px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
-.rqa-concept-label{font-size:14px;color:#6272a4;margin-bottom:5px}
-.rqa-concept-title{font-size:17px;font-weight:800;color:#1a1a2e}
-.rqa-steps{list-style:none;padding:0;margin:18px 0;counter-reset:rqa-step}
-.rqa-steps li{position:relative;padding:7px 0 24px 48px;color:#4a5568}
-.rqa-steps li:before{counter-increment:rqa-step;content:counter(rqa-step);position:absolute;left:0;top:5px;width:30px;height:30px;background:#4dabf7;color:#fff;font-size:12px;font-weight:800;border-radius:50%;display:flex;align-items:center;justify-content:center}
-.rqa-steps li:after{content:"";position:absolute;left:14px;top:36px;bottom:0;width:2px;background:#e2e8f0}
-.rqa-steps li:last-child:after{display:none}
-.rqa-step-title{font-weight:800;color:#1a1a2e;margin-bottom:2px}
-.rqa-step-desc{font-size:14px;color:#6272a4}
-.rqa-note{display:flex;gap:12px;background:#fff9db;border:1px solid #ffd43b;border-radius:8px;padding:14px 16px;margin:16px 0;color:#664d03}
-.rqa-note.info{background:#e7f5ff;border-color:#a5d8ff;color:#1971c2}
-.rqa-note.danger{background:#fff5f5;border-color:#ffa8a8;color:#c92a2a}
-.rqa-note.ok{background:#ebfbee;border-color:#b2f2bb;color:#2f9e44}
-.rqa-note-icon{font-size:20px;flex:none}
-.rqa-note-body{min-width:0}
-#article-container .rqa .rqa-note-body p{color:inherit;margin:0}
-.rqa-flow{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:22px 0}
-.rqa-flow-process{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1fr)}
-.rqa-flow-process .rqa-flow-node{min-width:0}
-.rqa-flow-node{background:#fff;border:2px solid var(--node-color,#4dabf7);border-radius:8px;padding:11px 15px;min-width:135px;text-align:center;color:var(--node-ink,#1971c2);font-weight:800}
-.rqa-flow-node small{display:block;font-size:12px;color:#6272a4;font-weight:500;margin-top:4px}
-.rqa-flow-arrow{color:#adb5bd;font-size:22px;font-weight:700}
-.rqa-arch{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:20px;margin:18px 0}
-.rqa-arch-layer{border:2px solid var(--layer-color);background:var(--layer-bg);border-radius:10px;padding:15px;text-align:center}
-.rqa-arch-title{font-weight:800;color:var(--layer-ink);font-size:17px}
-.rqa-arch-desc{font-size:13px;color:#6272a4;margin-top:4px}
-.rqa-arch-arrow{text-align:center;color:#adb5bd;font-size:22px;line-height:1.2;padding:5px 0}
-.rqa-pill-row{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin-top:10px}
-.rqa-pill{font-size:12px;font-weight:700;padding:4px 9px;border-radius:4px;background:#f3f0ff;color:#7048e8}
-.rqa-branch{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:20px;margin:18px 0}
-.rqa-branch-root{max-width:360px;margin:0 auto;background:#f3f0ff;border:2px solid #bd93f9;color:#7048e8;border-radius:28px;padding:12px 16px;text-align:center;font-weight:800}
-.rqa-branch-stem{width:2px;height:24px;background:#ced4da;margin:0 auto}
-.rqa-branch-line{height:20px;border-top:2px solid #ced4da;border-left:2px solid #ced4da;border-right:2px solid #ced4da;margin:0 12.5%}
-.rqa-branch-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.rqa-branch-node{background:#fff;border:2px solid var(--branch-color);border-radius:9px;padding:13px 10px;text-align:center;color:var(--branch-ink);font-weight:800;min-width:0}
-.rqa-branch-node small{display:block;color:#6272a4;font-weight:500;font-size:12px;margin-top:5px}
-.rqa-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}
-.rqa-compare-col{min-width:0}
-.rqa-compare-head{background:#f1f3f5;border-top:4px solid #868e96;border-radius:10px;padding:15px 17px;font-weight:800;color:#1a1a2e}
-.rqa-compare-head.modern{background:#f3f0ff;border-color:#bd93f9}
-.rqa-compare-node{position:relative;background:#fff;border:1px solid #e2e8f0;border-left:4px solid #adb5bd;border-radius:10px;padding:15px 17px;margin-top:28px;color:#4a5568}
-.rqa-compare-node.modern{border-left-color:#bd93f9}
-.rqa-compare-node:before{content:"↓";position:absolute;top:-28px;left:calc(50% - 7px);color:#adb5bd;font-size:20px}
-.rqa-diagram{overflow-x:auto;background:#fff;border:1px solid #e2e8f0;border-radius:12px;margin:18px 0}
-.rqa-diagram svg{display:block;width:100%;min-width:0;height:auto;font-family:"Segoe UI","Microsoft JhengHei",sans-serif}
-.rqa-caption{font-size:13px;color:#6272a4;margin:8px 0 20px}
-.rqa-summary{background:#1e1e2e;color:#cdd6f4;border-radius:10px;padding:18px 20px;margin:20px 0}
-.rqa-summary-title{color:#fff;font-weight:800;margin-bottom:10px}
-.rqa-summary ul{margin:0;padding-left:21px}
-.rqa-summary li{margin:7px 0}
-.rqa-pipeline{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1.15fr) 34px minmax(0,1fr);align-items:center;border-top:1px solid #cbd5e1;border-bottom:1px solid #cbd5e1;padding:22px 0;margin:20px 0}
-.rqa-pipe-node{min-width:0;text-align:center;padding:12px 8px;border-top:3px solid var(--pipe-color,#4dabf7)}
-.rqa-pipe-kicker{font-size:11px;letter-spacing:.5px;color:#868e96;font-weight:700;text-transform:uppercase}
-.rqa-pipe-title{font-weight:800;color:var(--pipe-ink,#1971c2);margin:3px 0}
-.rqa-pipe-desc{font-size:12px;color:#6272a4;line-height:1.55}
-.rqa-pipe-arrow{text-align:center;color:#94a3b8;font-size:20px}
-.rqa-pipe-arrow small{display:block;font-size:10px;font-weight:700;line-height:1.2}
-.rqa-role-lines{border-top:1px solid #dce3ed;border-bottom:1px solid #dce3ed;margin:18px 0}
-.rqa-role-line{display:grid;grid-template-columns:120px 28px minmax(0,1fr);gap:8px;padding:12px 4px;border-bottom:1px dashed #dce3ed;align-items:center}
-.rqa-role-line:last-child{border-bottom:0}
-.rqa-role-label{font-weight:800;color:#1a1a2e}.rqa-role-arrow{text-align:center;color:#94a3b8}.rqa-role-desc{color:#4a5568}
-.rqa-decision{margin:22px 0;text-align:center}
-.rqa-decision-start{display:inline-block;border-bottom:3px solid #4dabf7;padding:9px 20px;font-weight:800;color:#1971c2}
-.rqa-decision-line{width:2px;height:20px;background:#cbd5e1;margin:0 auto}
-.rqa-decision-question{display:inline-flex;min-height:74px;min-width:220px;align-items:center;justify-content:center;background:#fff7ed;border:2px solid #ff922b;clip-path:polygon(12% 0,88% 0,100% 50%,88% 100%,12% 100%,0 50%);padding:14px 30px;font-weight:800;color:#d9480f}
-.rqa-decision-branches{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;margin-top:28px}
-.rqa-decision-branches:before{content:"";position:absolute;left:25%;right:25%;top:-15px;border-top:2px solid #cbd5e1}
-.rqa-decision-path{position:relative;border-top:3px solid var(--path-color);padding:14px 8px 0;color:#4a5568}
-.rqa-decision-path:before{content:"";position:absolute;left:50%;top:-17px;height:14px;border-left:2px solid #cbd5e1}
-.rqa-decision-answer{position:absolute;left:50%;top:-38px;transform:translateX(-50%);font-size:12px;font-weight:800;color:var(--path-ink)}
-.rqa-decision-title{font-weight:800;color:var(--path-ink);margin-bottom:3px}
-.rqa-status-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #cbd5e1;border-bottom:1px solid #cbd5e1;margin:16px 0 22px}
-.rqa-status-item{padding:13px 14px;border-right:1px dashed #cbd5e1;color:#4a5568}
-.rqa-status-item:last-child{border-right:0}
-.rqa-status-code{font-weight:800;color:var(--status-color);margin-bottom:3px}
-.rqa-job-key{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:16px 0 8px;color:#4a5568}
-.rqa-job-key span{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-bottom:2px solid var(--key-color);font-size:13px;font-weight:700}
-.rqa-job-meta{display:grid;gap:4px;margin-top:8px;text-align:left;font-size:12px;color:#6272a4;font-weight:500}
-.rqa-job-meta span{display:block;border-top:1px dashed #dce3ed;padding-top:4px}
-.rqa-inline-note{border-left:3px solid var(--note-color,#ff922b);padding:6px 0 6px 14px;margin:17px 0;color:#4a5568}
-.rqa-inline-note strong{color:var(--note-ink,#d9480f)}
-.rqa-conclusion{border-top:1px solid #b2f2bb;border-bottom:1px solid #b2f2bb;padding:13px 4px;margin:20px 0;color:#2f9e44;font-weight:700}
-@media(max-width:760px){.rqa{padding:14px 10px}.rqa-hero{padding:25px 20px}.rqa-grid-2,.rqa-grid-3,.rqa-branch-grid,.rqa-compare{grid-template-columns:1fr}.rqa-map-head,.rqa-map-row{grid-template-columns:minmax(0,1fr) 30px minmax(0,1.2fr);gap:5px;padding-left:10px;padding-right:10px}.rqa-branch-line{display:none}.rqa-branch-stem{height:16px}.rqa-tl-row{grid-template-columns:60px 18px minmax(0,1fr)}.rqa-flow,.rqa-flow-process{display:flex;align-items:stretch;flex-direction:column}.rqa-flow-arrow{transform:rotate(90deg);text-align:center}.rqa-pipeline{grid-template-columns:1fr;padding:12px 0}.rqa-pipe-arrow{transform:rotate(90deg);padding:2px}.rqa-pipe-arrow small{display:none}.rqa-role-line{grid-template-columns:96px 20px minmax(0,1fr)}.rqa-decision-branches{gap:18px}.rqa-status-strip{grid-template-columns:1fr}.rqa-status-item{border-right:0;border-bottom:1px dashed #cbd5e1}.rqa-status-item:last-child{border-bottom:0}.rqa-diagram svg{min-width:840px}.rqa-diagram.alt svg{min-width:860px}.rqa-diagram.race svg{min-width:760px}}
+#article-container .rqa h2{font-size:23px;color:#1a1a2e;margin:0 0 18px;padding:0 0 9px;border-bottom:2px solid #bd93f9}
+#article-container .rqa h3{font-size:18px;color:#16213e;margin:30px 0 12px;padding:0}
+#article-container .rqa p{color:#364153;line-height:1.85;margin:14px 0}
+#article-container .rqa code{font-family:Consolas,monospace;background:#e9e8f8;color:#7048e8;padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+#article-container .rqa strong{color:#1a1a2e}
+.rqa-lead{font-size:18px;font-weight:650;color:#16213e;border-left:4px solid #bd93f9;padding:8px 0 8px 14px}
+.rqa-figure{background:#fff;border:1px solid #dce3ed;border-radius:10px;padding:14px;margin:16px 0 22px;overflow-x:auto}
+.rqa-figure .mermaid{min-width:0}
+.rqa-figure .mermaid svg{max-width:100%;height:auto}
+.rqa-caption{font-size:14px;color:#627085;margin:7px 0 20px}
+.rqa-table-wrap{overflow-x:auto;margin:18px 0 24px}
+#article-container .rqa table{width:100%;border-collapse:collapse;background:#fff;font-size:14px;margin:0}
+#article-container .rqa table th{background:#e9e8f8;color:#373357;font-weight:700;text-align:left;padding:11px 13px;border:0;border-bottom:2px solid #c7b9f4}
+#article-container .rqa table td{background:#fff;color:#364153;padding:11px 13px;border:0;border-bottom:1px solid #e7ebf1;vertical-align:top;line-height:1.65}
+#article-container .rqa table tr:last-child td{border-bottom:0}
+.rqa-lanes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+.rqa-lane{background:#fff;border-top:3px solid #4dabf7;border-bottom:1px solid #dce3ed;padding:15px 16px}
+.rqa-lane.shop{border-top-color:#20c997}
+.rqa-lane strong{display:block;margin-bottom:3px}
+.rqa-split{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.rqa-split>div{background:#fff;border-left:3px solid #bd93f9;padding:12px 14px}
+.rqa-split strong{display:block}
+.rqa-note{border-left:4px solid #ff922b;background:#fff9ec;padding:12px 15px;margin:18px 0;color:#4a5568}
+.rqa-note.blue{border-left-color:#4dabf7;background:#eff7ff}
+.rqa-note.red{border-left-color:#ff5555;background:#fff2f2}
+#article-container .rqa ul{margin:12px 0 18px;padding-left:24px}
+#article-container .rqa li{margin:8px 0;color:#364153}
+.rqa-end{border-top:2px solid #bd93f9;margin-top:26px;padding-top:15px;font-weight:650}
+@media(max-width:760px){.rqa{padding:15px 10px}.rqa-lanes,.rqa-split{grid-template-columns:1fr}.rqa-figure{padding:6px}.rqa-figure::before,.rqa-table-wrap::before{content:"左右滑動查看完整內容 →";display:block;color:#627085;font-size:12px;margin:0 0 8px}.rqa-figure svg{width:620px!important;max-width:none!important}.rqa-table-wrap table{min-width:580px}}
 </style>
-
 <div class="rqa">
-<div class="rqa-hero">
-<div class="rqa-eyebrow">REGULAR PURCHASE NOTIFICATION</div>
-<h1>購買會自動發生，重要的事也要主動告知</h1>
-<p>定期購只需設定一次，之後便依週期自動建立訂單。消費者不會每次親自操作，因此需要通知，才能掌握進度與異常。</p>
+<h2>誰收到定期購通知，誰負責把它送出去？</h2>
+<div class="rqa-figure" role="img" aria-label="定期購通知架構：排程與終止事件建立 NMQ Task，Worker 寫入 notify_queue，再分別發送商店庫存與消費者訂單通知；舊資料歸檔至 notify_queue_bak。">
+<div class="mermaid-wrap"><pre class="mermaid-src" hidden>
+  flowchart TD
+  C[&quot;Cron 排程&quot;] --&gt; N[&quot;NMQ Task&quot;]
+  E[&quot;定期購終止事件&quot;] --&gt; N
+  subgraph W[&quot;Regular Purchase V2 Worker&quot;]
+    P[&quot;三支排程 Job&lt;br&#x2F;&gt;建立通知&quot;]
+    R[&quot;共通 Retry Job&lt;br&#x2F;&gt;首送與重試&quot;]
+    U[&quot;終止通知 Job&lt;br&#x2F;&gt;建立並發送&quot;]
+    A[&quot;歸檔 Job&lt;br&#x2F;&gt;搬移舊通知&quot;]
+  end
+  N --&gt; P
+  N --&gt; R
+  N --&gt; U
+  N --&gt; A
+  P --&gt; Q[(&quot;PostgreSQL&lt;br&#x2F;&gt;notify_queue&quot;)]
+  U --&gt; Q
+  Q --&gt; R
+  Q --&gt; A
+  A --&gt; B[(&quot;notify_queue_bak&quot;)]
+  R --&gt; S1[&quot;SCM&lt;br&#x2F;&gt;EstimatedQtyNotify&quot;]
+  R --&gt; S2[&quot;SCM&lt;br&#x2F;&gt;RegularOrder Notify&quot;]
+  U --&gt; S2
+  S1 --&gt; M[&quot;商店&lt;br&#x2F;&gt;庫存預估通知&quot;]
+  S2 --&gt; V[&quot;消費者&lt;br&#x2F;&gt;訂單與終止通知&quot;]
+  </pre></div>
 </div>
-<div class="rqa-purpose">在適當的時間，把正確的定期購資訊，可靠地通知需要知道的人。</div>
-<div class="rqa-section-head">
-<div class="rqa-section-chip">01</div>
-<div class="rqa-section-title">發生什麼事，要讓消費者知道什麼？</div>
+<p class="rqa-lead">定期購往前走，商店先問未來三週要備多少貨，消費者則等建單、付款與終止消息。兩邊都叫通知，收件者和 SCM 入口卻各有一條路。</p>
+<p>週一，<code>RegularOrderStockNotifyJob</code> 把未來三週的預計出貨量整理成商店通知。建單前與失敗通知的 Job 各自到點，也帶著消費者名單走向 <code>notify_queue</code>。庫存 Job 遇到建單 Job：「欸，你怎麼也在這？」對方笑說：「同一張表啊，我放的是訂單通知。」這組迎賓小組排的是不同班：一邊按商店彙整，另一邊按定期購訂單建立通知。</p>
+<div class="rqa-lanes">
+<div class="rqa-lane shop"><strong>商店：備貨消息</strong><code>StockNotify</code> 經 <code>EstimatedQtyNotify</code> 送出未來各週的商品與贈品預計出貨量。</div>
+<div class="rqa-lane"><strong>消費者：訂單消息</strong>建單前、建單／付款失敗與終止通知，經訂單通知 API 送出；其中終止通知由自己的 Job 直接處理。</div>
 </div>
-<div class="rqa-map" role="group" aria-label="三種定期購事件與通知目的對照">
-<div class="rqa-map-head">
-<div>定期購事件</div>
-<div></div>
-<div>通知的目的</div>
+<p><code>notify_queue</code> 收下資料：「內容、對象、狀態，我都看在眼裡。」建立 Job 把手鬆開，<code>RegularNotifyQueueRetryJob</code> 隨即領走第一次發送；失敗時它下輪還會回來。名字叫 Retry，卻先負責首送，這個精神狀態，原來是分工造成的。</p>
+<p>排程通知 Job 說：「通知都交給 Retry 送。」終止通知 Job 立刻接話：「什麼都！？我的 <code>UnsubscribeNotify</code> 自己送。」Regular Purchase API 建立 NMQ Task 後，<code>RegularOrderUnsubscribeNotifyJob</code> 建立或沿用 Queue 列、呼叫 SCM，再把結果寫回同一列。它與排程通知共用資料表，發送入口各有自己的責任。</p>
+<div class="rqa-note blue">本文依本機檢出的 V2 Worker 程式說明現行實作；跨 Pod 鎖、逐筆領取與 SCM 固定識別碼在後文列為設計提案。各市場部署版本須與實際環境核對。</div>
+</div></div><div class="tab-item-content" id="regular-notify-queue-2"><div class="rqa">
+<h2>一筆通知怎麼建立？下一期又怎麼算？</h2>
+<div class="rqa-figure" role="img" aria-label="通知建立與歸檔流程：先查主表去重，新增後首送或重試；成功或達上限的舊列才由 Archive Job 搬到歷史表。">
+<div class="mermaid-wrap"><pre class="mermaid-src" hidden>
+  flowchart TD
+  E[&quot;Job 找到通知對象&quot;] --&gt; K{&quot;notify_queue 主表&lt;br&#x2F;&gt;已有相同識別條件？&quot;}
+  K --&gt;|有| X[&quot;沿用或略過既有列&quot;]
+  K --&gt;|無| I[&quot;新增 status 0 的通知&quot;]
+  I --&gt; R[&quot;共通 Job 首次發送&quot;]
+  R --&gt; F{&quot;成功或嘗試達上限？&quot;}
+  F --&gt;|否| W[&quot;等下一輪排程與重試間隔&quot;]
+  W --&gt; R
+  F --&gt;|是且過日| A[&quot;Archive Job 搬至 notify_queue_bak&quot;]
+  A --&gt; N[&quot;下一輪建列時&lt;br&#x2F;&gt;主表查重範圍已改變&quot;]
+  </pre></div>
 </div>
-<div class="rqa-map-row">
-<div class="rqa-map-event" style="--map-color:#4dabf7">即將建立訂單</div>
-<div class="rqa-map-arrow" aria-hidden="true">→</div>
-<div>
-<div class="rqa-map-purpose">事先準備</div>
-<div class="rqa-map-desc">確認是否需要調整。</div>
+<p>先跟著一筆 <code>StockNotify</code> 走。<code>RegularOrderStockNotifyJob</code> 依商店彙整未來三週的預計出貨量，準備把通知寫入 <code>notify_queue</code>。資料表先問：「這個商店、這種類型，我這裡已有一筆嗎？」有就略過；沒有才新增。Job 若帶同一組條件再跑一趟，主表瞄它一眼：「又來，還在皮？」既有列會擋住這次重複建立。</p>
+<p>建單與失敗通知換成定期購訂單 ID 加通知類型查重；終止通知則連商店 ID 一起比對。同叫「防重」，每種通知拿來認人的欄位不同。把這些條件當成同一把鑰匙，下一期就會被上一期鎖在門外。</p>
+<div class="rqa-table-wrap"><table><thead><tr><th>建立者</th><th>通知類型</th><th>主表查重條件</th><th>送出者</th></tr></thead><tbody>
+<tr><td><code>RegularOrderStockNotifyJob</code></td><td><code>StockNotify</code></td><td>商店 ID ＋類型</td><td rowspan="3"><code>RegularNotifyQueueRetryJob</code> 首送與重試</td></tr>
+<tr><td><code>RegularCreateOrderNotifyJob</code></td><td><code>CreditCardOrderNotify</code>、<code>CashOnDeliveryOrderNotify</code></td><td>定期購訂單 ID ＋類型</td></tr>
+<tr><td><code>RegularOrderFailedNotifyJob</code></td><td><code>CreditCardFailedNotify</code>、<code>CreateFailedNotify</code></td><td>定期購訂單 ID ＋類型</td></tr>
+<tr><td><code>RegularOrderUnsubscribeNotifyJob</code></td><td><code>UnsubscribeNotify</code></td><td>商店 ID ＋訂單 ID ＋類型</td><td>同一支 Job 發送；失敗交由 NMQ 重試</td></tr>
+</tbody></table></div>
+<h3>主表清走舊列後，下一輪查重會看到什麼？</h3>
+<p><code>StockNotify</code> 首次建立後，可能成功，也可能試到上限。隔天輪到 <code>RegularNotifyQueueArchiveJob</code>，它只帶走符合條件的舊通知：「結案的到 <code>notify_queue_bak</code>，<code>UnsubscribeNotify</code> 繼續留在主表。」舊列退場，主表才空出下一期庫存通知的位置。</p>
+<p>週一的庫存通知完成，週二進了歷史表。現主時到了週三，Job 若拿週一的 <code>ExecuteDate</code> 回來補跑，主表只查「商店＋類型」，原列已經搬走，於是可能再建一筆週一通知。<code>ExecuteDate</code> 決定掃描哪一天的資料，卻沒有進入目前的 <code>StockNotify</code> 查重鍵。</p>
+<div class="rqa-note">主表認得商店和類型，卻認不出「週一補跑」和「下一期新通知」。改善設計要替通知記下業務週期，再讓持久資料與唯一約束一起守住它；目前還沒有這把鑰匙。</div>
+</div></div><div class="tab-item-content" id="regular-notify-queue-3"><div class="rqa">
+<h2>誰負責首次發送，失敗後何時再試？</h2>
+<div class="rqa-figure" role="img" aria-label="通知首送與重試條件：狀態零首次發送，狀態二滿五分鐘後重試，成功為一，失敗再記二。">
+<div class="mermaid-wrap"><pre class="mermaid-src" hidden>
+  flowchart TD
+  Q[(&quot;notify_queue&quot;)]
+  Q --&gt; T{&quot;狀態與次數&quot;}
+  T --&gt;|status 0&lt;br&#x2F;&gt;未達上限| F[&quot;首次發送&quot;]
+  T --&gt;|status 2&lt;br&#x2F;&gt;滿五分鐘且未達上限| R[&quot;失敗重試&quot;]
+  T --&gt;|status 1 或已達上限| X[&quot;本輪略過&quot;]
+  F --&gt; C[&quot;再次讀取並確認條件&quot;]
+  R --&gt; C
+  C --&gt; S[&quot;呼叫 SCM API&quot;]
+  S --&gt;|成功| OK[&quot;status 1&lt;br&#x2F;&gt;次數加一&quot;]
+  S --&gt;|失敗| NG[&quot;status 2&lt;br&#x2F;&gt;次數加一與記錄時間&quot;]
+  NG --&gt;|後續排程再查| Q
+  </pre></div>
 </div>
+<p><code>RegularNotifyQueueRetryJob</code> 每次執行先挑候選主鍵，再逐筆重讀 <code>notify_queue</code>。一筆新通知帶著 <code>nq_send_status=0</code> 默默潛水，Job 把它叫出來完成首送；上一輪失敗而成為 <code>2</code> 的通知，則先等滿五分鐘。名字裡有 Retry，<code>0</code> 也由它送，這才是排程通知目前的交接方式。</p>
+<div class="rqa-table-wrap"><table><thead><tr><th>這一關</th><th>現行條件</th><th>結果</th></tr></thead><tbody>
+<tr><td>通知類型</td><td>五種排程通知</td><td><code>UnsubscribeNotify</code> 說：「這份名單沒我，我自己送。」</td></tr>
+<tr><td>商店</td><td><code>shop_info.spi_regular_provider = 'Nine1V2'</code></td><td>門牌對得上，Queue 才把這列交給 Job</td></tr>
+<tr><td>狀態</td><td><code>0</code>，或距上次嘗試至少五分鐘的 <code>2</code></td><td>新列先上場；失敗列滿五分鐘再敲門</td></tr>
+<tr><td>次數</td><td><code>nq_sended_count &lt; nq_send_limit</code></td><td>第一回也記帳；上限 3 次用完就退場</td></tr>
+<tr><td>批次</td><td>按 <code>nq_create_time, nq_pk</code> 排序，每輪最多 100 筆</td><td>第 101 筆等下一輪領號碼牌</td></tr>
+</tbody></table></div>
+<p>前 100 筆先拿到號碼牌；若有第 101 筆，它等下一輪加碼處理。<code>nq_priority</code> 想插隊，候選 SQL 卻只看 <code>nq_create_time, nq_pk</code>：「先來的先領。」這是共通 Job 的取件順序；收件者何時真正收到，還得看 SCM 下游。</p>
+<p>Job 領到通知，還要找對門。庫存通知對 <code>EstimatedQtyClient</code> 說：「我需要網址，為了學術用途。」Client 指向固定的 <code>/v2/RegularOrder/EstimatedQtyNotify</code>，帶商品與贈品預估量去 SCM；另四種排程通知改走 <code>/v2/RegularOrder/Notify</code>，交出訂單內容。</p>
+<p>SCM 回報成功，Job 把狀態寫成 <code>1</code>；回報失敗、呼叫例外或內容無效，寫成 <code>2</code>，次數加一並記下嘗試時間。Queue 看著 <code>1</code> 以為可以收工，SCM 提醒它：「都市很複雜的，這裡記的是 API 回應；收件者實際送達，要沿下游紀錄再查。」</p>
+<p>終止通知走到門口，<code>RegularOrderUnsubscribeNotifyJob</code> 自己接過 Queue 列，直接呼叫 SCM。成功便更新狀態；失敗時也先記錄，再拋出例外交給 NMQ Task 重試。共通 Retry Job 的五種名單沒有它，別把兩條重試路線接錯。</p>
+</div></div><div class="tab-item-content" id="regular-notify-queue-4"><div class="rqa">
+<h2>同一筆通知為何仍可能送兩次？</h2>
+<div class="rqa-figure" role="img" aria-label="Retry Job、notify_queue 與 SCM 的時序：SCM 接受後，本地回寫若中斷，下一輪可能重送。">
+<div class="mermaid-wrap"><pre class="mermaid-src" hidden>
+  sequenceDiagram
+  participant J as Retry Job
+  participant Q as notify_queue
+  participant S as SCM API
+  J-&gt;&gt;Q: 讀取 status 0 或符合間隔的 2
+  Q--&gt;&gt;J: 返回待處理通知
+  J-&gt;&gt;S: 呼叫通知 API
+  S--&gt;&gt;J: 回報成功
+  alt 本地回寫完成
+    J-&gt;&gt;Q: 寫入 status 1 與嘗試次數
+  else 回寫前中斷
+    Note over J,Q: Queue 保留未完成狀態
+    Note over J,S: 下一輪可能再次呼叫 SCM
+  end
+  </pre></div>
 </div>
-<div class="rqa-map-row">
-<div class="rqa-map-event" style="--map-color:#ff922b">商品庫存不足</div>
-<div class="rqa-map-arrow" aria-hidden="true">→</div>
-<div>
-<div class="rqa-map-purpose">知道購買可能受影響</div>
-<div class="rqa-map-desc">這一期可能無法正常購買。</div>
+<p>同一筆 <code>StockNotify</code> 已進 SCM，<code>notify_queue</code> 卻還在等本地回寫。若 API 回應遺失，SCM 可能已接受，Job 卻把這次嘗試寫成 <code>2</code>；若資料庫回寫前中斷，Queue 仍保留舊狀態。結果都可能在後續執行時重送，甚至把已接受的通知抹黑成「失敗」。通知送得出去，狀態也得寫得回來，中間隔著一次跨系統交接。</p>
+<p>另一種重複發生在同一輪：兩個 <code>RegularNotifyQueueRetryJob</code> Task 若重疊，可能同時讀到同一個 <code>nq_pk</code>。Queue 看著兩位同時伸手：「我何德何能，一筆通知要勞駕兩位？」Job 在送出前會重讀狀態，但兩邊都還看到 <code>0</code> 時，重讀仍無法替其中一位取得獨占處理權，於是有同時呼叫 SCM 的風險。</p>
+<div class="rqa-table-wrap"><table><thead><tr><th>重複發生在哪一站</th><th>現行保護</th><th>仍要處理的邊界</th></tr></thead><tbody>
+<tr><td>建立同一業務事件</td><td>建立前查 <code>notify_queue</code> 的商店／訂單與類型</td><td>第一位剛查完，第二位也可能插進來新增；舊列歸檔後，同一期補跑還會再敲門</td></tr>
+<tr><td>SCM 接受後，本地回寫中斷</td><td>狀態與嘗試次數記在 <code>notify_queue</code></td><td>Queue 忘了已送出，下游得認得再次上門的是同一事件</td></tr>
+<tr><td>兩個 Retry Task 重疊</td><td>每筆發送前重讀狀態</td><td>兩位都讀到 <code>0</code> 時，得有跨 Worker 的方式決定誰先拿走</td></tr>
+</tbody></table></div>
+<p>建列重跑，可能多一筆；SCM 接受後回寫中斷，可能再寄一筆；兩個 Retry Task 同時看見 <code>0</code>，又可能一起寄。連走三關才發現自己只準備了一把鎖，這就玩過頭了。業務事件、下游識別碼和處理權，各有自己的邊界。</p>
+<div class="rqa-note red">Cron 說：「我有 <code>concurrencyPolicy: Forbid</code>。」NMQ Worker 回它：「你管排程建 Task，我管誰領到 Queue。」現行共通 Job 會重讀 Queue，還沒有原子領取；固定發送識別碼與 SCM 去重也仍是改善提案。</div>
+</div></div><div class="tab-item-content" id="regular-notify-queue-5"><div class="rqa">
+<h2>三個邊界，各補哪一塊保護？</h2>
+<div class="rqa-figure" role="img" aria-label="改善設計依序保護三個邊界：業務週期唯一約束、Worker 原子領取、SCM 固定識別碼去重。">
+<div class="mermaid-wrap"><pre class="mermaid-src" hidden>
+  flowchart LR
+  E[&quot;業務事件&lt;br&#x2F;&gt;週期鍵＋唯一約束&quot;] --&gt; Q[(&quot;notify_queue&quot;)]
+  Q --&gt; L[&quot;原子領取&lt;br&#x2F;&gt;或跨 Pod 鎖&quot;]
+  L --&gt; W[&quot;Worker 帶固定 ID 發送&quot;]
+  W --&gt; S[&quot;SCM 依 ID 去重&quot;]
+  S --&gt; U[&quot;本地回寫&quot;]
+  </pre></div>
 </div>
-</div>
-<div class="rqa-map-row">
-<div class="rqa-map-event" style="--map-color:#ff5555">付款或建立訂單失敗</div>
-<div class="rqa-map-arrow" aria-hidden="true">→</div>
-<div>
-<div class="rqa-map-purpose">知道這次未完成</div>
-<div class="rqa-map-desc">可能需要採取行動。</div>
-</div>
-</div>
-</div>
-<div class="rqa-section-head">
-<div class="rqa-section-chip">02</div>
-<div class="rqa-section-title">通知需要做到哪些事？</div>
-</div>
-<div class="rqa-table-scroll">
-<table class="rqa-table full">
-<thead>
-<tr><th>需求</th><th>要解決的問題</th></tr>
-</thead>
-<tbody>
-<tr><td>對象與內容正確</td><td>真的發生這件事，才通知對應的人。</td></tr>
-<tr><td>及時通知</td><td>需要事先知道的事，不能太晚收到。</td></tr>
-<tr><td>不漏送</td><td>通知量再多，也不能只送出一部分。</td></tr>
-<tr><td>失敗能補送</td><td>短暫的系統或網路問題，不應讓通知消失。</td></tr>
-<tr><td>避免重複</td><td>系統重新執行，不應一直寄相同內容。</td></tr>
-<tr><td>處理過時通知</td><td>問題已解決或時機已過，需決定是否補送。</td></tr>
-<tr><td>結果可追查</td><td>客服與維運能查到是否發送、時間與失敗原因。</td></tr>
-</tbody>
-</table>
-</div>
-<div class="rqa-section-head">
-<div class="rqa-section-chip">03</div>
-<div class="rqa-section-title">同一件事重送，與下一期通知有何不同？</div>
-</div>
-<p>以「庫存不足通知」為例，是否需要再次通知，不能只看通知類型，還要看它是不是同一個業務事件。</p>
-<div class="rqa-timeline" role="group" aria-label="本期與下一期通知的時間軸範例">
-<div class="rqa-tl-row">
-<div class="rqa-tl-time">本期</div>
-<div class="rqa-tl-axis"><div class="rqa-tl-dot" style="--tl-color:#4dabf7"></div></div>
-<div class="rqa-tl-card" style="--tl-color:#4dabf7">
-<div class="rqa-tl-title">第一次發現商品庫存不足，通知消費者</div>
-<div class="rqa-badge blue">需要通知</div>
-</div>
-</div>
-<div class="rqa-tl-row">
-<div class="rqa-tl-time">仍是本期</div>
-<div class="rqa-tl-axis"><div class="rqa-tl-dot" style="--tl-color:#ff922b"></div></div>
-<div class="rqa-tl-card" style="--tl-color:#ff922b">
-<div class="rqa-tl-title">系統重新執行，同一件事又準備寄一次</div>
-<div class="rqa-badge orange">應避免重複</div>
-</div>
-</div>
-<div class="rqa-tl-row">
-<div class="rqa-tl-time">下一期</div>
-<div class="rqa-tl-axis"><div class="rqa-tl-dot" style="--tl-color:#20c997"></div></div>
-<div class="rqa-tl-card" style="--tl-color:#20c997">
-<div class="rqa-tl-title">新的購買再次遇到庫存不足</div>
-<div class="rqa-badge teal">可能是新的必要通知</div>
-</div>
-</div>
-</div>
-</div></div><div class="tab-item-content" id="time-2"><div class="rqa">
-<div class="rqa-hero">
-<div class="rqa-eyebrow">QUEUE AS A DURABLE TODO LIST</div>
-<h1>需要的不只是發送紀錄，而是一份可持續處理的通知待辦清單</h1>
-<p>通知資料不只回答之前做過什麼，也要讓發送程式知道還有哪些工作尚未完成。</p>
-</div>
-<div class="rqa-section-head">
-<div class="rqa-section-chip">01</div>
-<div class="rqa-section-title">通知資料如何同時成為紀錄與待辦？</div>
-</div>
-<div class="rqa-pipeline" role="group" aria-label="通知從業務事件流向 SCM 的資料生命週期">
-<div class="rqa-pipe-node" style="--pipe-color:#ff922b;--pipe-ink:#d9480f">
-<div class="rqa-pipe-kicker">觸發</div>
-<div class="rqa-pipe-title">業務事件</div>
-<div class="rqa-pipe-desc">庫存不足、建單前提醒或處理失敗</div>
-</div>
-<div class="rqa-pipe-arrow">→<small>判斷</small></div>
-<div class="rqa-pipe-node" style="--pipe-color:#bd93f9;--pipe-ink:#7048e8">
-<div class="rqa-pipe-kicker">處理</div>
-<div class="rqa-pipe-title">通知 Job</div>
-<div class="rqa-pipe-desc">找到對象，組成通知內容</div>
-</div>
-<div class="rqa-pipe-arrow">→<small>寫入</small></div>
-<div class="rqa-pipe-node" style="--pipe-color:#4dabf7;--pipe-ink:#1971c2">
-<div class="rqa-pipe-kicker">保存與待辦</div>
-<div class="rqa-pipe-title"><code>notify_queue</code></div>
-<div class="rqa-pipe-desc">保存內容、狀態與嘗試結果，提供待發與失敗通知</div>
-</div>
-<div class="rqa-pipe-arrow">→<small>發送</small></div>
-<div class="rqa-pipe-node" style="--pipe-color:#20c997;--pipe-ink:#0f9177">
-<div class="rqa-pipe-kicker">下游</div>
-<div class="rqa-pipe-title">SCM 通知 API</div>
-<div class="rqa-pipe-desc">接收通知並回傳本次處理結果</div>
-</div>
-</div>
-<p><code>notify_queue</code> 位在業務判斷與外部發送之間。如果只是保存發送結果，稱為「通知紀錄表」就足夠；它之所以具有 <code>Queue</code> 的角色，是因為它也參與工作的執行。</p>
-<div class="rqa-role-lines" role="group" aria-label="notify_queue 的兩種責任">
-<div class="rqa-role-line">
-<div class="rqa-role-label">回顧過去</div>
-<div class="rqa-role-arrow">→</div>
-<div class="rqa-role-desc"><strong>通知處理紀錄</strong>：保存之前送了什麼，以及成功或失敗。</div>
-</div>
-<div class="rqa-role-line">
-<div class="rqa-role-label">推進未來</div>
-<div class="rqa-role-arrow">→</div>
-<div class="rqa-role-desc"><strong>通知待辦清單</strong>：保存尚未完成的通知，讓原通知 Job 與 Retry Job 持續取出處理。</div>
-</div>
-</div>
-<div class="rqa-section-head">
-<div class="rqa-section-chip">02</div>
-<div class="rqa-section-title">什麼情況需要在意通知順序？</div>
-</div>
-<p>處理順序可能依最早、最急或已到發送時間等需求決定，但不能從 <code>Queue</code> 這個名稱直接推定必須先進先出。</p>
-<div class="rqa-decision" role="group" aria-label="是否需要在意通知順序的判斷">
-<div class="rqa-decision-start">準備發送一筆通知</div>
-<div class="rqa-decision-line"></div>
-<div class="rqa-decision-question">是否屬於同一筆定期購？</div>
-<div class="rqa-decision-branches">
-<div class="rqa-decision-path" style="--path-color:#4dabf7;--path-ink:#1971c2">
-<div class="rqa-decision-answer">否</div>
-<div class="rqa-decision-title">不同消費者之間</div>
-<div>通常不需要嚴格保證誰先收到。</div>
-</div>
-<div class="rqa-decision-path" style="--path-color:#ff922b;--path-ink:#d9480f">
-<div class="rqa-decision-answer">是</div>
-<div class="rqa-decision-title">同一筆定期購之內</div>
-<div>檢查後來狀態是否讓舊通知失效，避免恢復後才收到過時的失敗通知。</div>
-</div>
-</div>
-</div>
-<div class="rqa-inline-note" style="--note-color:#bd93f9;--note-ink:#7048e8"><strong>先取出不等於先收到。</strong>中途重試或下游發送延遲，都可能改變收件順序；是否必須先進先出，需要獨立確認。</div>
-</div></div><div class="tab-item-content" id="time-3"><div class="rqa">
-<div class="rqa-hero">
-<div class="rqa-eyebrow">TWO QUEUES, TWO WORK UNITS</div>
-<h1>NMQ 安排 Job，<code>notify_queue</code> 管理每一筆通知</h1>
-<p>公司已有共用的 Message Queue 系統，但中央系統不容易直接呈現定期購服務內每一筆通知的狀態，因此仍需要自己的通知佇列表。</p>
-</div>
-<div class="rqa-section-head">
-<div class="rqa-section-chip">01</div>
-<div class="rqa-section-title">從排程到發送，用四個檢查點定位問題</div>
-</div>
-<div class="rqa-pipeline" role="group" aria-label="NMQ 到 SCM 的四個故障定位檢查點">
-<div class="rqa-pipe-node" style="--pipe-color:#bd93f9;--pipe-ink:#7048e8">
-<div class="rqa-pipe-kicker">檢查點 01</div>
-<div class="rqa-pipe-title">NMQ</div>
-<div class="rqa-pipe-desc">Job 是否成功排入，或仍在中央 Queue 等待</div>
-</div>
-<div class="rqa-pipe-arrow">→<small>安排執行</small></div>
-<div class="rqa-pipe-node" style="--pipe-color:#ff922b;--pipe-ink:#d9480f">
-<div class="rqa-pipe-kicker">檢查點 02</div>
-<div class="rqa-pipe-title">通知 Job</div>
-<div class="rqa-pipe-desc">是否已執行、找到對象並準備通知</div>
-</div>
-<div class="rqa-pipe-arrow">→<small>建立待辦</small></div>
-<div class="rqa-pipe-node" style="--pipe-color:#4dabf7;--pipe-ink:#1971c2">
-<div class="rqa-pipe-kicker">檢查點 03</div>
-<div class="rqa-pipe-title"><code>notify_queue</code></div>
-<div class="rqa-pipe-desc">通知是否產生、目前狀態與補送依據</div>
-</div>
-<div class="rqa-pipe-arrow">→<small>呼叫 API</small></div>
-<div class="rqa-pipe-node" style="--pipe-color:#20c997;--pipe-ink:#0f9177">
-<div class="rqa-pipe-kicker">檢查點 04</div>
-<div class="rqa-pipe-title">SCM 通知 API</div>
-<div class="rqa-pipe-desc">是否接受通知並回傳本次處理結果</div>
-</div>
-</div>
-<p>NMQ 負責安排 Job 執行，但定期購對中央排隊過程的可見度有限。自己的通知表從「通知已產生」開始，保存可查詢與可補送的處理進度。</p>
-<div class="rqa-table-scroll">
-<table class="rqa-table full">
-<thead>
-<tr><th>比較面向</th><th>NMQ</th><th><code>notify_queue</code> 表</th></tr>
-</thead>
-<tbody>
-<tr><td>工作單位</td><td>一次 Job 任務</td><td>一筆通知</td></tr>
-<tr><td>例如</td><td>執行一次庫存通知 Job</td><td>寄給某位消費者的庫存不足通知</td></tr>
-<tr><td>關心的進度</td><td>Job 是否執行完成</td><td>各筆通知是否發送成功</td></tr>
-<tr><td>重試的範圍</td><td>重新執行 Job</td><td>補送符合條件的個別通知</td></tr>
-</tbody>
-</table>
-</div>
-</div></div><div class="tab-item-content" id="time-4"><div class="rqa">
-<div class="rqa-hero">
-<div class="rqa-eyebrow">ONE PURPOSE PER JOB</div>
-<h1>不同通知拆成不同 Job，讓時間、條件與內容各自清楚</h1>
-<p>庫存提醒、建立訂單前提醒與失敗通知不是同一種工作。它們需要不同排程、不同查詢條件，也產生不同內容。</p>
-</div>
-<div class="rqa-job-key" aria-label="拆分通知 Job 的三個判斷面向"><span style="--key-color:#4dabf7">◷ 執行時機</span><span style="--key-color:#bd93f9">◇ 判斷條件</span><span style="--key-color:#20c997">→ 通知內容</span></div>
-<p>有些通知需要事前提醒，有些只能在失敗發生後建立。每種通知查詢的資料與業務條件不同，通知對象、內容與下游 API 也需要依目的分開組裝，不應藏在同一支大型 Job 裡。</p>
-<div class="rqa-branch" role="group" aria-label="NMQ 分流到四種通知工作">
-<div class="rqa-branch-root">NMQ 排程與事件觸發</div>
-<div class="rqa-branch-stem"></div>
-<div class="rqa-branch-line"></div>
-<div class="rqa-branch-grid">
-<div class="rqa-branch-node" style="--branch-color:#20c997;--branch-ink:#0f9177">庫存通知 Job<div class="rqa-job-meta"><span>◷ 未來庫存檢查</span><span>◇ 哪些商品庫存不足</span><span>→ <code>StockNotify</code></span></div></div>
-<div class="rqa-branch-node" style="--branch-color:#4dabf7;--branch-ink:#1971c2">建單前通知 Job<div class="rqa-job-meta"><span>◷ 下一期訂單建立前</span><span>◇ 哪些定期購即將建單</span><span>→ 建單前通知</span></div></div>
-<div class="rqa-branch-node" style="--branch-color:#ff5555;--branch-ink:#c92a2a">失敗通知 Job<div class="rqa-job-meta"><span>◷ 付款或建單失敗後</span><span>◇ 哪些失敗需要通知</span><span>→ 失敗通知</span></div></div>
-<div class="rqa-branch-node" style="--branch-color:#bd93f9;--branch-ink:#7048e8">Retry Job<div class="rqa-job-meta"><span>↻ 後續補送</span><span>◇ 只處理既有失敗通知</span><span>→ 不建立新 Queue</span></div></div>
-</div>
-</div>
-<div class="rqa-conclusion">各自獨立後，每支 Job 的業務目的更清楚，也能分別安排排程、調整條件和追查問題。看到 <code>RegularOrderStockNotifyJob</code>，便能直接辨識這次執行要處理庫存通知。</div>
-</div></div><div class="tab-item-content" id="time-5"><div class="rqa">
-<div class="rqa-hero">
-<div class="rqa-eyebrow">DUPLICATION AND CONCURRENCY</div>
-<h1>重複建立、重複發送與同時處理，是三個不同問題</h1>
-<p>同一支 Job 再次執行、SCM 已接收但狀態尚未回寫，以及兩支 Job 同時撈取，都可能造成重複，但需要在不同邊界處理。</p>
-</div>
-<div class="rqa-section-head">
-<div class="rqa-section-chip">01</div>
-<div class="rqa-section-title">同一個 Job 重做，如何避免重複建立？</div>
-</div>
-<p>在寫入 <code>notify_queue</code> 前，需要先用一組能代表業務事件的條件查詢。查到相同事件已建立時，就略過這筆，而不是只記錄「今天 Job 執行過」。如果只記錄整支 Job 已執行，後面 70 筆通知可能一起被跳過。</p>
-<div class="rqa-decision" role="group" aria-label="通知建立前的防重決策樹">
-<div class="rqa-decision-start">Job 找到通知對象，組成業務識別條件</div>
-<div class="rqa-decision-line"></div>
-<div class="rqa-decision-question">相同業務事件已建立？</div>
-<div class="rqa-decision-branches">
-<div class="rqa-decision-path" style="--path-color:#ff922b;--path-ink:#d9480f">
-<div class="rqa-decision-answer">是</div>
-<div class="rqa-decision-title">略過或沿用既有 Queue</div>
-<div>不再建立相同通知。</div>
-</div>
-<div class="rqa-decision-path" style="--path-color:#20c997;--path-ink:#0f9177">
-<div class="rqa-decision-answer">否</div>
-<div class="rqa-decision-title">建立新的 Queue</div>
-<div>保存這次業務事件的通知。</div>
-</div>
-</div>
-</div>
-<div class="rqa-table-scroll">
-<table class="rqa-table full">
-<thead>
-<tr><th>Job</th><th>建立的通知類型</th><th>目前用來判斷已建立的條件</th><th>查到後的處理</th></tr>
-</thead>
-<tbody>
-<tr><td><code>RegularOrderStockNotifyJob</code></td><td><code>StockNotify</code></td><td>商店 ID ＋ 通知類型</td><td>跳過該商店，不新增。</td></tr>
-<tr><td><code>RegularCreateOrderNotifyJob</code></td><td><code>CreditCardOrderNotify</code>、<code>CashOnDeliveryOrderNotify</code></td><td>定期購訂單 ID ＋ 通知類型</td><td>跳過該筆通知，不新增。</td></tr>
-<tr><td><code>RegularOrderFailedNotifyJob</code></td><td><code>CreditCardFailedNotify</code>、<code>CreateFailedNotify</code></td><td>定期購訂單 ID ＋ 通知類型</td><td>跳過該筆通知，不新增。</td></tr>
-<tr><td><code>RegularOrderUnsubscribeNotifyJob</code></td><td><code>UnsubscribeNotify</code></td><td>商店 ID ＋訂單 ID ＋通知類型</td><td>沿用既有 Queue，不新增。</td></tr>
-<tr><td><code>RegularNotifyQueueRetryJob</code></td><td>處理既有通知</td><td>不適用，不負責新增 Queue。</td><td>撈取既有 Queue 發送並更新狀態。</td></tr>
-</tbody>
-</table>
-</div>
-<div class="rqa-inline-note"><strong>業務日期必須跟著通知事件。</strong>例如 10/9 補跑 10/8 的任務，仍應判斷 10/8 的通知是否存在。現有 Job 條件表沒有日期欄位，因此是否需要把業務日期納入識別鍵，仍要依同一筆 reference 在不同週期是否需要再次通知來確認。</div>
-<div class="rqa-section-head">
-<div class="rqa-section-chip">02</div>
-<div class="rqa-section-title">SCM 已接受，但成功狀態尚未回寫</div>
-</div>
-<p>目前架構文件使用 <code>nq_send_status</code> 表示通知處理進度，原通知 Job 與 Retry Job 依狀態分工。</p>
-<div class="rqa-status-strip" role="group" aria-label="通知 Queue 的三種發送狀態">
-<div class="rqa-status-item"><div class="rqa-status-code" style="--status-color:#1971c2">0｜待發</div><div>由原通知 Job 處理。</div></div>
-<div class="rqa-status-item"><div class="rqa-status-code" style="--status-color:#c92a2a">2｜失敗</div><div>由 Retry Job 處理。</div></div>
-<div class="rqa-status-item"><div class="rqa-status-code" style="--status-color:#0f9177">1｜成功</div><div>SCM 通知 API 回報成功，不代表收件者已實際收到。</div></div>
-</div>
-<div class="rqa-diagram alt">
-<svg viewBox="0 0 900 760" role="img" aria-labelledby="rqa-seq-title rqa-seq-desc">
-<title id="rqa-seq-title">SCM 接受通知後的正常與中斷分支時序圖</title>
-<desc id="rqa-seq-desc">通知 Job 讀取 Queue 並呼叫 SCM。正常分支會回寫成功狀態，下次不再撈取；中斷分支在回寫前停止，Queue 仍是未完成狀態，下次可能使用相同識別碼再次發送。</desc>
-<defs>
-<marker id="rqa-seq-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#64748b"></path></marker>
-<marker id="rqa-seq-arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#0f9177"></path></marker>
-<marker id="rqa-seq-arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#c92a2a"></path></marker>
-</defs>
-<rect x="50" y="24" width="190" height="52" rx="9" fill="#f3f0ff" stroke="#bd93f9" stroke-width="2"></rect>
-<rect x="355" y="24" width="190" height="52" rx="9" fill="#e7f5ff" stroke="#4dabf7" stroke-width="2"></rect>
-<rect x="660" y="24" width="190" height="52" rx="9" fill="#e6fcf5" stroke="#20c997" stroke-width="2"></rect>
-<text x="145" y="56" text-anchor="middle" font-size="17" font-weight="700" fill="#7048e8">通知 Job</text>
-<text x="450" y="56" text-anchor="middle" font-size="17" font-weight="700" fill="#1971c2">notify_queue</text>
-<text x="755" y="56" text-anchor="middle" font-size="17" font-weight="700" fill="#0f9177">SCM 通知 API</text>
-<g stroke="#cbd5e1" stroke-width="2" stroke-dasharray="7 7">
-<line x1="145" y1="76" x2="145" y2="716"></line>
-<line x1="450" y1="76" x2="450" y2="716"></line>
-<line x1="755" y1="76" x2="755" y2="716"></line>
-</g>
-<g fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#rqa-seq-arrow)">
-<line x1="145" y1="126" x2="440" y2="126"></line>
-<line x1="450" y1="174" x2="155" y2="174" stroke-dasharray="6 5"></line>
-<line x1="145" y1="226" x2="745" y2="226"></line>
-<line x1="755" y1="274" x2="155" y2="274" stroke-dasharray="6 5"></line>
-</g>
-<g fill="#475569" font-size="14">
-<text x="292" y="115" text-anchor="middle">讀取 status 0 或 2</text>
-<text x="292" y="163" text-anchor="middle">回傳 Queue 與固定識別碼 A</text>
-<text x="450" y="215" text-anchor="middle">發送 A 與通知內容</text>
-<text x="450" y="263" text-anchor="middle">SCM 接受通知</text>
-</g>
-<rect x="38" y="306" width="824" height="180" rx="10" fill="#f8fffB" stroke="#20c997" stroke-width="2"></rect>
-<rect x="38" y="306" width="116" height="31" rx="8" fill="#20c997"></rect>
-<text x="96" y="327" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">正常完成</text>
-<g fill="none" stroke="#0f9177" stroke-width="2" marker-end="url(#rqa-seq-arrow-green)">
-<line x1="145" y1="367" x2="440" y2="367"></line>
-<line x1="450" y1="429" x2="155" y2="429" stroke-dasharray="6 5"></line>
-</g>
-<g fill="#0f9177" font-size="14">
-<text x="292" y="356" text-anchor="middle">回寫 status = 1</text>
-<text x="292" y="418" text-anchor="middle">下次不再撈取</text>
-</g>
-<rect x="38" y="506" width="824" height="182" rx="10" fill="#fff8f8" stroke="#ff5555" stroke-width="2"></rect>
-<rect x="38" y="506" width="146" height="31" rx="8" fill="#ff5555"></rect>
-<text x="111" y="527" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">回寫前中斷</text>
-<text x="450" y="570" text-anchor="middle" font-size="14" font-weight="700" fill="#c92a2a">Queue 仍是 status 0 或 2，SCM 卻可能已建立通知</text>
-<g fill="none" stroke="#c92a2a" stroke-width="2" marker-end="url(#rqa-seq-arrow-red)">
-<line x1="145" y1="612" x2="440" y2="612"></line>
-<line x1="145" y1="655" x2="745" y2="655"></line>
-</g>
-<g fill="#c92a2a" font-size="14">
-<text x="292" y="601" text-anchor="middle">下次再次讀到未完成狀態</text>
-<text x="450" y="644" text-anchor="middle">使用同一個識別碼 A 再送一次</text>
-</g>
-<rect x="222" y="704" width="456" height="36" rx="8" fill="#f3f0ff" stroke="#bd93f9"></rect>
-<text x="450" y="727" text-anchor="middle" font-size="13" font-weight="700" fill="#7048e8">SCM 也要記錄並辨認 A，才能在下游防重</text>
-</svg>
-</div>
-<div class="rqa-caption">時間由上往下。SCM 接受與本地回寫是兩個動作，中間的中斷空隙無法只靠本地狀態完全消除。</div>
-<div class="rqa-inline-note" style="--note-color:#bd93f9;--note-ink:#7048e8"><strong>跨系統冪等提案：</strong>可以評估使用 Queue PK 作為固定發送識別碼，但 SCM 必須支援以此識別碼防重，而且識別碼的範圍與保存時間要足夠。單純傳送 Queue PK 不會自動產生冪等效果。</div>
-<div class="rqa-section-head">
-<div class="rqa-section-chip">03</div>
-<div class="rqa-section-title">兩個 Job 同時處理同一筆 Queue</div>
-</div>
-<p>如果兩個 Job 都可能處理同一筆 Queue，就需要「同一時間只允許其中一個取得處理權」的機制。重點是，查到可以處理與取得處理權必須一起完成，不能兩邊都先查到資料，準備發送時才各自標記。</p>
-<div class="rqa-table-scroll">
-<table class="rqa-table full">
-<thead>
-<tr><th>比較面向</th><th>整批鎖</th><th>逐筆領取</th></tr>
-</thead>
-<tbody>
-<tr><td>鎖定粒度</td><td>以通知類型為單位，例如 <code>StockNotify</code>。</td><td>以單筆 Queue 為單位。</td></tr>
-<tr><td>可否平行</td><td>同類型一次只由一個 Job 處理。</td><td>多個 Job 可同時處理不同 Queue。</td></tr>
-<tr><td>實作方式</td><td>先取得跨 Pod 的類型鎖，再撈取、發送與回寫。</td><td>由資料庫原子地領取尚未被其他執行者取得的 Queue。</td></tr>
-<tr><td>適合情境</td><td>希望改動較少，先避免同類處理範圍重疊。</td><td>需要平行發送並提高整體處理量。</td></tr>
-</tbody>
-</table>
-</div>
-<div class="rqa-diagram race">
-<svg viewBox="0 0 900 560" role="img" aria-labelledby="rqa-lock-title rqa-lock-desc">
-<title id="rqa-lock-title">通知類型整批鎖設計提案</title>
-<desc id="rqa-lock-desc">Job A 先取得 StockNotify 的跨 Pod 鎖。Job B 同時嘗試取得相同鎖時失敗，因此略過本輪。Job A 在鎖的範圍內完成撈取 Queue、發送與回寫，最後釋放鎖。</desc>
-<defs>
-<marker id="rqa-lock-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#64748b"></path></marker>
-<marker id="rqa-lock-arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#0f9177"></path></marker>
-<marker id="rqa-lock-arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#c92a2a"></path></marker>
-</defs>
-<text x="450" y="25" text-anchor="middle" font-size="14" font-weight="700" fill="#7048e8">整批鎖設計提案</text>
-<rect x="55" y="42" width="180" height="50" rx="9" fill="#e7f5ff" stroke="#4dabf7" stroke-width="2"></rect>
-<rect x="355" y="42" width="190" height="50" rx="9" fill="#f3f0ff" stroke="#bd93f9" stroke-width="2"></rect>
-<rect x="665" y="42" width="180" height="50" rx="9" fill="#fff5f5" stroke="#ff5555" stroke-width="2"></rect>
-<text x="145" y="73" text-anchor="middle" font-size="17" font-weight="700" fill="#1971c2">Job A</text>
-<text x="450" y="73" text-anchor="middle" font-size="17" font-weight="700" fill="#7048e8">跨 Pod 鎖</text>
-<text x="755" y="73" text-anchor="middle" font-size="17" font-weight="700" fill="#c92a2a">Job B</text>
-<g stroke="#cbd5e1" stroke-width="2" stroke-dasharray="7 7">
-<line x1="145" y1="92" x2="145" y2="520"></line>
-<line x1="450" y1="92" x2="450" y2="520"></line>
-<line x1="755" y1="92" x2="755" y2="520"></line>
-</g>
-<g fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#rqa-lock-arrow)">
-<line x1="145" y1="140" x2="440" y2="140"></line>
-<line x1="755" y1="250" x2="460" y2="250"></line>
-</g>
-<g fill="none" stroke="#0f9177" stroke-width="2" marker-end="url(#rqa-lock-arrow-green)">
-<line x1="450" y1="190" x2="155" y2="190" stroke-dasharray="6 5"></line>
-<line x1="145" y1="463" x2="440" y2="463"></line>
-</g>
-<g fill="none" stroke="#c92a2a" stroke-width="2" marker-end="url(#rqa-lock-arrow-red)">
-<line x1="450" y1="300" x2="745" y2="300" stroke-dasharray="6 5"></line>
-</g>
-<g fill="#475569" font-size="14">
-<text x="292" y="129" text-anchor="middle">取得 StockNotify 鎖</text>
-<text x="603" y="239" text-anchor="middle">嘗試取得相同鎖</text>
-</g>
-<text x="292" y="179" text-anchor="middle" font-size="14" font-weight="700" fill="#0f9177">取得成功</text>
-<text x="603" y="289" text-anchor="middle" font-size="14" font-weight="700" fill="#c92a2a">未取得，本輪略過</text>
-<rect x="63" y="333" width="164" height="88" rx="9" fill="#f8fafc" stroke="#4dabf7" stroke-width="2"></rect>
-<text x="145" y="359" text-anchor="middle" font-size="14" font-weight="700" fill="#1971c2">鎖定範圍</text>
-<text x="145" y="383" text-anchor="middle" font-size="13" fill="#475569">撈取 Queue → 發送</text>
-<text x="145" y="405" text-anchor="middle" font-size="13" fill="#475569">→ 回寫處理結果</text>
-<text x="292" y="452" text-anchor="middle" font-size="14" fill="#0f9177">完成後釋放鎖</text>
-<rect x="245" y="500" width="410" height="38" rx="8" fill="#f3f0ff" stroke="#bd93f9"></rect>
-<text x="450" y="524" text-anchor="middle" font-size="13" font-weight="700" fill="#7048e8">同類型的處理範圍不會重疊</text>
-</svg>
-</div>
-<div class="rqa-inline-note" style="--note-color:#ff5555;--note-ink:#c92a2a"><strong>設計邊界：</strong>鎖必須涵蓋「撈取、發送、回寫」，且所有 Job 都遵守同一規則。鎖也必須能跨 Pod 共用，例如 PostgreSQL advisory lock；C# <code>lock</code> 無法協調不同 Pod。這是待評估的設計提案，不代表現況已採用。</div>
-<div class="rqa-table-scroll">
-<table class="rqa-table full">
-<thead>
-<tr><th>問題</th><th>需要保護的邊界</th></tr>
-</thead>
-<tbody>
-<tr><td>重複建立 Queue</td><td>業務事件識別條件，必要時搭配唯一約束。</td></tr>
-<tr><td>SCM 已接受後重送</td><td>下游也支援固定發送識別碼與冪等處理。</td></tr>
-<tr><td>多個 Job 同時處理</td><td>跨 Pod 的分散式鎖，或資料庫原子領取。</td></tr>
-</tbody>
-</table>
-</div>
+<p>先替同一事件定名字。週一的 <code>StockNotify</code> 又來，主表要能說「你是補跑」；下週的新通知來，主表也要能說「這次請進」。業務週期得跟商店與類型一起持久保存，再由唯一約束守住建列。訂單通知則從訂單與類型出發，核對是否還需要商店或週期維度；舊列歸檔後，查重仍須認得原本的業務事件。</p>
+<p>接著輪到發送者。Queue 想用 <code>C# lock</code> 擋兩個 Pod，Worker 看了一眼：「你這個很新手村欸，它只管單一程序。」可以評估資料庫原子領取，讓一筆 Queue 同時只交給一個 Worker；若選整批鎖，就讓所有處理同類通知的 Worker 共用跨 Pod 鎖，並涵蓋撈取、發送與回寫。</p>
+<p>最後輪到 SCM 認人。Worker 若在本地回寫前跌倒，下次帶同一個固定發送識別碼上門，SCM 才能說：「這位我見過。」可評估用 Queue PK 或穩定業務事件鍵生成識別碼，讓 SCM 保存並辨認重送；保存期限得蓋過實際重試期，否則它先忘了人，去重就白做了。</p>
+<div class="rqa-table-wrap"><table><thead><tr><th>方案</th><th>對應風險</th><th>落地前要核對</th></tr></thead><tbody>
+<tr><td>業務週期鍵＋唯一約束</td><td>重複建列與歸檔後補跑</td><td>這一期從哪天算、舊列怎麼補、搬到歷史表後誰還認得它</td></tr>
+<tr><td>原子領取或跨 Pod 鎖</td><td>兩個 Retry Task 同時發送</td><td>誰能領、鎖多久、Worker 中斷後下一位何時接手</td></tr>
+<tr><td>SCM 固定識別碼去重</td><td>SCM 已接受、本地回寫中斷</td><td>SCM API 是否接收這張名牌、它在哪些呼叫間有效、多久才會忘記</td></tr>
+</tbody></table></div>
+<p class="rqa-end">開頭那筆商店庫存通知，要找對商店、認得自己屬於哪一期、讓一個 Worker 取得處理權，再由 SCM 辨認重送。下一期的新通知回到同一扇門前時，週期鍵已換，這回輪到它進場。</p>
 </div></div></div><div class="tab-to-top"><button type="button" aria-label="scroll to top"><i class="fas fa-arrow-up"></i></button></div></div>
-</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>Author: </span><span class="post-copyright-info"><a href="https://allenlin000.github.io.git">Allen</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>Link: </span><span class="post-copyright-info"><a href="https://allenlin000.github.io.git/2026/10/08/Regular-Order-Queue/">https://allenlin000.github.io.git/2026/10/08/Regular-Order-Queue/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>Copyright Notice: </span><span class="post-copyright-info">All articles in this blog are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless stating additionally.</span></div></div><div class="tag_share"><div class="post-meta__tag-list"></div><div class="post_share"><div class="social-share" data-image="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/style/regular-purchase.png" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><div class="prev-post pull-left"><a href="/2026/09/24/Test-time/" title="in"><img class="cover" src="https://i.imgur.com/f2eWUWv.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="pagination-info"><div class="label">Previous</div><div class="prev_info">in</div></div></a></div><div class="next-post pull-right"><a href="/2026/10/12/Shopping-Cart-CalculateShoppingCartCheckoutPayShippingProcessor/" title="CalculateShoppingCartCheckoutPayShippingProcessor"><img class="cover" src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/shoppingcart/pay-delivery.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="pagination-info"><div class="label">Next</div><div class="next_info">CalculateShoppingCartCheckoutPayShippingProcessor</div></div></a></div></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="https://i.imgur.com/q4xr50n.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">Allen</div><div class="author-info__description"></div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">279</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">54</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">41</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/CHI-KEKE"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="https://github.com/CHI-KEKE" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:chilly37647@gmail.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">世界上總會有一些溫暖的小角落</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>Contents</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#time-1"><span class="toc-number">1.</span> <span class="toc-text">購買會自動發生，重要的事也要主動告知</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#time-2"><span class="toc-number">2.</span> <span class="toc-text">需要的不只是發送紀錄，而是一份可持續處理的通知待辦清單</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#time-3"><span class="toc-number">3.</span> <span class="toc-text">NMQ 安排 Job，notify_queue 管理每一筆通知</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#time-4"><span class="toc-number">4.</span> <span class="toc-text">不同通知拆成不同 Job，讓時間、條件與內容各自清楚</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#time-5"><span class="toc-number">5.</span> <span class="toc-text">重複建立、重複發送與同時處理，是三個不同問題</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Post</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2027/03/16/DeepType-AI-Thinking-Hallucination/" title="Hallucination"><img src="https://raw.githubusercontent.com/CHI-KEKE/pics/refs/heads/main/AI/landing.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Hallucination"/></a><div class="content"><a class="title" href="/2027/03/16/DeepType-AI-Thinking-Hallucination/" title="Hallucination">Hallucination</a><time datetime="2027-03-16T03:10:11.000Z" title="Created 2027-03-16 11:10:11">2027-03-16</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/07/Language-live-buy-web-api-pure/" title="LiveBuy 直播後台的多語系怎麼設計？"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/language/landing.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="LiveBuy 直播後台的多語系怎麼設計？"/></a><div class="content"><a class="title" href="/2026/12/07/Language-live-buy-web-api-pure/" title="LiveBuy 直播後台的多語系怎麼設計？">LiveBuy 直播後台的多語系怎麼設計？</a><time datetime="2026-12-07T06:30:00.000Z" title="Created 2026-12-07 14:30:00">2026-12-07</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/07/Language-live-buy-web-api/" title="LiveBuy 直播後台的多語系怎麼設計？"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/language/landing.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="LiveBuy 直播後台的多語系怎麼設計？"/></a><div class="content"><a class="title" href="/2026/12/07/Language-live-buy-web-api/" title="LiveBuy 直播後台的多語系怎麼設計？">LiveBuy 直播後台的多語系怎麼設計？</a><time datetime="2026-12-07T06:30:00.000Z" title="Created 2026-12-07 14:30:00">2026-12-07</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/27/PromotionReward-%E7%AD%89%E7%B4%9A%E8%A8%88%E7%AE%97%E4%BA%8B%E4%BB%B6/" title="等級計算事件"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/promotion/promotionreward.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="等級計算事件"/></a><div class="content"><a class="title" href="/2026/11/27/PromotionReward-%E7%AD%89%E7%B4%9A%E8%A8%88%E7%AE%97%E4%BA%8B%E4%BB%B6/" title="等級計算事件">等級計算事件</a><time datetime="2026-11-27T09:09:00.000Z" title="Created 2026-11-27 17:09:00">2026-11-27</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/15/PromotionReward-%E6%AD%A3%E5%BC%8F%E7%B5%A6%E5%88%B8%E5%9B%9E%E9%A5%8B%E8%A8%AD%E8%A8%88/" title="正式給券回饋設計"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/promotion/promotionreward.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="正式給券回饋設計"/></a><div class="content"><a class="title" href="/2026/11/15/PromotionReward-%E6%AD%A3%E5%BC%8F%E7%B5%A6%E5%88%B8%E5%9B%9E%E9%A5%8B%E8%A8%AD%E8%A8%88/" title="正式給券回饋設計">正式給券回饋設計</a><time datetime="2026-11-15T06:55:00.000Z" title="Created 2026-11-15 14:55:00">2026-11-15</time></div></div></div></div></div></div></main><footer id="footer" style="background-image: url('https://i.imgur.com/yZlXwed.png')"><div id="footer-wrap"><div class="copyright">&copy;2024 - 2026 By Allen</div><div class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div><div class="footer_custom_text">What you'll find out there is boundless freedom !</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="Read Mode"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="Toggle Between Light And Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Setting"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table Of Contents"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="Back To Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=4.13.0"></script><script src="/js/main.js?v=4.13.0"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"><script>(() => {
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>Author: </span><span class="post-copyright-info"><a href="https://allenlin000.github.io.git">Allen</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>Link: </span><span class="post-copyright-info"><a href="https://allenlin000.github.io.git/2026/10/08/Regular-Order-Queue/">https://allenlin000.github.io.git/2026/10/08/Regular-Order-Queue/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>Copyright Notice: </span><span class="post-copyright-info">All articles in this blog are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless stating additionally.</span></div></div><div class="tag_share"><div class="post-meta__tag-list"></div><div class="post_share"><div class="social-share" data-image="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/style/regular-purchase.png" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><div class="prev-post pull-left"><a href="/2026/09/24/Test-time/" title="in"><img class="cover" src="https://i.imgur.com/f2eWUWv.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="pagination-info"><div class="label">Previous</div><div class="prev_info">in</div></div></a></div><div class="next-post pull-right"><a href="/2026/10/12/Shopping-Cart-CalculateShoppingCartCheckoutPayShippingProcessor/" title="CalculateShoppingCartCheckoutPayShippingProcessor"><img class="cover" src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/shoppingcart/pay-delivery.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="pagination-info"><div class="label">Next</div><div class="next_info">CalculateShoppingCartCheckoutPayShippingProcessor</div></div></a></div></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="https://i.imgur.com/q4xr50n.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">Allen</div><div class="author-info__description"></div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">279</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">54</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">41</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/CHI-KEKE"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="https://github.com/CHI-KEKE" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:chilly37647@gmail.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">世界上總會有一些溫暖的小角落</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>Contents</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#regular-notify-queue-1"><span class="toc-number">1.</span> <span class="toc-text">誰收到定期購通知，誰負責把它送出去？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#regular-notify-queue-2"><span class="toc-number">2.</span> <span class="toc-text">一筆通知怎麼建立？下一期又怎麼算？</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#regular-notify-queue-2"><span class="toc-number">2.1.</span> <span class="toc-text">主表清走舊列後，下一輪查重會看到什麼？</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#regular-notify-queue-3"><span class="toc-number">3.</span> <span class="toc-text">誰負責首次發送，失敗後何時再試？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#regular-notify-queue-4"><span class="toc-number">4.</span> <span class="toc-text">同一筆通知為何仍可能送兩次？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#regular-notify-queue-5"><span class="toc-number">5.</span> <span class="toc-text">三個邊界，各補哪一塊保護？</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Post</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2027/03/16/DeepType-AI-Thinking-Hallucination/" title="Hallucination"><img src="https://raw.githubusercontent.com/CHI-KEKE/pics/refs/heads/main/AI/landing.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Hallucination"/></a><div class="content"><a class="title" href="/2027/03/16/DeepType-AI-Thinking-Hallucination/" title="Hallucination">Hallucination</a><time datetime="2027-03-16T03:10:11.000Z" title="Created 2027-03-16 11:10:11">2027-03-16</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/07/Language-live-buy-web-api/" title="LiveBuy 直播後台的多語系怎麼設計？"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/language/landing.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="LiveBuy 直播後台的多語系怎麼設計？"/></a><div class="content"><a class="title" href="/2026/12/07/Language-live-buy-web-api/" title="LiveBuy 直播後台的多語系怎麼設計？">LiveBuy 直播後台的多語系怎麼設計？</a><time datetime="2026-12-07T06:30:00.000Z" title="Created 2026-12-07 14:30:00">2026-12-07</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/07/Language-live-buy-web-api-pure/" title="LiveBuy 直播後台的多語系怎麼設計？"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/language/landing.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="LiveBuy 直播後台的多語系怎麼設計？"/></a><div class="content"><a class="title" href="/2026/12/07/Language-live-buy-web-api-pure/" title="LiveBuy 直播後台的多語系怎麼設計？">LiveBuy 直播後台的多語系怎麼設計？</a><time datetime="2026-12-07T06:30:00.000Z" title="Created 2026-12-07 14:30:00">2026-12-07</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/27/PromotionReward-%E7%AD%89%E7%B4%9A%E8%A8%88%E7%AE%97%E4%BA%8B%E4%BB%B6/" title="等級計算事件"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/promotion/promotionreward.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="等級計算事件"/></a><div class="content"><a class="title" href="/2026/11/27/PromotionReward-%E7%AD%89%E7%B4%9A%E8%A8%88%E7%AE%97%E4%BA%8B%E4%BB%B6/" title="等級計算事件">等級計算事件</a><time datetime="2026-11-27T09:09:00.000Z" title="Created 2026-11-27 17:09:00">2026-11-27</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/15/PromotionReward-%E6%AD%A3%E5%BC%8F%E7%B5%A6%E5%88%B8%E5%9B%9E%E9%A5%8B%E8%A8%AD%E8%A8%88/" title="正式給券回饋設計"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/promotion/promotionreward.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="正式給券回饋設計"/></a><div class="content"><a class="title" href="/2026/11/15/PromotionReward-%E6%AD%A3%E5%BC%8F%E7%B5%A6%E5%88%B8%E5%9B%9E%E9%A5%8B%E8%A8%AD%E8%A8%88/" title="正式給券回饋設計">正式給券回饋設計</a><time datetime="2026-11-15T06:55:00.000Z" title="Created 2026-11-15 14:55:00">2026-11-15</time></div></div></div></div></div></div></main><footer id="footer" style="background-image: url('https://i.imgur.com/yZlXwed.png')"><div id="footer-wrap"><div class="copyright">&copy;2024 - 2026 By Allen</div><div class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div><div class="footer_custom_text">What you'll find out there is boundless freedom !</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="Read Mode"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="Toggle Between Light And Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Setting"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table Of Contents"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="Back To Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=4.13.0"></script><script src="/js/main.js?v=4.13.0"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"><script>(() => {
   const $mermaid = document.querySelectorAll('#article-container .mermaid-wrap, #article-container pre.mermaid')
   if ($mermaid.length === 0) return
   const mermaidItems = Array.from($mermaid).map((item, index) => ({
