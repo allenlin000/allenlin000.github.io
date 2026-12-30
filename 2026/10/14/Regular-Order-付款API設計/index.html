@@ -7,7 +7,7 @@
 <meta property="og:locale">
 <meta property="og:image" content="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/style/regular-purchase.png">
 <meta property="article:published_time" content="2026-10-14T09:41:00.000Z">
-<meta property="article:modified_time" content="2026-12-30T07:48:49.167Z">
+<meta property="article:modified_time" content="2026-12-30T08:58:06.999Z">
 <meta property="article:author" content="Allen">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/style/regular-purchase.png"><link rel="shortcut icon" href="/img/kiwibird.png"><link rel="canonical" href="https://allenlin000.github.io.git/2026/10/14/Regular-Order-%E4%BB%98%E6%AC%BEAPI%E8%A8%AD%E8%A8%88/"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=4.13.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
@@ -55,7 +55,7 @@
   isHome: false,
   isHighlightShrink: false,
   isToc: true,
-  postUpdate: '2026-12-30 15:48:49'
+  postUpdate: '2026-12-30 16:58:06'
 }</script><script>(win=>{
       win.saveToLocal = {
         set: (key, value, ttl) => {
@@ -152,7 +152,7 @@
         }
       }
       detectApple()
-    })(window)</script><meta name="generator" content="Hexo 7.2.0"></head><body><div id="web_bg"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="https://i.imgur.com/q4xr50n.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">279</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">54</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">41</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> Music</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> Movie</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url('https://pub-d7e550ef212547d888a6e01348459946.r2.dev/style/regular-purchase.png')"><nav id="nav"><span id="blog-info"><a href="/" title="平屋慢生活"><span class="site-name">平屋慢生活</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> Music</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> Movie</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">定期購續期建單 API 的付款與期別回寫</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2026-10-14T09:41:00.000Z" title="Created 2026-10-14 17:41:00">2026-10-14</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-12-30T07:48:49.167Z" title="Updated 2026-12-30 15:48:49">2026-12-30</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Regular-Order/">Regular-Order</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="定期購續期建單 API 的付款與期別回寫"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><div class="tabs" id="regular-order-payment-api"><ul class="nav-tabs"><button type="button" class="tab  active" data-href="regular-order-payment-api-1">定期購續期建單全貌</button><button type="button" class="tab " data-href="regular-order-payment-api-2">SubscriptionOrderAutoGen 與重送</button><button type="button" class="tab " data-href="regular-order-payment-api-3">GetRegularOrderProcessor 檢查 Provider</button><button type="button" class="tab " data-href="regular-order-payment-api-4">GetRegularOrder 組虛擬購物車</button><button type="button" class="tab " data-href="regular-order-payment-api-5">GetPayProcess 準備付款 Context</button><button type="button" class="tab " data-href="regular-order-payment-api-6">四種付款方式建單與付款</button><button type="button" class="tab " data-href="regular-order-payment-api-7">信用卡定期購沿用的結帳資料</button><button type="button" class="tab " data-href="regular-order-payment-api-8">Worker 回寫本期結果</button></ul><div class="tab-contents"><div class="tab-item-content active" id="regular-order-payment-api-1"><style>
+    })(window)</script><meta name="generator" content="Hexo 7.2.0"></head><body><div id="web_bg"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="https://i.imgur.com/q4xr50n.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">279</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">54</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">41</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> Music</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> Movie</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url('https://pub-d7e550ef212547d888a6e01348459946.r2.dev/style/regular-purchase.png')"><nav id="nav"><span id="blog-info"><a href="/" title="平屋慢生活"><span class="site-name">平屋慢生活</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> Music</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> Movie</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">定期購續期建單 API 的付款與期別回寫</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2026-10-14T09:41:00.000Z" title="Created 2026-10-14 17:41:00">2026-10-14</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-12-30T08:58:06.999Z" title="Updated 2026-12-30 16:58:06">2026-12-30</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Regular-Order/">Regular-Order</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="定期購續期建單 API 的付款與期別回寫"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><div class="tabs" id="regular-order-payment-api"><ul class="nav-tabs"><button type="button" class="tab  active" data-href="regular-order-payment-api-1">定期購續期建單全貌</button><button type="button" class="tab " data-href="regular-order-payment-api-2">SubscriptionOrderAutoGen 與重送</button><button type="button" class="tab " data-href="regular-order-payment-api-3">GetRegularOrderProcessor 檢查 Provider</button><button type="button" class="tab " data-href="regular-order-payment-api-4">GetRegularOrder 組虛擬購物車</button><button type="button" class="tab " data-href="regular-order-payment-api-5">GetPayProcess 準備付款 Context</button><button type="button" class="tab " data-href="regular-order-payment-api-6">四種付款方式建單與付款</button><button type="button" class="tab " data-href="regular-order-payment-api-7">信用卡定期購沿用的結帳資料</button><button type="button" class="tab " data-href="regular-order-payment-api-8">Worker 回寫本期結果</button></ul><div class="tab-contents"><div class="tab-item-content active" id="regular-order-payment-api-1"><style>
 #article-container [id^="regular-order-payment-api-"] h2 { background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460); color:#fff; border-radius:12px; padding:16px 20px; margin-top:0; }
 #article-container [id^="regular-order-payment-api-"] h2:before { display:none; }
 #article-container [id^="regular-order-payment-api-"] h2 .headerlink { color:inherit; }
@@ -170,11 +170,11 @@
 }
 </style>
 
-<h2 id="定期購-Worker-送出本期資料，mweb-建單後回寫期別"><a href="#定期購-Worker-送出本期資料，mweb-建單後回寫期別" class="headerlink" title="定期購 Worker 送出本期資料，mweb 建單後回寫期別"></a>定期購 Worker 送出本期資料，mweb 建單後回寫期別</h2><div class="rpa-pay-diagram" role="img" aria-label="NMQ 執行 RegularCreateOrderJob，送本期定期購資料給 mweb。mweb 讀寫 ERPDB 的追蹤紀錄、建交易訂單並執行付款，Worker 依 API 結果回寫 PostgreSQL 的本期明細。">
+<h2 id="定期購-Worker-送出本期資料，mweb-建單後回寫期別"><a href="#定期購-Worker-送出本期資料，mweb-建單後回寫期別" class="headerlink" title="定期購 Worker 送出本期資料，mweb 建單後回寫期別"></a>定期購 Worker 送出本期資料，mweb 建單後回寫期別</h2><div class="rpa-pay-diagram" role="img" aria-label="NMQ 執行 RegularCreateOrderJob，送本期定期購資料給 mweb。mweb 讀寫 ERPDB 的追蹤紀錄、建交易訂單並執行付款，RegularCreateOrderJob 依 mweb 回應更新 PostgreSQL 的 regular_order_detail。">
 
 <div class="mermaid-wrap"><pre class="mermaid-src" hidden>
   flowchart TD
-  A[&quot;NMQ RegularCreateOrderJob&lt;br&gt;讀期別 rod_txid&quot;]
+  A[&quot;NMQ RegularCreateOrderJob&lt;br&gt;讀 regular_order_detail.rod_txid&quot;]
   B[&quot;mweb SubscriptionOrderAutoGen&quot;]
   C[&quot;ERPDB RegularOrderTracing&quot;]
   D[&quot;mweb GetRegularOrder&lt;br&gt;組虛擬購物車&quot;]
@@ -198,8 +198,7 @@
 
 </div>
 
-<p>「這期好了嗎？」定期購到了建單日，我跟著 NMQ 的 <code>RegularCreateOrderJob</code> 去問 mweb。Job 從 PostgreSQL 的 <code>regular_order_detail.rod_txid</code> 拿出 <code>T-01</code>，填成 <code>TraceId</code>，再用 <code>POST /webapi/tradesOrderV2/SubscriptionOrderAutoGen</code> 送本期資料。才走到門口就碰上一組迎賓小組：有的查追蹤紀錄，有的組購物車，有的才負責建單。</p>
-<p>我比誰都早把「好了」寫在紙上。mweb 問我指的是拿到 <code>TG／TS</code>、信用卡付款已經確認，還是 Worker 已把這一期記為成功。我何德何能，只問了五個字，手上突然多了三張要分開看的回條。</p>
+<p>「這期好了嗎？」負責追查續期的工程師問。到了建單日，NMQ 的 <code>RegularCreateOrderJob</code> 從 PostgreSQL 的 <code>regular_order_detail.rod_txid</code> 讀出 <code>T-01</code>，填進請求的 <code>TraceId</code>，再呼叫 mweb 的 <code>POST /webapi/tradesOrderV2/SubscriptionOrderAutoGen</code>。mweb 這組迎賓小組各有分工：<code>TradesOrderV2Controller</code> 查追蹤紀錄，<code>TradesOrderService</code> 準備購物車與付款 Context，<code>PayProcessService</code> 執行建單流程。</p>
 <table>
 <thead>
 <tr>
@@ -219,8 +218,7 @@
 <td>定期購本期處理結果</td>
 <td>PostgreSQL <code>regular_order_detail</code> 的訂單識別資料與 <code>rod_status</code></td>
 </tr>
-</tbody></table>
-<p>於是我把「好了」擦掉，改問「<code>T-01</code> 走到哪了？」mweb 把手一伸，先跟我要原來那張帶有 <code>TraceId</code> 的單子。</p></div><div class="tab-item-content" id="regular-order-payment-api-2"><h2 id="SubscriptionOrderAutoGen-如何檢查入口並重用既有訂單"><a href="#SubscriptionOrderAutoGen-如何檢查入口並重用既有訂單" class="headerlink" title="SubscriptionOrderAutoGen 如何檢查入口並重用既有訂單"></a>SubscriptionOrderAutoGen 如何檢查入口並重用既有訂單</h2><div class="rpa-pay-diagram" role="img" aria-label="入口先檢查來源與短期重複請求，再查 ERPDB Tracing 與定期購主單。Tracing Success 使用原訂單，其餘情境進建單流程。">
+</tbody></table></div><div class="tab-item-content" id="regular-order-payment-api-2"><h2 id="SubscriptionOrderAutoGen-如何檢查入口並重用既有訂單"><a href="#SubscriptionOrderAutoGen-如何檢查入口並重用既有訂單" class="headerlink" title="SubscriptionOrderAutoGen 如何檢查入口並重用既有訂單"></a>SubscriptionOrderAutoGen 如何檢查入口並重用既有訂單</h2><div class="rpa-pay-diagram" role="img" aria-label="TradesOrderV2Controller 檢查呼叫來源與短期重複請求，再依 TraceId 查 ERPDB RegularOrderTracing。追蹤狀態為 Success 時，mweb 用原本的 TG 和 TS 組回應。">
 
 <div class="mermaid-wrap"><pre class="mermaid-src" hidden>
   flowchart TD
@@ -242,56 +240,58 @@
 
 </div>
 
-<p>「我再送一次 <code>T-01</code>，你就會把原本那張回條再給我吧？」Controller 先看呼叫來源，接著才走 <code>BlockDuplicateRequest</code>。功能開啟時，它用動作名稱與 <code>TraceId</code> 做短期檢查，程式設定的期間是 60 秒。被攔下的請求會走 <code>NoMoreElmahException</code> 的錯誤回應。這一關過了，才到追蹤紀錄。</p>
-<p>「那我只看 <code>TraceId</code>，看到它出現就畫勾。」Controller 把表轉過來：「還在皮，要看 <code>StatusDef</code>。」它查 <code>ERPDB.dbo.RegularOrderTracing</code>，也依 <code>RegularOrderId</code> 讀 <code>ERPDB.dbo.RegularOrder</code>；此時連成功重送的流程也已先讀過主單。第一次收到 <code>T-01</code> 就插一列 <code>New</code>，執行日用當天，預計出貨日用請求的 <code>NextExpectShippingDate</code>。</p>
+<p>「<code>RegularCreateOrderJob</code> 再送一次 <code>T-01</code>，mweb 會回原本的 TG／TS 嗎？」工程師問同事。<code>TradesOrderV2Controller</code> 先檢查呼叫來源，接著執行 <code>BlockDuplicateRequest</code>。重複請求檢查開啟時，<code>BlockDuplicateRequest</code> 用 API 動作名稱和 <code>TraceId</code> 檢查 60 秒內的重複請求。判定重複時，<code>TradesOrderV2Controller</code> 走 <code>NoMoreElmahException</code> 的錯誤回應。</p>
+<p>「找到 <code>T-01</code> 就先勾建單成功？」工程師問。同事指著 <code>RegularOrderTracing_StatusDef</code> 說：「還在皮，這欄要是 <code>Success</code> 才能重用原訂單。」通過入口檢查後，<code>TradesOrderV2Controller</code> 依 <code>TraceId</code> 查 <code>ERPDB.dbo.RegularOrderTracing</code>，也依 <code>RegularOrderId</code> 讀 <code>ERPDB.dbo.RegularOrder</code>。查無追蹤紀錄時，<code>TradesOrderV2Controller</code> 在 <code>RegularOrderTracing</code> 插入一筆 <code>New</code>，執行日用當天，預計出貨日取請求的 <code>NextExpectShippingDate</code>。</p>
 <h3 id="SubscriptionOrderAutoGen-依-RegularOrderTracing-狀態決定是否建單"><a href="#SubscriptionOrderAutoGen-依-RegularOrderTracing-狀態決定是否建單" class="headerlink" title="SubscriptionOrderAutoGen 依 RegularOrderTracing 狀態決定是否建單"></a>SubscriptionOrderAutoGen 依 RegularOrderTracing 狀態決定是否建單</h3><table>
 <thead>
 <tr>
-<th>查到的狀態</th>
-<th>Controller 的動作</th>
+<th>ERPDB 的 <code>RegularOrderTracing.StatusDef</code></th>
+<th>mweb 的處理</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>查無紀錄</td>
-<td>插入 <code>New</code>，再建 Context 與交易訂單</td>
+<td><code>TradesOrderV2Controller</code> 插入一筆 <code>New</code> 追蹤紀錄，再請 <code>TradesOrderService</code> 準備付款 Context，交由 <code>PayProcessService</code> 建單</td>
 </tr>
 <tr>
 <td><code>Success</code></td>
-<td>用 Tracing 保存的 TG／TS 組回應，依 TG 重新讀取流程狀態，並組回應中的贈品結果</td>
+<td><code>TradesOrderService</code> 使用追蹤紀錄的 TG／TS，依 TG 重新查 <code>WebStoreDB.dbo.OrderSlaveFlow</code>，再組成含流程狀態和贈品結果的回應</td>
 </tr>
 <tr>
 <td><code>New</code>、<code>Fail</code> 或其他未達成功狀態</td>
-<td>進入本次建單流程</td>
+<td><code>TradesOrderV2Controller</code> 繼續準備本次付款 Context 並呼叫 <code>PayProcessService.CreateTradesOrder</code></td>
 </tr>
 </tbody></table>
-<p>我忍不住偷瞄同一筆重送的兩張回條。TG／TS 看起來一樣，<code>OrderSlaveFlowStatus</code> 卻是重新查回來的。「我真是個低俗的人。」說完又湊近一點，想知道上一次的建單回應究竟存了多少。Controller 只把追蹤列推過來，裡面有本次建單的識別資料和狀態。</p>
+<p>工程師把 <code>T-01</code> 原本的建單回應和重送回應並排。兩份回應的 TG／TS 相同，mweb 會重新查交易訂單的 <code>OrderSlaveFlowStatus</code>，再組出重送回應。</p>
 <h3 id="ERPDB-RegularOrderTracing-的更新時機"><a href="#ERPDB-RegularOrderTracing-的更新時機" class="headerlink" title="ERPDB.RegularOrderTracing 的更新時機"></a>ERPDB.RegularOrderTracing 的更新時機</h3><ul>
-<li><strong>建單方法返回並取得訂單識別資訊</strong>。Controller 寫 <code>Success</code> 及 TG／TS 的 ID、代碼。</li>
-<li><strong>一般例外</strong>。Controller 查到追蹤列時寫 <code>Fail</code>，回 <code>API0002</code>。</li>
-<li>**<code>NoMoreElmahException</code>**。Controller 直接回 <code>API0002</code>，沿用當下已保存的追蹤狀態。</li>
+<li><strong><code>PayProcessService.CreateTradesOrder</code> 完成並提供訂單識別資訊</strong>。<code>TradesOrderV2Controller</code> 把 <code>Success</code>、TG／TS 的 ID 和代碼寫入 <code>ERPDB.dbo.RegularOrderTracing</code>。</li>
+<li><strong>一般例外</strong>。<code>TradesOrderV2Controller</code> 查到對應的 Tracing 紀錄時，將該筆紀錄更新為 <code>Fail</code>，再向 Worker 回 <code>API0002</code>。</li>
+<li>**<code>NoMoreElmahException</code>**。<code>TradesOrderV2Controller</code> 向 Worker 回 <code>API0002</code>，沿用當下已保存的 Tracing 狀態。</li>
 </ul>
-<p>「那我看 Tracing 一眼，就知道 WebStoreDB 有沒有單了？」Controller 往兩邊各推一本帳。追蹤列寫成 <code>Success</code> 才能重用結果。若中斷卡在訂單寫入和 Tracing 更新之間，就把 WebStoreDB 的訂單與 ERPDB 的追蹤紀錄攤在一起看。</p></div><div class="tab-item-content" id="regular-order-payment-api-3"><h2 id="GetRegularOrderProcessor-先選主單來源，再核對-Provider"><a href="#GetRegularOrderProcessor-先選主單來源，再核對-Provider" class="headerlink" title="GetRegularOrderProcessor 先選主單來源，再核對 Provider"></a>GetRegularOrderProcessor 先選主單來源，再核對 Provider</h2><div class="rpa-pay-diagram" role="img" aria-label="mweb 以商店設定的 Provider 決定主單資料來源，再檢查主單條件。設定為 Nine1 以外的值時，另外核對門市與請求 Provider。">
+<p>「那 <code>T-01</code> 的 Tracing 還是 <code>New</code>，WebStoreDB 裡也會查不到訂單嗎？」工程師問。同事把兩邊的紀錄並排。如果流程停在寫入訂單之後、更新 Tracing 之前，工程師要分開查 WebStoreDB 的訂單和 ERPDB 的追蹤紀錄。</p></div><div class="tab-item-content" id="regular-order-payment-api-3"><h2 id="GetRegularOrderProcessor-先選主單來源，再核對-Provider"><a href="#GetRegularOrderProcessor-先選主單來源，再核對-Provider" class="headerlink" title="GetRegularOrderProcessor 先選主單來源，再核對 Provider"></a>GetRegularOrderProcessor 先選主單來源，再核對 Provider</h2><div class="rpa-pay-diagram" role="img" aria-label="GetRegularOrderProcessor 用 ShopDefault 的 Provider 選擇主單資料來源，核對主單的商店、狀態與會員。商店設定為其他 Provider 時，比對商店與 API 請求的 Provider，遇門市自取會先驗 StoreId。">
 
 <div class="mermaid-wrap"><pre class="mermaid-src" hidden>
   flowchart TD
   A[&quot;ShopDefault&lt;br&gt;商店 RegularOrderProvider&quot;]
-  Q[&quot;API 請求&lt;br&gt;RegularOrderProvider&quot;]
+  Q[&quot;SubscriptionOrderAutoGen 請求&lt;br&gt;RegularOrderProvider&quot;]
   A --&gt; B{&quot;商店設定是哪一種？&quot;}
   B --&gt;|&quot;GameBall／Nine1V2&quot;| C[&quot;讀 ERPDB CheckoutInfo&lt;br&gt;由請求欄位組主單&quot;]
   B --&gt;|&quot;其他值，含 Nine1&quot;| D[&quot;RegularOrderService.Get&lt;br&gt;載入 ERPDB 既有主單&quot;]
-  C --&gt; E[&quot;核對 ShopId、Ordering、MemberId&quot;]
+  C --&gt; E[&quot;GetRegularOrderProcessor&lt;br&gt;核對主單商店、狀態與會員&quot;]
   D --&gt; E
   E --&gt; F{&quot;商店設定為 Nine1？&quot;}
   F --&gt;|&quot;是&quot;| H[&quot;繼續驗商店與商品&quot;]
   F --&gt;|&quot;否&quot;| G[&quot;門市自取時先檢查門市&lt;br&gt;再比對兩個 Provider&quot;]
   Q --&gt; G
   G --&gt;|&quot;一致&quot;| H
-  G --&gt;|&quot;不同&quot;| X[&quot;拒絕本次建單，原因 Other&quot;]
+  G --&gt;|&quot;Provider 不同&quot;| X[&quot;停止建單，原因 Other&quot;]
+  G --&gt;|&quot;該門市無法自取&quot;| U[&quot;停止建單&lt;br&gt;LocationPickupNotAvailable&quot;]
   </pre></div>
 
 </div>
 
-<p>「這期好了嗎？」這次我才把 <code>T-01</code> 交出去，就聽見兩個地方都在喊 Provider。我先拿 <code>ShopDefault</code> 讀出的 <code>context.Data.RegularOrderProvider</code>。API 請求另報一個值，放在 <code>context.RegularOrderData.Data.Provider</code>。我把兩張牌翻過來，名稱一樣、來歷不同，這個精神狀態我一度以為它們兩個會互相點名。</p>
+<p>「商店設定是 <code>Nine1V2</code>，為什麼 <code>T-01</code> 還是被擋下？」負責追查續期的工程師把 <code>ShopDefault</code> 的商店設定和 <code>SubscriptionOrderAutoGen</code> 收到的 API 請求並排。商店設定是 <code>Nine1V2</code>，API 請求帶的是 <code>GameBall</code>。</p>
+<p><code>GetRegularOrderProcessor</code> 先用 <code>ShopDefault</code> 提供的 <code>context.Data.RegularOrderProvider</code> 選擇主單資料來源。<code>ShoppingCartV2Service</code> 把 API 請求的 <code>RegularOrderProvider</code> 放進 <code>context.RegularOrderData.Data.Provider</code>。<code>GetRegularOrderProcessor</code> 稍後比對商店設定與這個請求欄位。</p>
 <h3 id="GetRegularOrderProcessor-依商店設定選擇主單來源"><a href="#GetRegularOrderProcessor-依商店設定選擇主單來源" class="headerlink" title="GetRegularOrderProcessor 依商店設定選擇主單來源"></a>GetRegularOrderProcessor 依商店設定選擇主單來源</h3><table>
 <thead>
 <tr>
@@ -301,16 +301,25 @@
 </thead>
 <tbody><tr>
 <td><code>GameBall</code>、<code>Nine1V2</code></td>
-<td><code>GetCheckOutInfo</code> 讀 <code>ERPDB.dbo.RegularOrder.RegularOrder_CheckoutInfo</code>，再用請求資料組成主單 Entity</td>
+<td><code>GetRegularOrderProcessor</code> 呼叫 <code>RegularOrderService.GetCheckOutInfo</code> 讀取 <code>ERPDB.dbo.RegularOrder.RegularOrder_CheckoutInfo</code>，再用 API 請求資料組成主單 Entity</td>
 </tr>
 <tr>
 <td>其他值，包含 <code>Nine1</code></td>
-<td><code>RegularOrderService.Get</code> 讀取 <code>ERPDB.dbo.RegularOrder</code> 的既有主單</td>
+<td><code>GetRegularOrderProcessor</code> 依主單 ID 呼叫 <code>RegularOrderService.Get</code>，讀取 <code>ERPDB.dbo.RegularOrder</code> 的既有主單</td>
 </tr>
 </tbody></table>
-<p>我把主單遞上去，Processor 先念 <code>ShopId</code>、<code>StatusDef=Ordering</code>、<code>MemberId</code>。我三題都答完，正要走，它看了一眼商店設定。<code>Nine1</code> 直接接商店與商品檢查。其餘設定，遇到門市自取先驗門市可用，接著再讓商店和 API 各報一次 Provider。</p>
-<p>我拿「商店已是 <code>Nine1V2</code>、請求仍帶 <code>GameBall</code>」去問。「所以連付哪家金流也都由 Provider 決定？」</p>
-<p>「什麼都!?」<code>GetRegularOrderProcessor</code> 把這次請求停在 <code>Other</code>。請求先通過主單與 Provider 的檢查，後續購物車再用可供結帳的金物流選項決定付款方式。這一站連付款 Context 都還沒交出去，我先把自己的信用卡拿回來。</p></div><div class="tab-item-content" id="regular-order-payment-api-4"><h2 id="GetRegularOrder-如何把本期資料組成虛擬購物車"><a href="#GetRegularOrder-如何把本期資料組成虛擬購物車" class="headerlink" title="GetRegularOrder 如何把本期資料組成虛擬購物車"></a>GetRegularOrder 如何把本期資料組成虛擬購物車</h2><div class="rpa-pay-diagram" role="img" aria-label="定期購本期資料、商店設定與商品頁資料進入 GetRegularOrder，經過商品映射、贈品、金物流與配送日期後產出 ShoppingCartClientEntity。">
+<p><code>GetRegularOrderProcessor</code> 取得定期購主單後，會核對三個欄位。</p>
+<ul>
+<li>主單的 <code>ShopId</code> 是否與本次建單的商店一致。</li>
+<li>主單的 <code>StatusDef</code> 是否為 <code>Ordering</code>（訂購中）。</li>
+<li>主單的 <code>MemberId</code> 是否與本次建單的會員一致。</li>
+</ul>
+<p><code>GetRegularOrderProcessor</code> 接著依商店設定決定要做哪些檢查。</p>
+<ul>
+<li>**商店設定為 <code>Nine1</code>**。<code>GetRegularOrderProcessor</code> 接著驗商店與商品頁。</li>
+<li><strong>商店設定為其他 Provider</strong>。若 API 請求選門市自取，<code>GetRegularOrderProcessor</code> 先依請求的 <code>StoreId</code> 確認該門市能否自取。門市無法自取時，<code>GetRegularOrderProcessor</code> 拋出原因為 <code>LocationPickupNotAvailable</code> 的例外。通過門市檢查或選用其他配送方式時，<code>GetRegularOrderProcessor</code> 再比對商店設定與 API 請求的 Provider，一致才繼續驗商店與商品頁。</li>
+</ul>
+<p><code>T-01</code> 的商店設定是 <code>Nine1V2</code>，API 請求帶的是 <code>GameBall</code>。<code>GetRegularOrderProcessor</code> 在比對 Provider 時發現兩個值不同，拋出原因為 <code>Other</code> 的 <code>RegularOrderException</code>，停止這次續期建單。</p></div><div class="tab-item-content" id="regular-order-payment-api-4"><h2 id="GetRegularOrder-如何把本期資料組成虛擬購物車"><a href="#GetRegularOrder-如何把本期資料組成虛擬購物車" class="headerlink" title="GetRegularOrder 如何把本期資料組成虛擬購物車"></a>GetRegularOrder 如何把本期資料組成虛擬購物車</h2><div class="rpa-pay-diagram" role="img" aria-label="ShoppingCartV2Service 建立購物車 Context，GetRegularOrderProcessor 用本期定期購資料和商品頁資料組車，RegularOrderGiftPrepareProcessor 準備本期贈品。GetRegularOrder Pipeline 完成後，TradesOrderService 取得 ShoppingCartClientEntity。">
 
 <div class="mermaid-wrap"><pre class="mermaid-src" hidden>
   flowchart TD
@@ -322,44 +331,44 @@
   A --&gt; C
   B --&gt; D
   C --&gt; D[&quot;GetRegularOrderProcessor&lt;br&gt;映射購物車商品&quot;]
-  D --&gt; E[&quot;同一 Pipeline&lt;br&gt;贈品、可用金物流、運費與配送&quot;]
+  D --&gt; E[&quot;GetRegularOrder Pipeline&lt;br&gt;準備贈品、計算可用金物流&quot;]
   E --&gt; F[&quot;ShoppingCartClientEntity&quot;]
   </pre></div>
 
 </div>
 
-<p>「我都看在眼裡。」我指著商品頁的價格，以為這一期也會照那張價目表收。<code>GetRegularOrderProcessor</code> 把主單翻過來，<code>AssingShoppingCartInfo</code> 拿的是本期定期購主單價格。商品頁還有工作，它交出可販售的 SKU、商品資料和原先支援的金物流，Processor 再把主單的數量與出貨日放進去。</p>
-<p>「加碼！這一期還有贈品呢？」我把請求中的贈品欄也遞過去。購物車帶著 <code>SubscriptionGiftItems</code> 往下一站走。<code>RegularOrderGiftPrepareProcessor</code> 接手準備贈品，後面的 Processor 再檢查配送、付款選項和可結帳組合。</p>
+<p>「我都看在眼裡，商品頁上有寫價格。」工程師指著網頁，問這期會用哪個金額。<code>GetRegularOrderProcessor</code> 的 <code>AssingShoppingCartInfo</code> 以定期購資料的價格和數量組購物車。商品頁資料則提供可販售的 SKU、商品資訊和原本支援的金物流。<code>GetRegularOrderProcessor</code> 也會把本期預計出貨日帶進購物車。</p>
+<p>「加碼！<code>T-01</code> 的 API 請求還有 <code>GiftItems</code>。」工程師翻到本期贈品欄。<code>GetRegularOrderProcessor</code> 把 <code>GiftItems</code> 複製成購物車的 <code>SubscriptionGiftItems</code>，供 <code>RegularOrderGiftPrepareProcessor</code> 準備本期贈品。<code>GetRegularOrder</code> Pipeline 再由 <code>GetPayTypeIsAvaliableProcessor</code> 取得購物車可用的付款方式，由 <code>CalculateShoppingCartCheckoutPayShippingV2Processor</code> 算出可用的金物流組合。</p>
 <table>
 <thead>
 <tr>
-<th>資料從哪裡來</th>
-<th>組出什麼</th>
+<th>資料來源</th>
+<th>處理者與購物車資料</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>主單與本期請求</td>
-<td>商品頁、SKU、價格、數量與下次預計出貨日</td>
+<td>定期購主單與本期 API 請求</td>
+<td><code>GetRegularOrderProcessor</code> 取得商品頁、SKU、價格、數量和下次預計出貨日，填入購物車資料</td>
 </tr>
 <tr>
 <td>商品頁與主單的金物流設定</td>
-<td>先取商品頁可用選項。新版路徑再依主單指定類型篩選，按物流溫層形成 <code>SalePageGroupList</code></td>
+<td><code>GetRegularOrderProcessor</code> 先取商品頁可用選項。商店設定走新版路徑時，<code>GetRegularOrderProcessor</code> 再依主單指定類型篩選，按物流溫層組成 <code>SalePageGroupList</code></td>
 </tr>
 <tr>
-<td>後續 <code>GetRegularOrder</code> Processor</td>
-<td>處理金物流交集、運費、金額限制、預選結帳方式、配送日期與供應商物流代碼</td>
+<td><code>ShoppingCartV2Context</code> 的購物車資料</td>
+<td><code>GetRegularOrder</code> Pipeline 計算金物流交集、運費、金額限制、預選結帳方式、配送日期與供應商物流代碼</td>
 </tr>
 <tr>
 <td><code>shoppingCartContext.Data</code></td>
-<td><code>ShoppingCartClientEntity</code>。帶 <code>RegularOrderProvider</code>，GameBall／Nine1V2 路徑另帶 <code>RegularOrderCheckoutInfo</code></td>
+<td><code>TradesOrderService</code> 取得 <code>ShoppingCartClientEntity</code>。購物車帶 <code>RegularOrderProvider</code>，<code>GameBall</code>／<code>Nine1V2</code> 另帶 <code>RegularOrderCheckoutInfo</code></td>
 </tr>
 </tbody></table>
 <h3 id="GetRegularOrderProcessor-何時停止續期建單"><a href="#GetRegularOrderProcessor-何時停止續期建單" class="headerlink" title="GetRegularOrderProcessor 何時停止續期建單"></a>GetRegularOrderProcessor 何時停止續期建單</h3><ul>
-<li><strong>此次 Processor 略過</strong>。缺 <code>RegularOrderData</code> 或主單 ID 為 0 時，這支 Processor 直接返回。</li>
-<li><strong>結束 Pipeline</strong>。後面的 Processor 在等商品清單。若查不到仿購物車商品頁資料，或清單上的商品全數售完，<code>GetRegularOrderProcessor</code> 會用 <code>context.IsFinish=true</code> 叫大家先停。</li>
-<li><strong>拋出購物車例外</strong>。可售商品缺可用金流、缺可用物流，或物流同時有多個溫層時，由轉換步驟回報錯誤。</li>
+<li>**略過 <code>GetRegularOrderProcessor</code>**。購物車 Context 缺 <code>RegularOrderData</code>，或 <code>RegularOrderData.Id</code> 為 0 時，<code>GetRegularOrderProcessor</code> 直接返回。</li>
+<li><strong>結束 <code>GetRegularOrder</code> Pipeline</strong>。<code>GetRegularOrderProcessor</code> 查不到組車用的商品頁資料，或商品全數售完時，會設定 <code>context.IsFinish=true</code>。</li>
+<li><strong>拋出購物車例外</strong>。<code>GetRegularOrderProcessor</code> 轉換可售商品時，若缺可用金流、缺可用物流，或物流同時有多個溫層，會回報組車錯誤。</li>
 </ul>
-<p>我把這份購物車當成結帳收據舉起來。<code>TradesOrderService</code> 又把它收回去：「還要裝成付款 Context。你上次叫我幫忙買東西，也只給我一張清單。」</p></div><div class="tab-item-content" id="regular-order-payment-api-5"><h2 id="GetPayProcess-如何選付款流程並補上本期資料"><a href="#GetPayProcess-如何選付款流程並補上本期資料" class="headerlink" title="GetPayProcess 如何選付款流程並補上本期資料"></a>GetPayProcess 如何選付款流程並補上本期資料</h2><div class="rpa-pay-diagram rpa-pay-sequence" role="img" aria-label="TradesOrderService 將虛擬購物車交給 PayProcessService。服務暫存 Context，執行 GetPayProcess 後返回，外層才覆寫收件及發票資料。">
+<p>「<code>T-01</code> 已經有購物車，可以建單了嗎？」工程師問。<code>TradesOrderService</code> 先把 <code>ShoppingCartClientEntity</code> 和 <code>MemberId</code> 傳給 <code>PayProcessService</code>，準備本期的付款 Context。</p></div><div class="tab-item-content" id="regular-order-payment-api-5"><h2 id="GetPayProcess-如何選付款流程並補上本期資料"><a href="#GetPayProcess-如何選付款流程並補上本期資料" class="headerlink" title="GetPayProcess 如何選付款流程並補上本期資料"></a>GetPayProcess 如何選付款流程並補上本期資料</h2><div class="rpa-pay-diagram rpa-pay-sequence" role="img" aria-label="TradesOrderService 將購物車和 MemberId 傳給 PayProcessService。PayProcessService 暫存付款 Context 並執行 GetPayProcess，將付款 Context 回傳給 TradesOrderService，由 TradesOrderService 補本期收件與發票資訊。">
 
 <div class="mermaid-wrap"><pre class="mermaid-src" hidden>
   sequenceDiagram
@@ -378,8 +387,9 @@
 
 </div>
 
-<p>「這期好了嗎？」我看見新的 <code>UniqueKey</code> 就準備回答。<code>PayProcessService.GetProcessContextForRegularOrderPay</code> 問我指哪一串。我把 <code>TraceId</code>、<code>UniqueKey</code> 和有的沒的一起攤開。它先收下購物車與會員，產生這次付款 Context 的 <code>UniqueKey</code>／<code>ContextId</code>，把 <code>TraceId</code> 留給原來那筆建單請求追蹤。</p>
-<p>我想把空的 <code>SalePageGroupList</code> 也拿去排隊。服務先核對商品群組，這格空的就回「購物車不得為空」。有內容後，服務才補上 V2 購物車版本、拆單設定、<code>RegularOrderProvider</code>、<code>IsRegularOrderAutoGen</code> 和 <code>RegularOrderCheckoutInfo</code>，用 <code>UserDataHelper.Save</code> 暫存。換 <code>GetPayProcessDataProcessor</code> 接手時，它載回這包資料，沿 <code>SelectedCheckoutPayTypeGroup.StatisticsTypeDef → PayProfileType → PayProcessFlowType</code> 指出下一站。</p>
+<p>「這期好了嗎？」工程師看到付款 Context 多了一個 <code>UniqueKey</code>，就把 <code>T-01</code>、<code>UniqueKey</code> 和有的沒的一起查。同事把兩個值各自圈起來。Worker 送出的 <code>TraceId</code> 用來追查續期建單請求。<code>PayProcessService.GetProcessContextForRegularOrderPay</code> 則為本期付款 Context 產生 <code>UniqueKey</code>，也將同一個值填入 <code>ContextId</code>。</p>
+<p><code>PayProcessService</code> 收到 <code>TradesOrderService</code> 傳來的購物車與會員 ID，先檢查購物車的 <code>SalePageGroupList</code>。購物車缺商品群組時，<code>PayProcessService</code> 拋出「購物車不得為空」。商品群組有資料時，<code>PayProcessService</code> 建立 V2 付款 Context，存入商店拆單設定、<code>RegularOrderProvider</code>、<code>IsRegularOrderAutoGen</code> 和 <code>RegularOrderCheckoutInfo</code>，再交給 <code>UserDataHelper.Save</code> 暫存。</p>
+<p><code>GetPayProcessDataProcessor</code> 用 <code>MemberId</code> 和 <code>UniqueKey</code> 從 <code>UserDataHelper</code> 讀回 <code>PayProcessContextEntity</code>，再用購物車的 <code>SelectedCheckoutPayTypeGroup.StatisticsTypeDef</code> 對應 <code>PayProfileType</code>，再選出本期的 <code>PayProcessFlowType</code>。</p>
 <h3 id="GetPayProcess-Pipeline-如何還原資料、選流程並驗證"><a href="#GetPayProcess-Pipeline-如何還原資料、選流程並驗證" class="headerlink" title="GetPayProcess Pipeline 如何還原資料、選流程並驗證"></a>GetPayProcess Pipeline 如何還原資料、選流程並驗證</h3><table>
 <thead>
 <tr>
@@ -404,12 +414,12 @@
 <td><code>ValidateProcessDataProcessor</code>、<code>MaskProcessDataProcessor</code></td>
 </tr>
 </tbody></table>
-<p>我在旁邊默默潛水，看著本期的收件地址還沒補上，還以為 <code>GetLastOrderInfoProcessor</code> 會替內部訂單沿用上一筆。Context 一回到 <code>TradesOrderService</code>，它才從定期購資料覆寫收件人。符合條件時處理馬來西亞發票；請求有統編時再補 <code>MemberInvoice</code> 的 Email、統編與抬頭。</p>
+<p>「本期收件地址在哪一步填？」在旁邊默默潛水的同事看完 Pipeline 清單，指著 <code>GetLastOrderInfoProcessor</code> 問。<code>PayProcessService</code> 把付款 Context 傳回 <code>TradesOrderService</code> 後，<code>TradesOrderService</code> 才用定期購資料覆寫收件人。符合馬來西亞發票條件時，<code>TradesOrderService</code> 會處理發票。API 請求有統編時，<code>TradesOrderService</code> 也會把 Email、統編與抬頭填入 <code>MemberInvoice</code>。</p>
 <table>
 <thead>
 <tr>
-<th>已選付款方式</th>
-<th><code>PayProcessFlowType</code></th>
+<th>購物車已選付款方式</th>
+<th><code>GetPayProcessDataProcessor</code> 選出的 <code>PayProcessFlowType</code></th>
 </tr>
 </thead>
 <tbody><tr>
@@ -433,7 +443,7 @@
 <td>先依 Family、SevenEleven、HiLife 或 OKmart 設付款類型，再走 <code>ShopProcess</code></td>
 </tr>
 </tbody></table>
-<p>這張紙到此才寫完付款流程類型。我滿心以為終於要收錢，<code>CreateTradesOrder</code> 先把我叫去看真正落地的訂單。</p></div><div class="tab-item-content" id="regular-order-payment-api-6"><h2 id="CreateTradesOrder-如何分派信用卡、第三方付款與貨到付款"><a href="#CreateTradesOrder-如何分派信用卡、第三方付款與貨到付款" class="headerlink" title="CreateTradesOrder 如何分派信用卡、第三方付款與貨到付款"></a>CreateTradesOrder 如何分派信用卡、第三方付款與貨到付款</h2><div class="rpa-pay-diagram" role="img" aria-label="依 FlowType 選 Pipeline，三類流程都經過 CreateTradesOrderProcessor。一般信用卡接 3DS 和授權，Stripe 與 Razer 接第三方付款，貨到付款交給轉單工作。">
+<p><code>TradesOrderService</code> 將備妥的 <code>PayProcessContextEntity</code> 回傳給 <code>TradesOrderV2Controller</code>。Controller 再呼叫 <code>PayProcessService.CreateTradesOrder</code> 建立交易訂單。</p></div><div class="tab-item-content" id="regular-order-payment-api-6"><h2 id="CreateTradesOrder-如何分派信用卡、第三方付款與貨到付款"><a href="#CreateTradesOrder-如何分派信用卡、第三方付款與貨到付款" class="headerlink" title="CreateTradesOrder 如何分派信用卡、第三方付款與貨到付款"></a>CreateTradesOrder 如何分派信用卡、第三方付款與貨到付款</h2><div class="rpa-pay-diagram" role="img" aria-label="PayProcessService 依 PayProcessFlowType 選建單 Pipeline。CreateTradesOrderProcessor 先寫 WebStoreDB 交易訂單。一般信用卡交給 3DS 和授權 Processor，Stripe 與 Razer 交給 ThirdPartyPayApiProcessor，貨到付款由 TransferOrderProcessor 建立 ERP 轉單任務。">
 
 <div class="mermaid-wrap"><pre class="mermaid-src" hidden>
   flowchart TD
@@ -447,7 +457,7 @@
 
 </div>
 
-<p>我拿著同一個 <code>T-01</code> 跟進 <code>CreateTradesOrder</code>。四種付款方式看起來都會經過 <code>CreateTradesOrderProcessor</code>，我說乾脆把初始狀態填成同一個。付款 Processor 看了我一眼。現主時，被寫進 WebStoreDB 的是交易訂單和 <code>OrderSlaveFlow_StatusDef</code>，接下來是哪一站要動這列，得看前面選好的 Pipeline。</p>
+<p>「四種付款方式都會寫入 <code>OrderSlaveFlow</code>，初始狀態也一樣嗎？」工程師問。<code>CreateTradesOrderProcessor</code> 會把交易訂單和 <code>OrderSlaveFlow_StatusDef</code> 寫入 WebStoreDB。工程師要查哪個 Processor 接手，得回頭看 <code>PayProcessService</code> 為 <code>T-01</code> 選了哪條付款 Pipeline。</p>
 <h3 id="建單當下的-OrderSlaveFlow-狀態"><a href="#建單當下的-OrderSlaveFlow-狀態" class="headerlink" title="建單當下的 OrderSlaveFlow 狀態"></a>建單當下的 OrderSlaveFlow 狀態</h3><table>
 <thead>
 <tr>
@@ -468,22 +478,22 @@
 </tr>
 <tr>
 <td>Razer 信用卡</td>
-<td>定期購自動建單 <code>WaitingToTrans</code>。一般結帳該分支會設 <code>WaitingToPay</code></td>
-<td><code>ThirdPartyPayApiProcessor</code> 交給 Razer 通道</td>
+<td>定期購自動建單 <code>WaitingToTrans</code>。一般結帳的 <code>CreateTradesOrderProcessor</code> 在 Razer 分支會設 <code>WaitingToPay</code></td>
+<td><code>ThirdPartyPayApiProcessor</code> 呼叫 <code>ITradesOrderPaymentService.ProcessPayment</code> 處理本筆 Razer 付款</td>
 </tr>
 <tr>
 <td>貨到付款</td>
 <td><code>WaitingToTrans</code></td>
-<td><code>TransferOrderProcessor</code> 排入 ERP 轉單，收款交給交付流程</td>
+<td><code>TransferOrderProcessor</code> 建立 ERP 轉單任務，貨到付款於交付時收款</td>
 </tr>
 </tbody></table>
-<p>我看著貨到付款那張排程回執，又想唸口號：「任務出得去，轉單結果才回得來。」<code>TransferOrderProcessor</code> 給我的答案是 Task 名。<code>TransferOrderV2.Enabled=Enable</code> 排 <code>TransferOrderToERP</code>，另一個設定分支排 <code>TransToERPTmp</code>。接到收件確認時，我現在會問是在說 mweb 建單，還是 ERP 已做完它那一站。</p>
+<p>「任務出得去，轉單結果才回得來。」工程師看著貨到付款的轉單排程，問同事該查哪個 Task。<code>TransferOrderProcessor</code> 在 <code>TransferOrderV2.Enabled=Enable</code> 時建立 <code>TransferOrderToERP</code> 任務，另一個設定分支會建立 <code>TransToERPTmp</code> 任務。要確認 ERP 已完成轉單，工程師要沿著這筆轉單任務追查。</p>
 <h3 id="CreateTradesOrder-各付款分支的失敗與待付款處理"><a href="#CreateTradesOrder-各付款分支的失敗與待付款處理" class="headerlink" title="CreateTradesOrder 各付款分支的失敗與待付款處理"></a>CreateTradesOrder 各付款分支的失敗與待付款處理</h3><ul>
 <li><strong>一般信用卡授權失敗</strong>。<code>AuthProcessor</code> 走訂單取消處理。</li>
 <li>**第三方付款回 <code>Fail</code>**。<code>ThirdPartyPayApiProcessor</code> 拋出流程狀態例外。</li>
-<li>**第三方付款回 <code>Pending</code>**。輪到我拿著 TG 想交差時，<code>TradesOrderPaymentService</code> 把流程欄位改成 <code>WaitingToPay</code>。API 回應讀到這一格，會把待付款的消息帶回去。</li>
+<li>**第三方付款回 <code>Pending</code>**。<code>TradesOrderPaymentService</code> 將本筆 <code>OrderSlaveFlow_StatusDef</code> 改為 <code>WaitingToPay</code>。mweb 讀取這個狀態，放進回給 Worker 的 <code>OrderSlaveFlowStatus</code>。</li>
 </ul>
-<p>我剛想把註冊清單上的 <code>TransferOrderProcessor</code>、<code>CreateRegularOrderProcessor</code>、<code>AfterOrderProcessor</code> 全劃成已執行。這回 <code>context.IsFinish</code> 和例外條件先被拿來對照，每一個勾要看程式是否真的走到。<code>CreateRegularOrderProcessor</code> 遇到這種內部建單來源會直接返回，首次訂閱資料還是去原本保存的地方找。</p></div><div class="tab-item-content" id="regular-order-payment-api-7"><h2 id="首次訂閱的-CheckoutInfo-如何交給本期金流"><a href="#首次訂閱的-CheckoutInfo-如何交給本期金流" class="headerlink" title="首次訂閱的 CheckoutInfo 如何交給本期金流"></a>首次訂閱的 CheckoutInfo 如何交給本期金流</h2><div class="rpa-pay-diagram" role="img" aria-label="首次結帳保存 ERPDB RegularOrder_CheckoutInfo，下一期組車讀回，準備付款 Context 後由 Nine1Payment、Stripe 或 Razer 各取需要的欄位。">
+<p>工程師在 Pipeline 清單看到 <code>TransferOrderProcessor</code>、<code>CreateRegularOrderProcessor</code> 和 <code>AfterOrderProcessor</code>，同事提醒他先對照 <code>context.IsFinish</code> 與例外條件，再確認這次建單實際走到哪個 Processor。<code>CreateRegularOrderProcessor</code> 收到這種內部排程來源時會直接返回。後面要找首次訂閱保存的付款資料，可到 <code>ERPDB.dbo.RegularOrder.RegularOrder_CheckoutInfo</code> 查。</p></div><div class="tab-item-content" id="regular-order-payment-api-7"><h2 id="首次訂閱的-CheckoutInfo-如何交給本期金流"><a href="#首次訂閱的-CheckoutInfo-如何交給本期金流" class="headerlink" title="首次訂閱的 CheckoutInfo 如何交給本期金流"></a>首次訂閱的 CheckoutInfo 如何交給本期金流</h2><div class="rpa-pay-diagram" role="img" aria-label="CreateRegularOrderProcessor 在首次訂閱時保存 ERPDB RegularOrder_CheckoutInfo。下一期由 GetRegularOrderProcessor 讀回，再由 PayProcessService 放入本期付款 Context，供 Nine1Payment、Stripe 或 Razer 取值。">
 
 <div class="mermaid-wrap"><pre class="mermaid-src" hidden>
   flowchart TD
@@ -494,15 +504,15 @@
   A --&gt;|&quot;GetCheckOutInfo 產出保存資料&quot;| B
   B --&gt;|&quot;GetCheckOutInfo 讀回&quot;| C
   C --&gt;|&quot;建立付款 Context&quot;| D
-  D --&gt;|&quot;寫 PaymentInfo&quot;| E[&quot;一般卡 Nine1Payment&quot;]
-  D --&gt;|&quot;客戶與付款方式&quot;| F[&quot;Stripe&quot;]
-  D --&gt;|&quot;卡片 Token 與聯絡資料&quot;| G[&quot;Razer&quot;]
+  D --&gt;|&quot;沿用信用卡資料&quot;| E[&quot;ArrangeDataProcessor&lt;br&gt;寫 PaymentInfo.CreditCardInfo&quot;]
+  D --&gt;|&quot;取客戶與付款方式&quot;| F[&quot;StripePayChannelService&quot;]
+  D --&gt;|&quot;取卡片 Token 與聯絡資料&quot;| G[&quot;RazerPayChannelService&quot;]
   </pre></div>
 
 </div>
 
-<p>一開始我看見三份資料都從同一格 <code>RegularOrder_CheckoutInfo</code> 出來，就把它們叫成「那個 Token」。Razer 問我要的是卡片 Token，Stripe 在旁邊等客戶和付款方式。我才剛想拿 Stripe 的欄位名去喊 Razer，就自己先承認，這種找法有點新手村。</p>
-<p>我問這包東西是誰留下的。對 <code>GameBall</code>／<code>Nine1V2</code>，首次的一般結帳建立訂閱時，<code>CreateRegularOrderProcessor</code> 的 <code>GetCheckOutInfo</code> 已把它收進 <code>ERPDB.dbo.RegularOrder.RegularOrder_CheckoutInfo</code>。本期換 <code>RegularOrderService.GetCheckOutInfo</code> 打開那格，購物車接過 <code>RegularOrderCheckoutInfo</code> 再傳給付款 Context。Context 以 <code>IsRegularOrderAutoGen</code> 向通道報上這次來意。</p>
+<p>「Stripe 和 Razer 都從 <code>RegularOrder_CheckoutInfo</code> 讀資料，查哪個欄位？」工程師把兩種通道的欄位並排。Stripe 需要客戶 ID 與付款方式，Razer 需要卡片 Token 與聯絡資料。工程師剛用 Stripe 的 <code>customer_id</code> 查 Razer 的付款資料，就笑說這個找法有點新手村。</p>
+<p>首次透過一般結帳建立 <code>GameBall</code>／<code>Nine1V2</code> 訂閱時，<code>CreateRegularOrderProcessor</code> 使用 <code>GetCheckOutInfo</code> 整理結帳資料，存進 <code>ERPDB.dbo.RegularOrder.RegularOrder_CheckoutInfo</code>。到了續期，<code>GetRegularOrderProcessor</code> 呼叫 <code>RegularOrderService.GetCheckOutInfo</code> 讀回保存的資料，再放進購物車的 <code>RegularOrderCheckoutInfo</code>。<code>PayProcessService</code> 把購物車的 <code>RegularOrderCheckoutInfo</code> 複製到本期付款 Context，並設定 <code>IsRegularOrderAutoGen=true</code>。</p>
 <h3 id="Nine1Payment、Stripe-與-Razer-各自讀取的結帳資料"><a href="#Nine1Payment、Stripe-與-Razer-各自讀取的結帳資料" class="headerlink" title="Nine1Payment、Stripe 與 Razer 各自讀取的結帳資料"></a>Nine1Payment、Stripe 與 Razer 各自讀取的結帳資料</h3><table>
 <thead>
 <tr>
@@ -512,7 +522,7 @@
 </thead>
 <tbody><tr>
 <td>一般信用卡的 Nine1Payment 分支</td>
-<td><code>ArrangeDataProcessor</code> 將保存資料放進 <code>PaymentInfo.CreditCardInfo</code>，交給 <code>AuthProcessor</code>。其他 Gateway 依各自分支取值</td>
+<td><code>ArrangeDataProcessor</code> 將保存的信用卡結帳資料放進 <code>PaymentInfo.CreditCardInfo</code>，供 <code>AuthProcessor</code> 授權</td>
 </tr>
 <tr>
 <td>Stripe</td>
@@ -523,16 +533,16 @@
 <td><code>RazerPayChannelService</code> 把 <code>credit_card_token</code> 映射為 <code>card_token</code>，並帶 <code>card_user_email</code>、<code>card_user_fullname</code>、<code>card_user_phone</code></td>
 </tr>
 </tbody></table>
-<p>我只看見 Stripe 那張 <code>off_session</code>，就說「那你每次都可以直接過關吧？」它把付款服務的回應擺回面前。「你只是想臭人家吧。」這個旗標說的是付款請求的模式，是否需要進一步處理仍看支付結果。Razer 那份也一樣，保存的卡片資料填好了，這期付款還在等通道回答。</p></div><div class="tab-item-content" id="regular-order-payment-api-8"><h2 id="RegularCreateOrderJob-與-Pending-Job-如何回寫期別"><a href="#RegularCreateOrderJob-與-Pending-Job-如何回寫期別" class="headerlink" title="RegularCreateOrderJob 與 Pending Job 如何回寫期別"></a>RegularCreateOrderJob 與 Pending Job 如何回寫期別</h2><div class="rpa-pay-diagram" role="img" aria-label="Worker 先檢查 API 與回應成功，再看 OrderSlaveFlowStatus。失敗、本期 Pending、成功三路分別更新 PostgreSQL 本期明細。Pending 後續由 RegularCheckPendingPaymentJob 查 SCM。">
+<p>「<code>off_session=true</code>，Stripe 這期就能直接扣款成功？」工程師問。同事請工程師核對 Stripe 的付款回應。<code>StripePayChannelService</code> 用 <code>off_session</code> 標示付款請求的模式，付款結果仍以通道實際回應為準。</p></div><div class="tab-item-content" id="regular-order-payment-api-8"><h2 id="RegularCreateOrderJob-與-Pending-Job-如何回寫期別"><a href="#RegularCreateOrderJob-與-Pending-Job-如何回寫期別" class="headerlink" title="RegularCreateOrderJob 與 Pending Job 如何回寫期別"></a>RegularCreateOrderJob 與 Pending Job 如何回寫期別</h2><div class="rpa-pay-diagram" role="img" aria-label="RegularCreateOrderJob 依 mweb 建單回應與 OrderSlaveFlowStatus 更新 PostgreSQL regular_order_detail。Pending 由 RegularCheckPendingPaymentJob 帶商店 ID 和 TG Code 查 SCM，再比對本期 TS Code。">
 
 <div class="mermaid-wrap"><pre class="mermaid-src" hidden>
   flowchart TD
   A[&quot;RegularCreateOrderJob&lt;br&gt;取得 mweb 回應&quot;]
   A --&gt; B{&quot;API0001 且 Data.Status&#x3D;Success？&quot;}
-  B --&gt;|&quot;否／無資料&quot;| F[&quot;記錄失敗與原因&quot;]
+  B --&gt;|&quot;否／無資料&quot;| F[&quot;更新 regular_order_detail&lt;br&gt;記錄失敗與原因&quot;]
   B --&gt;|&quot;是&quot;| C{&quot;OrderSlaveFlowStatus&lt;br&gt;為 WaitingToPay？&quot;}
   C --&gt;|&quot;是&quot;| P[&quot;本期記 Pending&lt;br&gt;保存 TG／TS&quot;]
-  C --&gt;|&quot;否&quot;| S[&quot;本期記 Success&lt;br&gt;更新主單週期與 Map&quot;]
+  C --&gt;|&quot;否&quot;| S[&quot;本期記 Success&lt;br&gt;更新週期與 regular_order_map&quot;]
   P --&gt; W[&quot;RegularCheckPendingPaymentJob&lt;br&gt;後續查 SCM 訂單&quot;]
   W --&gt;|&quot;符合成功條件&quot;| S
   W --&gt;|&quot;屬失敗情境&quot;| F
@@ -546,8 +556,8 @@
 
 </div>
 
-<p>這一次 <code>T-01</code> 拿到了 TG／TS，Tracing 也已經寫 <code>Success</code>。我把兩張回條夾起來，打算一口氣把三本帳都劃成成功。看到 API 又回了一個 <code>WaitingToPay</code>，才發現自己有點玩過頭了。mweb 組回應時用 TG 到 <code>WebStoreDB.dbo.OrderSlaveFlow</code> 讀有效列的 <code>OrderSlaveFlow_StatusDef</code>。那欄有自己的故事，會員畫面另有 <code>OrderSlaveFlow_StatusForUserDef</code>。</p>
-<p>我轉頭對只拿著建單回條的 Worker 說：「都市很複雜的。」它倒很乾脆。先確認 <code>ReturnCode=API0001</code>、有 <code>Data</code>，而且 <code>Data.Status=Success</code>，才翻到 <code>OrderSlaveFlowStatus</code>。</p>
+<p><code>T-01</code> 的建單回應已有 TG／TS，ERPDB 的 <code>RegularOrderTracing</code> 也記成 <code>Success</code>。工程師準備把本期劃成完成，才看到 mweb 回的 <code>OrderSlaveFlowStatus</code> 仍是 <code>WaitingToPay</code>。「光看 TG／TS 就交差，有點玩過頭了。」工程師說。mweb 組回應時，以 TG 查 <code>WebStoreDB.dbo.OrderSlaveFlow</code> 的有效列，並取 <code>OrderSlaveFlow_StatusDef</code>。會員畫面使用另存的 <code>OrderSlaveFlow_StatusForUserDef</code>。</p>
+<p>「都市很複雜的。」工程師指著 mweb 回覆裡的 API 回傳碼、建單狀態和交易流程狀態。<code>RegularCreateOrderJob</code> 先確認 <code>ReturnCode=API0001</code>、<code>Data</code> 有值且 <code>Data.Status=Success</code>，再用 <code>OrderSlaveFlowStatus</code> 決定如何更新本期明細。</p>
 <h3 id="RegularCreateOrderJob-如何依-API-回應更新-regular-order-detail"><a href="#RegularCreateOrderJob-如何依-API-回應更新-regular-order-detail" class="headerlink" title="RegularCreateOrderJob 如何依 API 回應更新 regular_order_detail"></a>RegularCreateOrderJob 如何依 API 回應更新 regular_order_detail</h3><table>
 <thead>
 <tr>
@@ -557,21 +567,27 @@
 </thead>
 <tbody><tr>
 <td>API 失敗、資料缺失或 <code>Data.Status</code> 未成功</td>
-<td>記本次失敗及錯誤原因，更新本期明細與定期購主單</td>
+<td><code>RegularCreateOrderJob</code> 將失敗與原因寫入本期 <code>regular_order_detail</code>，並更新定期購主單</td>
 </tr>
 <tr>
-<td>API 成功，流程狀態是 <code>WaitingToPay</code></td>
-<td>在 <code>regular_order_detail</code> 保存 TG ID、TG Code、TS Code，寫 <code>rod_create_order_status=1</code> 和 <code>rod_status=3</code>（Pending）</td>
+<td>API 成功，<code>OrderSlaveFlowStatus</code> 為 <code>WaitingToPay</code></td>
+<td><code>RegularCreateOrderJob</code> 在本期 <code>regular_order_detail</code> 保存 TG ID、TG Code、TS Code，寫 <code>rod_create_order_status=1</code> 和 <code>rod_status=3</code>（Pending）</td>
 </tr>
 <tr>
-<td>API 成功，流程狀態為其他值</td>
-<td>Worker 將這次期別記為成功，推進主單週期，寫 <code>regular_order_map</code> 的最新期別對應</td>
+<td>API 成功，<code>OrderSlaveFlowStatus</code> 為其他值</td>
+<td><code>RegularCreateOrderJob</code> 在 <code>regular_order_detail</code> 將本期記為成功，推進主單週期，更新 <code>regular_order_map</code> 的最新期別對應</td>
 </tr>
 </tbody></table>
-<p>每次 API 結果會留在 <code>create_regular_log</code>。有贈品結果時，Worker 也會把 <code>GiftResults</code> 或前置略過的贈品寫進 <code>regular_order_detail_promotion</code>，方便追查本期贈品。對照這份記錄時，我終於拿對本子了。</p>
-<p>到了待付款確認這一輪，<code>RegularCheckPendingPaymentJob</code> 帶著明細的商店 ID 和 TG Code 去問 SCM，再從清單找這期保存的 TS Code。它找到 TS 且狀態符合成功條件，才把期別改為成功、推進週期並更新 Map。SCM 回空值、查無那筆 TS，或狀態不在成功清單時，Worker 走失敗分支，寫下 <code>CreditCardFail</code>。</p>
-<p>後來換另一個人拿著 <code>T-01</code> 來問我：「這期好了嗎？」</p>
-<p>我照著他手上的 TG 找到了回條，再翻到 <code>regular_order_detail</code> 那一行。筆尖停在那裡。「你問的是建單，還是這一期可以結了？」</p></div></div><div class="tab-to-top"><button type="button" aria-label="scroll to top"><i class="fas fa-arrow-up"></i></button></div></div>
+<p>定期購 Worker 將每次建單 API 回應寫入 <code>create_regular_log</code>。Worker 有收到 <code>GiftResults</code>，或在前置處理略過贈品時，也會把本期贈品結果寫進 <code>regular_order_detail_promotion</code>。</p>
+<p><strong><code>RegularCheckPendingPaymentJob</code> 如何查待付款訂單</strong></p>
+<ol>
+<li><code>RegularCheckPendingPaymentJob</code> 讀取 <code>regular_order_detail</code> 保存的商店 ID 和 TG Code，呼叫 SCM 的 <code>V2/SalesOrder/Get</code>。</li>
+<li><code>RegularCheckPendingPaymentJob</code> 從 SCM 回傳的訂單清單找出符合本期 TS Code 的子單。</li>
+<li>找到子單且狀態符合成功清單時，<code>RegularCheckPendingPaymentJob</code> 將期別改為成功、推進主單週期，並更新 <code>regular_order_map</code>。SCM 回傳空結果、找不到符合的 TS，或子單狀態不符時，<code>RegularCheckPendingPaymentJob</code> 更新 <code>regular_order_detail</code>，將本期記為失敗，原因寫 <code>CreditCardFail</code>。</li>
+</ol>
+<p>SCM 查詢拋出例外時，<code>RegularCheckPendingPaymentJob</code> 將錯誤寫入 Job log，保留本期的 Pending 狀態。</p>
+<p>同事拿著 <code>T-01</code> 的 TG Code 回來問工程師：「這期好了嗎？」</p>
+<p>工程師拿 TG Code 對上交易訂單，再翻到 <code>regular_order_detail</code> 的本期明細。「交易訂單已經建好了。你問的是這張訂單，還是 <code>rod_status</code> 有沒有走到成功？」</p></div></div><div class="tab-to-top"><button type="button" aria-label="scroll to top"><i class="fas fa-arrow-up"></i></button></div></div>
 
 <script>
 document.addEventListener('DOMContentLoaded', () => {
