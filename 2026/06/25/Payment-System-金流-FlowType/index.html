@@ -163,7 +163,8 @@
 }
 </style>
 
-<h2 id="一筆結帳怎麼找到付款流程？"><a href="#一筆結帳怎麼找到付款流程？" class="headerlink" title="一筆結帳怎麼找到付款流程？"></a>一筆結帳怎麼找到付款流程？</h2><p>「刷 Stripe。這單可以送了吧？」我按下確認下單。Cart 接過購物車，從裡面翻出付款方式 <code>CreditCardOnce_Stripe</code>，順手把 <code>ThirdPartyProcess</code> 也寫進結帳資料。mweb 拆開一看，連自己要跑哪條 Pipeline 都有人先填好了。</p>
+<h2 id="一筆結帳怎麼找到付款流程？"><a href="#一筆結帳怎麼找到付款流程？" class="headerlink" title="一筆結帳怎麼找到付款流程？"></a>一筆結帳怎麼找到付款流程？</h2><p>消費者選好付款方式並送出結帳後，商店要建立訂單，再依付款方式處理收款或把消費者帶到外部付款頁。結帳系統要先決定這張訂單適用的成單與付款流程，才能接著處理。</p>
+<p>「刷 Stripe。這單可以送了吧？」我按下確認下單。Cart 接過購物車，從裡面翻出付款方式 <code>CreditCardOnce_Stripe</code>，順手把 <code>ThirdPartyProcess</code> 也寫進結帳資料。mweb 拆開一看，連自己要跑哪條 Pipeline 都有人先填好了。</p>
 <p>「蛤？付款方式是我選的。這條路又是誰選的？」</p>
 <div class="flowtype-diagram" role="img" aria-label="Cart 傳送付款方式與 FlowType 給 mweb，mweb 執行 Pipeline，第三方付款分支可交給 PMW">
 

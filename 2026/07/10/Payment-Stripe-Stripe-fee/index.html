@@ -169,6 +169,8 @@
 
 <h2>架構總覽</h2>
 
+<p>消費者透過 Stripe 付款時，平台要按這筆交易適用的費率計算費用，並保留本次費率供 ERP 入帳與對帳。平台收取的費用包含系統使用費，Stripe Custom 的交易還會計入金流手續費。</p>
+
 <div class="fee-graph" role="img" aria-label="MWeb 準備卡片資料、查兩種費率，再將費用交給 Stripe。付款資訊保存後由 ERP 用於訂單會計與費用單。">
 
 <pre class="mermaid">flowchart TD

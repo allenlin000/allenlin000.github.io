@@ -167,7 +167,8 @@
 
 <section class="qf-query-section">
 
-<h2 id="架構總覽"><a href="#架構總覽" class="headerlink" title="架構總覽"></a>架構總覽</h2><div class="qf-query-graph" role="img" aria-label="MWeb 透過 PMW 以 TGCode 向 QFPay 查詢，PMW 選取交易後回傳結果，MWeb 寫入 WebStoreDB。">
+<h2 id="架構總覽"><a href="#架構總覽" class="headerlink" title="架構總覽"></a>架構總覽</h2><p>消費者在 QFPay 付款頁操作後，網店要確認這張訂單有沒有收到款，才能更新付款狀態。同一張訂單可能因重試出現多筆交易，網店查詢時要從交易紀錄辨認這筆訂單的付款結果。</p>
+<div class="qf-query-graph" role="img" aria-label="MWeb 透過 PMW 以 TGCode 向 QFPay 查詢，PMW 選取交易後回傳結果，MWeb 寫入 WebStoreDB。">
 
 <pre class="mermaid">flowchart TD
 

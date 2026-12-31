@@ -170,6 +170,8 @@
 
 <h2>架構總覽</h2>
 
+<p>商家接受顧客的退款後，要把款項退回原付款來源，也要處理平台與商家之間已分配的款項。Stripe Connect 的收款方式決定由哪個帳號出款，以及平台是否需要收回已轉給商家的款項。平台向商家收取的費用另有退款規則。</p>
+
 <div class="sr-graph" role="img" aria-label="ERPDB 的退款單由 NMQ 分群及派送，PaymentMiddleware 呼叫 Stripe，再由 ERP 回寫結果。">
 
 <pre class="mermaid">flowchart TD

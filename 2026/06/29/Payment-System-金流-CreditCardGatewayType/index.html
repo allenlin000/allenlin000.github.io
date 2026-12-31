@@ -161,7 +161,8 @@
 }
 </style>
 
-<h2 id="刷一張信用卡，誰去請求授權？"><a href="#刷一張信用卡，誰去請求授權？" class="headerlink" title="刷一張信用卡，誰去請求授權？"></a>刷一張信用卡，誰去請求授權？</h2><p>「信用卡。結帳。」我按下去，Cart 馬上在 context 裡填了兩格。mweb 拿過來看了一眼，先用 <code>PayProcessFlowType</code> 找到要跑的 Pipeline，等輪到授權時，<code>CreditCardGatewayType</code> 才告訴相關 Processor 該走哪個閘道分支。</p>
+<h2 id="刷一張信用卡，誰去請求授權？"><a href="#刷一張信用卡，誰去請求授權？" class="headerlink" title="刷一張信用卡，誰去請求授權？"></a>刷一張信用卡，誰去請求授權？</h2><p>消費者選信用卡結帳時，商店需要取得這筆交易的授權結果，才能繼續處理訂單。走站內信用卡授權時，結帳系統要把交易交給適用的信用卡閘道。</p>
+<p>「信用卡。結帳。」我按下去，Cart 馬上在 context 裡填了兩格。mweb 拿過來看了一眼，先用 <code>PayProcessFlowType</code> 找到要跑的 Pipeline，等輪到授權時，<code>CreditCardGatewayType</code> 才告訴相關 Processor 該走哪個閘道分支。</p>
 <p>「蛤？同一張卡還要看兩個名字？」</p>
 <div class="gateway-diagram" role="img" aria-label="結帳先依 FlowType 選 Pipeline，CreditCardProcess 內再依 Gateway 分流，第三方付款另由付款服務設定決定。">
 

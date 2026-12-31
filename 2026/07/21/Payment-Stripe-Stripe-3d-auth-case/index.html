@@ -169,6 +169,8 @@
 
 <h2>架構總覽</h2>
 
+<p>消費者在網店刷卡時，銀行可能要求持卡人完成 3D Secure 驗證。驗證失敗且這次付款需要取消時，商店系統要更新訂單上的付款狀態，讓消費者看到實際結果。這起案例裡，Stripe 已取消付款，商店的訂單卻仍顯示待付款。</p>
+
 <div class="auth-graph" role="img" aria-label="持卡人進行 3D 驗證，MWeb 透過 PaymentMiddleware 向 Stripe 查詢或取消付款，再寫入 WebStoreDB。">
 
 <pre class="mermaid">flowchart TD

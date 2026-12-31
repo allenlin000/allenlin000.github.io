@@ -204,7 +204,8 @@
 
 <section class="cyb-refund-section">
 
-<h2 id="架構總覽"><a href="#架構總覽" class="headerlink" title="架構總覽"></a>架構總覽</h2><div class="cyb-refund-graph" role="img" aria-label="SQL Server Agent 建立分群 Task，NMQ 讀取 ERPDB 退款單並建 Finish Task，再依 Cybersource 的回應更新退款單。">
+<h2 id="架構總覽"><a href="#架構總覽" class="headerlink" title="架構總覽"></a>架構總覽</h2><p>商店同意退回一筆原先透過 Cybersource 刷卡的款項後，要送出退款，也要確認持卡人的退款辦到哪裡。Cybersource 受理後可能仍在處理，ERP 會追蹤後續結果，再依結果更新退款單。</p>
+<div class="cyb-refund-graph" role="img" aria-label="SQL Server Agent 建立分群 Task，NMQ 讀取 ERPDB 退款單並建 Finish Task，再依 Cybersource 的回應更新退款單。">
 
 <pre class="mermaid">flowchart TD
     A["SQL Server Agent"] -->|"建立分群 Task"| B["NMQ 退款分群 Job"]

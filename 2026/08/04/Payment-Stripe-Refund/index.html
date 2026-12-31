@@ -264,6 +264,8 @@
 <h2>架構總覽</h2>
 </div>
 
+<p>顧客取消已付款的商品，或完成退貨後，商店要把符合退款條件的款項退還給顧客。一次退款可能只涉及部分商品或運費，系統要算出應退金額，將屬於原 Stripe 付款的部分送出，再記下退款結果。</p>
+
 <div class="srf-diagram" role="img" aria-label="WebStore 取消申請後由 ERPDB 取消子單與 ERP 取消退款服務建立 RefundRequest；SCM API V2 退貨結案由 ERPDB 退貨子單與退貨結案服務建立 RefundRequest。兩路匯入 ERPDB 退款單，再經 NMQ 退款派送、Stripe 通道服務與 PaymentMiddleware 的 StripePlugin 呼叫 Stripe。">
 <pre class="mermaid">flowchart TD
     A[WebStore CancelRequestV2Controller.CreateRequest] --> B[ERPDB.dbo.CancelOrderSlave]
