@@ -7,7 +7,7 @@
 <meta property="og:locale">
 <meta property="og:image" content="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/style/regular-purchase.png">
 <meta property="article:published_time" content="2026-10-08T03:42:00.000Z">
-<meta property="article:modified_time" content="2026-12-31T03:40:50.688Z">
+<meta property="article:modified_time" content="2026-12-31T09:26:30.847Z">
 <meta property="article:author" content="Allen">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/style/regular-purchase.png"><link rel="shortcut icon" href="/img/kiwibird.png"><link rel="canonical" href="https://allenlin000.github.io.git/2026/10/08/Regular-Order-Queue/"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=4.13.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
@@ -55,7 +55,7 @@
   isHome: false,
   isHighlightShrink: false,
   isToc: true,
-  postUpdate: '2026-12-31 11:40:50'
+  postUpdate: '2026-12-31 17:26:30'
 }</script><script>(win=>{
       win.saveToLocal = {
         set: (key, value, ttl) => {
@@ -152,7 +152,7 @@
         }
       }
       detectApple()
-    })(window)</script><meta name="generator" content="Hexo 7.2.0"></head><body><div id="web_bg"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="https://i.imgur.com/q4xr50n.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">279</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">54</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">41</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> Music</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> Movie</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url('https://pub-d7e550ef212547d888a6e01348459946.r2.dev/style/regular-purchase.png')"><nav id="nav"><span id="blog-info"><a href="/" title="平屋慢生活"><span class="site-name">平屋慢生活</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> Music</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> Movie</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">定期購通知 Queue 設計</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2026-10-08T03:42:00.000Z" title="Created 2026-10-08 11:42:00">2026-10-08</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-12-31T03:40:50.688Z" title="Updated 2026-12-31 11:40:50">2026-12-31</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Regular-Order/">Regular-Order</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="定期購通知 Queue 設計"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><div class="tabs" id="regular-notify-queue"><ul class="nav-tabs"><button type="button" class="tab  active" data-href="regular-notify-queue-1">全貌與對象</button><button type="button" class="tab " data-href="regular-notify-queue-2">建立與防重</button><button type="button" class="tab " data-href="regular-notify-queue-3">首送與重試</button><button type="button" class="tab " data-href="regular-notify-queue-4">重複與併發</button><button type="button" class="tab " data-href="regular-notify-queue-5">改進提案</button></ul><div class="tab-contents"><div class="tab-item-content active" id="regular-notify-queue-1"><style>
+    })(window)</script><meta name="generator" content="Hexo 7.2.0"></head><body><div id="web_bg"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="https://i.imgur.com/q4xr50n.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">279</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">54</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">41</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> Music</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> Movie</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url('https://pub-d7e550ef212547d888a6e01348459946.r2.dev/style/regular-purchase.png')"><nav id="nav"><span id="blog-info"><a href="/" title="平屋慢生活"><span class="site-name">平屋慢生活</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> Music</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> Movie</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">定期購通知 Queue 設計</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2026-10-08T03:42:00.000Z" title="Created 2026-10-08 11:42:00">2026-10-08</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-12-31T09:26:30.847Z" title="Updated 2026-12-31 17:26:30">2026-12-31</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Regular-Order/">Regular-Order</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="定期購通知 Queue 設計"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><div class="tabs" id="regular-notify-queue"><ul class="nav-tabs"><button type="button" class="tab  active" data-href="regular-notify-queue-1">全貌與對象</button><button type="button" class="tab " data-href="regular-notify-queue-2">建立與防重</button><button type="button" class="tab " data-href="regular-notify-queue-3">首送與重試</button><button type="button" class="tab " data-href="regular-notify-queue-4">重複與併發</button><button type="button" class="tab " data-href="regular-notify-queue-5">改進提案</button></ul><div class="tab-contents"><div class="tab-item-content active" id="regular-notify-queue-1"><style>
 .rqa{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC",sans-serif;color:#1a1a2e;background:#f0f2f5;padding:24px;border-radius:12px;font-size:16px;line-height:1.8;overflow:hidden}
 .rqa *{box-sizing:border-box}
 #article-container .rqa h2{font-size:23px;color:#1a1a2e;margin:0 0 18px;padding:0 0 9px;border-bottom:2px solid #bd93f9}
@@ -187,6 +187,7 @@
 </style>
 <div class="rqa">
 <h2>定期購通知 Queue：商店與消費者的通知路徑</h2>
+<p class="rqa-lead">定期購通知系統中，商店需要知道未來三週要備多少貨，商店想通知消費者建單、付款與終止的情況如何。</p>
 <div class="rqa-figure" role="img" aria-label="定期購通知架構：三支排程 Job 建立商店及消費者通知，由共通 Retry Job 首送和重試；終止通知 Job 自行發送；Archive Job 將符合條件的舊通知搬到 notify_queue_bak。">
 <div class="mermaid-wrap"><pre class="mermaid-src" hidden>
   flowchart TD
@@ -203,7 +204,7 @@
   N --&gt; U
   N --&gt; A
   D[(&quot;PostgreSQL&lt;br&#x2F;&gt;regular_order &#x2F; regular_product&lt;br&#x2F;&gt;shop_info &#x2F; member_info&quot;)] --&gt;|查詢通知對象與內容| P
-  P --&gt;|寫入 status 0| Q[(&quot;PostgreSQL&lt;br&#x2F;&gt;notify_queue&quot;)]
+  P --&gt;|寫入 nq_send_status &#x3D; 0| Q[(&quot;PostgreSQL&lt;br&#x2F;&gt;notify_queue&quot;)]
   U --&gt;|建立或沿用| Q
   Q --&gt;|五種排程通知| R
   Q --&gt;|符合歸檔條件| A
@@ -216,7 +217,6 @@
   </pre></div>
 </div>
 <h3>三支排程 Job 建立商店與消費者通知</h3>
-<p class="rqa-lead">定期購通知系統中，商店需要知道未來三週要備多少貨，商店想通知消費者建單、付款與終止的情況如何。</p>
 <p>排程先把備貨預估、建單前提醒和建單失敗通知存進 Queue。發送 Job 接手待發紀錄，SCM 呼叫失敗時也能從 Queue 找回符合重試條件的通知。</p>
 <ul>
 <li><code>RegularOrderStockNotifyJob</code> 查 PostgreSQL <code>regular_order</code>、<code>regular_product</code> 與 <code>shop_info</code>，依商店彙整未來三週的商品與贈品預計出貨量，將 <code>StockNotify</code> 寫入 <code>notify_queue</code>。</li>
@@ -234,7 +234,12 @@
 <h3>RegularOrderUnsubscribeNotifyJob：終止通知</h3>
 <p>訂單終止時，發送由終止事件觸發。Regular Purchase API 為該事件建立 NMQ Task。<code>RegularOrderUnsubscribeNotifyJob</code> 依商店 ID、訂單 ID 與通知類型查詢 <code>notify_queue</code>，建立或沿用 <code>UnsubscribeNotify</code> 通知列，呼叫 SCM <code>RegularOrder/Notify</code>，再將發送結果寫回該列。SCM 回報失敗時，Job 拋出例外，由 NMQ 重試這筆 Task。</p>
 <h3>NMQ Task 與 notify_queue 通知列</h3>
-<p>排查「排程跑完了，這筆通知送了嗎」需要兩份紀錄。NMQ Task 記錄一次 Job 執行，PostgreSQL <code>notify_queue</code> 記錄單筆通知的內容與發送進度。三支建立通知的 Job 完成後，新列的 <code>nq_send_status</code> 仍是待發的 <code>0</code>。要追 SCM 呼叫結果，可用 <code>nq_pk</code> 找通知列，查看發送狀態、次數和時間。</p>
+<p>排查「排程跑完了，這筆通知送了嗎」時，先找到執行該 Job 的 NMQ Task，再從 PostgreSQL <code>notify_queue</code> 追這筆通知。</p>
+<ul>
+<li><code>nq_pk</code> 是通知的主鍵，用來定位要查的通知列。</li>
+<li><code>nq_send_status</code> 記錄 SCM 呼叫結果。建立通知的 Job 完成後，新列仍是待發的 <code>0</code>。</li>
+<li><code>nq_sended_count</code> 和 <code>nq_send_time</code> 分別記錄嘗試次數與發送時間，供重試 Job 判斷何時能再發送。</li>
+</ul>
 <div class="rqa-table-wrap"><table><thead><tr><th>要追什麼</th><th>NMQ Task</th><th><code>notify_queue</code></th></tr></thead><tbody>
 <tr><td>工作單位</td><td>一次指定 Job 的執行</td><td>一筆以 <code>nq_pk</code> 識別的通知</td></tr>
 <tr><td>再次處理</td><td>NMQ 重試失敗的終止通知 Task</td><td><code>RegularNotifyQueueRetryJob</code> 再挑符合條件的排程通知列</td></tr>
@@ -250,7 +255,7 @@
   U[&quot;終止通知 Job&quot;] --&gt; K
   K --&gt;|排程通知已有列| X[&quot;建立 Job 略過建列&quot;]
   K --&gt;|終止通知已有列| Y[&quot;終止 Job 沿用舊列&quot;]
-  K --&gt;|沒有| I[&quot;建立 Job 寫入 status 0&quot;]
+  K --&gt;|沒有| I[&quot;建立 Job 寫入 nq_send_status &#x3D; 0&quot;]
   </pre></div>
 </div>
 <h3>四支通知 Job 的查重欄位</h3>
@@ -275,13 +280,13 @@
   J[&quot;RegularNotifyQueueRetryJob&quot;] --&gt; Q[(&quot;notify_queue&lt;br&#x2F;&gt;挑最多 100 個 nq_pk&quot;)]
   Q --&gt; C[&quot;依 nq_pk 重讀通知列&lt;br&#x2F;&gt;並重查商店 Provider&quot;]
   C --&gt; T{&quot;類型、狀態、次數與時間&lt;br&#x2F;&gt;仍符合條件？&quot;}
-  T --&gt;|status 0&lt;br&#x2F;&gt;未達上限| F[&quot;首次發送&quot;]
-  T --&gt;|status 2&lt;br&#x2F;&gt;滿五分鐘且未達上限| R[&quot;失敗重試&quot;]
+  T --&gt;|nq_send_status &#x3D; 0&lt;br&#x2F;&gt;未達上限| F[&quot;首次發送&quot;]
+  T --&gt;|nq_send_status &#x3D; 2&lt;br&#x2F;&gt;滿五分鐘且未達上限| R[&quot;失敗重試&quot;]
   T --&gt;|不符條件| X[&quot;本輪略過&quot;]
   F --&gt; S[&quot;ScmApiService&lt;br&#x2F;&gt;呼叫對應通知 API&quot;]
   R --&gt; S
-  S --&gt;|成功| OK[&quot;notify_queue&lt;br&#x2F;&gt;status 1、次數加一&quot;]
-  S --&gt;|失敗| NG[&quot;notify_queue&lt;br&#x2F;&gt;status 2、次數加一&lt;br&#x2F;&gt;記錄發送時間&quot;]
+  S --&gt;|成功| OK[&quot;notify_queue&lt;br&#x2F;&gt;nq_send_status &#x3D; 1&quot;]
+  S --&gt;|失敗| NG[&quot;notify_queue&lt;br&#x2F;&gt;nq_send_status &#x3D; 2&quot;]
   NG --&gt;|後續 Retry Job 再查| Q
   </pre></div>
 </div>
@@ -323,15 +328,15 @@
   participant J as RegularNotifyQueueRetryJob
   participant Q as PostgreSQL notify_queue
   participant S as SCM API
-  J-&gt;&gt;Q: 依 nq_pk 重讀 status 0 或符合間隔的 2
+  J-&gt;&gt;Q: 依 nq_pk 重讀待發或符合間隔的失敗通知
   Q--&gt;&gt;J: 返回通知內容與嘗試次數
   J-&gt;&gt;S: 呼叫對應通知 API
   alt SCM 回報成功且回寫完成
     S--&gt;&gt;J: Success
-    J-&gt;&gt;Q: 寫入 status 1、次數與時間
+    J-&gt;&gt;Q: 寫入 nq_send_status &#x3D; 1
   else SCM 接受但回應遺失
     Note over J,S: Job 視呼叫失敗
-    J-&gt;&gt;Q: 寫入 status 2、次數與時間
+    J-&gt;&gt;Q: 寫入 nq_send_status &#x3D; 2
   else SCM 回報後、Queue 回寫前中斷
     S--&gt;&gt;J: Success
     Note over J,Q: notify_queue 保留舊狀態
