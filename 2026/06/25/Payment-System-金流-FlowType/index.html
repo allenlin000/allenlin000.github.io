@@ -1,0 +1,438 @@
+<!DOCTYPE html><html lang="zh" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>金流 FlowType 決策機制 | 平屋慢生活</title><meta name="author" content="Allen"><meta name="copyright" content="Allen"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="ffffff"><meta name="description" content="結帳全貌Cart 決定 FlowTypePMW 選 Pluginmweb 直連與獨立流程FlowType 遷移提案 #article-container .flowtype-diagram { max-width: 100%; overflow-x: auto; } @media (max-width: 600px) {   #article-container .flowtype-sequenc">
+<meta property="og:type" content="article">
+<meta property="og:title" content="金流 FlowType 決策機制">
+<meta property="og:url" content="https://allenlin000.github.io.git/2026/06/25/Payment-System-%E9%87%91%E6%B5%81-FlowType/">
+<meta property="og:site_name" content="平屋慢生活">
+<meta property="og:description" content="結帳全貌Cart 決定 FlowTypePMW 選 Pluginmweb 直連與獨立流程FlowType 遷移提案 #article-container .flowtype-diagram { max-width: 100%; overflow-x: auto; } @media (max-width: 600px) {   #article-container .flowtype-sequenc">
+<meta property="og:locale">
+<meta property="og:image" content="https://raw.githubusercontent.com/CHI-KEKE/pics/refs/heads/main/Codesss/Arch/ecom/Payment-Flowtype/landing.png">
+<meta property="article:published_time" content="2026-06-25T09:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-27T02:17:26.427Z">
+<meta property="article:author" content="Allen">
+<meta property="article:tag" content="訂單">
+<meta property="article:tag" content="金流">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/CHI-KEKE/pics/refs/heads/main/Codesss/Arch/ecom/Payment-Flowtype/landing.png"><link rel="shortcut icon" href="/img/kiwibird.png"><link rel="canonical" href="https://allenlin000.github.io.git/2026/06/25/Payment-System-%E9%87%91%E6%B5%81-FlowType/"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=4.13.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
+  copy: {
+    success: 'Copy Successful',
+    error: 'Copy Error',
+    noSupport: 'Browser Not Supported'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: 'days',
+  dateSuffix: {
+    just: 'Just now',
+    min: 'minutes ago',
+    hour: 'hours ago',
+    day: 'days ago',
+    month: 'months ago'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.11.1/dist/infinitegrid.min.js',
+    buttonText: 'Load More'
+  },
+  isPhotoFigcaption: false,
+  islazyload: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '金流 FlowType 決策機制',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  postUpdate: '2026-12-27 10:17:26'
+}</script><script>(win=>{
+      win.saveToLocal = {
+        set: (key, value, ttl) => {
+          if (ttl === 0) return
+          const now = Date.now()
+          const expiry = now + ttl * 86400000
+          const item = {
+            value,
+            expiry
+          }
+          localStorage.setItem(key, JSON.stringify(item))
+        },
+      
+        get: key => {
+          const itemStr = localStorage.getItem(key)
+      
+          if (!itemStr) {
+            return undefined
+          }
+          const item = JSON.parse(itemStr)
+          const now = Date.now()
+      
+          if (now > item.expiry) {
+            localStorage.removeItem(key)
+            return undefined
+          }
+          return item.value
+        }
+      }
+    
+      win.getScript = (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        script.onerror = reject
+        script.onload = script.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          script.onload = script.onreadystatechange = null
+          resolve()
+        }
+
+        Object.keys(attr).forEach(key => {
+          script.setAttribute(key, attr[key])
+        })
+
+        document.head.appendChild(script)
+      })
+    
+      win.getCSS = (url, id = false) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onerror = reject
+        link.onload = link.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          link.onload = link.onreadystatechange = null
+          resolve()
+        }
+        document.head.appendChild(link)
+      })
+    
+      win.activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      win.activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', 'ffffff')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+        if (t === 'dark') activateDarkMode()
+        else if (t === 'light') activateLightMode()
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+      const detectApple = () => {
+        if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+          document.documentElement.classList.add('apple')
+        }
+      }
+      detectApple()
+    })(window)</script><meta name="generator" content="Hexo 7.2.0"></head><body><div id="web_bg"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="https://i.imgur.com/q4xr50n.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">279</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">54</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">41</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> Music</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> Movie</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url('https://raw.githubusercontent.com/CHI-KEKE/pics/refs/heads/main/Codesss/Arch/ecom/Payment-Flowtype/landing.png')"><nav id="nav"><span id="blog-info"><a href="/" title="平屋慢生活"><span class="site-name">平屋慢生活</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> Music</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> Movie</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">金流 FlowType 決策機制</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2026-06-25T09:00:00.000Z" title="Created 2026-06-25 17:00:00">2026-06-25</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-12-27T02:17:26.427Z" title="Updated 2026-12-27 10:17:26">2026-12-27</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Payment/">Payment</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="金流 FlowType 決策機制"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><div class="tabs" id="金流-flowtype"><ul class="nav-tabs"><button type="button" class="tab  active" data-href="金流-flowtype-1">結帳全貌</button><button type="button" class="tab " data-href="金流-flowtype-2">Cart 決定 FlowType</button><button type="button" class="tab " data-href="金流-flowtype-3">PMW 選 Plugin</button><button type="button" class="tab " data-href="金流-flowtype-4">mweb 直連與獨立流程</button><button type="button" class="tab " data-href="金流-flowtype-5">FlowType 遷移提案</button></ul><div class="tab-contents"><div class="tab-item-content active" id="金流-flowtype-1"><style>
+#article-container .flowtype-diagram { max-width: 100%; overflow-x: auto; }
+@media (max-width: 600px) {
+  #article-container .flowtype-sequence svg { min-width: 520px; max-width: none; }
+#article-container [id^="\91d1\6d41-flowtype-"] table { width: 100%; table-layout: fixed; }
+#article-container [id^="\91d1\6d41-flowtype-"] :is(th, td, td code) { white-space: normal; overflow-wrap: anywhere; }
+}
+</style>
+
+<h2 id="一筆結帳怎麼找到付款流程？"><a href="#一筆結帳怎麼找到付款流程？" class="headerlink" title="一筆結帳怎麼找到付款流程？"></a>一筆結帳怎麼找到付款流程？</h2><p>「刷 Stripe。這單可以送了吧？」我按下確認下單。Cart 接過購物車，從裡面翻出付款方式 <code>CreditCardOnce_Stripe</code>，順手把 <code>ThirdPartyProcess</code> 也寫進結帳資料。mweb 拆開一看，連自己要跑哪條 Pipeline 都有人先填好了。</p>
+<p>「蛤？付款方式是我選的。這條路又是誰選的？」</p>
+<div class="flowtype-diagram" role="img" aria-label="Cart 傳送付款方式與 FlowType 給 mweb，mweb 執行 Pipeline，第三方付款分支可交給 PMW">
+
+<pre class="mermaid">flowchart TD
+    U["消費者確認下單"] --> C["Cart　決定 PayProcessFlowType"]
+    C -->|"結帳 context"| M["mweb　選 Processor Pipeline"]
+    M -->|"第三方付款分支"| T["ThirdPartyProcess"]
+    M -->|"各付款方式的 Pipeline"| D["例如 CreditCardProcess 或 LinePayProcess"]
+    T -->|"依付款服務設定"| P["PaymentMiddleware"]
+    P -->|"交給對應 Plugin"| G["外部金流"]
+    P -.->|"ReturnCode 與付款動作"| T
+    classDef entry fill:#fff0dc,stroke:#a65a11,color:#22252b
+    classDef decision fill:#e6efff,stroke:#426eb4,color:#22252b
+    classDef executor fill:#e6f4e9,stroke:#3c7950,color:#22252b
+    class U entry
+    class C,M decision
+    class T,D,P,G executor</pre>
+
+</div>
+
+<p>Cart 把 <code>PayProfileType</code> 和 <code>PayProcessFlowType</code> 一起交給 <code>CompleteForNewCartV2</code>。Controller 把請求轉成 <code>PayProcessContextEntity</code>，送進成單流程。到了 <code>PayProcessService.CreateTradesOrder</code>，mweb 才拿 <code>context.PayProcessFlowType</code> 找出要跑的 Processor Pipeline。</p>
+<p>現主時，Cart 手上這兩格各有各的用處。付款選項叫 <code>CreditCardOnce_Stripe</code>，mweb 這次走的路叫 <code>ThirdPartyProcess</code>。mweb 選定 Pipeline 後，才輪到各步驟整理成單資料、建立訂單和送付款。</p>
+<p>我看了一眼隊伍。「一筆 Stripe 何德何能，連購物車計價、拆單跟轉 ERP 都出動了？」這份 mweb 原始碼的 <code>RegisterThirdPartyProcess</code> 登記了 <strong>36 個 Processor</strong>。付款是其中一站，前後還有訂單與優惠等工作。</p>
+<p>「那 3D 驗證、跳轉、付款失敗呢？」我還在旁邊追。Pipeline 和各付款分支會決定後續怎麼處理，付款回傳及 <code>QueryPayment</code> 也有自己的入口。成單端拿到的 3D 結果，還要按付款方式交回前端。</p>
+<p><a target="_blank" rel="noopener" href="https://raw.githubusercontent.com/CHI-KEKE/pics/refs/heads/main/Codesss/Arch/ecom/Payment-Flowtype/1-what-is-flowtype.png">原稿結帳全貌圖</a></p></div><div class="tab-item-content" id="金流-flowtype-2"><h2 id="Cart-何時把付款方式換成-FlowType？"><a href="#Cart-何時把付款方式換成-FlowType？" class="headerlink" title="Cart 何時把付款方式換成 FlowType？"></a>Cart 何時把付款方式換成 FlowType？</h2><p>我剛按下結帳，Cart 的 <code>POST /api/checkouts/complete</code> 就把請求交給 <code>CheckoutController.Complete</code>。成單迎賓小組一字排開，先併入舊的結帳 context，再計算購物車付款限制。輪到 <code>GetPayDataProcessor</code> 時，我選的付款方式才被拿出來對照。</p>
+<div class="flowtype-diagram flowtype-sequence" role="img" aria-label="消費者送出結帳，Cart 依序處理 context、付款限制、付款方式與快取，再呼叫 mweb">
+
+<pre class="mermaid">sequenceDiagram
+    participant U as 消費者
+    participant C as Cart
+    participant M as mweb
+    U->>C: POST /api/checkouts/complete
+    C->>C: 合併 context，計算付款限制
+    C->>C: GetPayDataProcessor 設定付款方式與 FlowType
+    C->>C: 更新或清除快取，檢查取貨門市
+    C->>M: POST CompleteForNewCartV2，帶結帳 context
+    M->>M: 依 FlowType 執行 Pipeline
+    M-->>C: 成單 API 結果
+    C-->>U: 結帳結果</pre>
+
+</div>
+
+<ol>
+<li><code>MergeRequestAndOldPayProcessContextProcessor</code> 先把請求和舊 context 併好。<code>CalculateShoppingCartPayPriceLimitProcessor</code> 接著算付款限制。</li>
+<li>「選的是哪一家？」<code>GetPayDataProcessor</code> 去看 <code>SelectedCheckoutPayTypeGroup.StatisticsTypeDef</code>。一般付款方式會填進 <code>PayProfileType</code>，超商 <code>StorePay</code> 則看配送方式，辨認是全家、7-ELEVEN、萊爾富還是 OK。</li>
+<li>Cart 把 <code>PayProfileType</code> 交給 <code>AssignPayProcessFlowTypeAsync</code>。Stripe 走 <code>AssignPaymentMiddlewareCreditCardInfo</code>，把 <code>PayProcessFlowType</code> 填成 <code>ThirdPartyProcess</code>。</li>
+<li><code>UpdateOrClearCacheBeforeComplete</code> 更新或清除快取，Cart 在 Pipeline 跑完後檢查取貨門市，再由 <code>CheckOutService</code> 把 context POST 到 mweb。</li>
+</ol>
+<p>「那我就不客氣了。」mweb 接過 context 就開始找 Pipeline。我以為 Cart 只送來一張付款選單，往下翻才看到它連 <code>ThirdPartyProcess</code> 都寫好了。</p>
+<p>加碼！我把同一段結帳想成換選 LinePay。付款方式仍是 <code>LinePay</code>，<code>SwitchToThirdPartyProcessor / LinePay</code> 卻會改變結果。開關在商店設定裡默默潛水，<code>GetSwitchThirdPartySettingAsync</code> 一讀到它，Cart 手上就有兩條路。</p>
+<table>
+<thead>
+<tr>
+<th>付款方式或判斷</th>
+<th>Cart 填的 FlowType</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Stripe、Razer、CheckoutDotCom、AsiaPay、KPay、Cybersource、EftPay、SwiftPass、Atome、2C2P、QFPay、PayMe，以及符合 <code>CommonThirdPartyPayType</code> 的類型</td>
+<td><code>ThirdPartyProcess</code></td>
+</tr>
+<tr>
+<td>LinePay，商店開關可解析為 true</td>
+<td><code>ThirdPartyProcess</code></td>
+</tr>
+<tr>
+<td>LinePay，商店開關未啟用</td>
+<td><code>LinePayProcess</code></td>
+</tr>
+<tr>
+<td>台灣信用卡一次付清或分期</td>
+<td><code>CreditCardProcess</code></td>
+</tr>
+<tr>
+<td>Apple Pay、Google Pay</td>
+<td><code>ApplePayProcess</code>、<code>GooglePayProcess</code></td>
+</tr>
+<tr>
+<td>ATM、超商取貨付款、貨到付款</td>
+<td><code>AtmProcess</code>、<code>ShopProcess</code>、<code>CashOnDeliveryProcess</code></td>
+</tr>
+<tr>
+<td>免費訂單、自訂離線付款</td>
+<td><code>FreeOfChargeProcess</code>、<code>CustomOfflinePaymentProcess</code></td>
+</tr>
+</tbody></table>
+<p>「我這張選的明明是 LinePay。」我對著兩條路看了半天。Cart 把商店開關往桌上一放。付款方式那格沒動，換的是交給 mweb 的路。</p>
+<p><a target="_blank" rel="noopener" href="https://raw.githubusercontent.com/CHI-KEKE/pics/refs/heads/main/Codesss/Arch/ecom/Payment-Flowtype/2-where-to-set-flowtype.png">原稿 Cart 設定流程圖</a></p></div><div class="tab-item-content" id="金流-flowtype-3"><h2 id="同一條-ThirdPartyProcess，PMW-怎麼知道要叫誰？"><a href="#同一條-ThirdPartyProcess，PMW-怎麼知道要叫誰？" class="headerlink" title="同一條 ThirdPartyProcess，PMW 怎麼知道要叫誰？"></a>同一條 ThirdPartyProcess，PMW 怎麼知道要叫誰？</h2><p>Stripe、Razer、CheckoutDotCom、EftPay 和 Atome 都排到 <code>ThirdPartyProcess</code>。我看隊伍走到 <code>ThirdPartyPayApiProcessor</code>，忍不住問：「這幾家你都包辦？」</p>
+<p>「什麼都!? 我把付款交給 <code>TradesOrderPaymentService.ProcessPayment</code>。」Processor 把 context 往隔壁一推。<code>PaymentServiceFactory</code> 依商店和付款方式拿到付款服務。這筆如果選到 <code>PaymentMiddlewareProvider</code>，才輪到 <code>PaymentMiddlewareService.PaymentRequest()</code> 整理資料並送往 PMW。</p>
+<div class="flowtype-diagram" role="img" aria-label="第三方付款分支選到 PaymentMiddlewareProvider 時，由 PMW 按通道找到 Plugin，各 Plugin 回傳統一付款結果">
+
+<pre class="mermaid">flowchart TD
+    A["mweb　ThirdPartyPayApiProcessor"] --> B["按商店與付款方式選 PSP"]
+    B -->|"選到 PaymentMiddlewareProvider"| C["組付款資料與 paymentPath"]
+    C -->|"POST Pay，帶 paymentPath 與 TGCode"| D{"PMW 依 payChannel 找 Plugin"}
+    D --> S["Stripe Plugin"]
+    D --> R["Razer Plugin"]
+    D --> O["其他金流 Plugin"]
+    S --> V["回傳付款結果"]
+    R --> V
+    O --> V
+    V -.->|"ReturnCode 與 PaymentAction"| C
+    classDef control fill:#e6efff,stroke:#426eb4,color:#22252b
+    classDef destination fill:#e6f4e9,stroke:#3c7950,color:#22252b
+    class A,B,D control
+    class S,R,O,V destination</pre>
+
+</div>
+
+<p>「別把三家金流的流程和有的沒的都搬進來。把這次的 <code>paymentPath</code> 給我。」PMW 收下 <code>POST /api/v1.0/pay/{paymentPath}/{TGCode}</code>。一般付款直接用 <code>PayProfileType</code> 當 <code>paymentPath</code>。遇到走 PMW 的 Apple Pay 或 Google Pay，mweb 會把付款方式和收單行組成路徑。</p>
+<p>「通道呢？付款方法呢？」<code>MiddlewareController.Pay</code> 把路徑拆開來看。有 <code>payMethod_payChannel</code> 就把兩個值都交給 <code>PluginDispatcher.Pay</code>。路徑只有 <code>payType</code>，就把它當成 <code>payChannel</code>，付款方法用 <code>Default</code>。Dispatcher 依 <code>payChannel</code> 叫出對應 Plugin，再把付款方法和請求交給它。</p>
+<p>付款送得出去，結果回得進來。PMW 把 <code>ReturnCode</code> 和付款動作推回來。mweb 一看，「我都看在眼裡。現在是能直接收工、得帶人跳頁，還是要再等？」</p>
+<table>
+<thead>
+<tr>
+<th>PMW 回覆</th>
+<th>mweb 整理後的付款狀態</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>成功且無付款動作</td>
+<td><code>Success</code></td>
+</tr>
+<tr>
+<td><code>WaitingToPay</code> 搭配 <code>Redirect</code></td>
+<td><code>Redirect</code>，帶回跳轉網址與方法等資料</td>
+</tr>
+<tr>
+<td><code>WaitingToPay</code> 搭配 <code>Pending</code></td>
+<td><code>Pending</code></td>
+</tr>
+<tr>
+<td>其餘分支</td>
+<td><code>Fail</code>，由付款服務處理錯誤訊息及失敗分類</td>
+</tr>
+</tbody></table>
+<p>「我需要網址，為了學術用途。」收到 <code>Redirect</code> 的 mweb 伸手接網址。<code>PaymentMiddlewareService</code> 把 <code>PaymentAction</code> 的網頁或 App 付款網址、跳轉方法與送出資料放回結果。另一筆如果還在 <code>Pending</code>，它就留在等待狀態，免得被抹黑成付款失敗。</p>
+<p><a target="_blank" rel="noopener" href="https://raw.githubusercontent.com/CHI-KEKE/pics/refs/heads/main/Codesss/Arch/ecom/Payment-Flowtype/4-pmw-direct-routing.png">原稿 PMW 路由圖</a> · <a target="_blank" rel="noopener" href="https://raw.githubusercontent.com/CHI-KEKE/pics/refs/heads/main/Codesss/Arch/ecom/Payment-Flowtype/5-thirdpartyprocess-to-pmw.png">原稿共用 Pipeline 圖</a></p></div><div class="tab-item-content" id="金流-flowtype-4"><h2 id="有自己的-FlowType，付款又是誰送出去？"><a href="#有自己的-FlowType，付款又是誰送出去？" class="headerlink" title="有自己的 FlowType，付款又是誰送出去？"></a>有自己的 FlowType，付款又是誰送出去？</h2><p>「這張我自己辦。」商店未開啟第三方處理時，<code>LinePayProcess</code> 把 LinePay 的付款請求和跳轉接回自己的 Pipeline。街口接過 <code>JKOPayProcess</code>，送完付款還要等自己的 Callback。兩條 Pipeline 各自帶著需要的 Processor。</p>
+<table>
+<thead>
+<tr>
+<th>付款方式</th>
+<th>FlowType</th>
+<th>付款責任或後續分支</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>LinePay 直連</td>
+<td><code>LinePayProcess</code></td>
+<td>mweb 先送 LinePay 付款請求，再接住跳轉與確認。</td>
+</tr>
+<tr>
+<td>街口支付</td>
+<td><code>JKOPayProcess</code></td>
+<td>mweb 送出付款後，等街口的 Callback 回來。</td>
+</tr>
+<tr>
+<td>台灣信用卡</td>
+<td><code>CreditCardProcess</code></td>
+<td>Cart 設定信用卡流程，現行程式指定 <code>Nine1Payment</code> Gateway</td>
+</tr>
+<tr>
+<td>Apple Pay、Google Pay</td>
+<td><code>ApplePayProcess</code>、<code>GooglePayProcess</code></td>
+<td>各自的付款 Processor 會看付款設定再找下游。選到 PMW 的分支會把付款交給 PMW。</td>
+</tr>
+<tr>
+<td>GlobalPay</td>
+<td><code>GlobalPayProcess</code></td>
+<td>mweb 接過共用名稱，再按 <code>GlobalPayInfo.PayType</code> 抽出信用卡、網路銀行或電子錢包 Pipeline。</td>
+</tr>
+<tr>
+<td>國泰 Pay、PXPay、Aftee、icash Pay、悠遊付、寶雅 Pay</td>
+<td><code>CathayPayProcess</code>、<code>PXPayProcess</code>、<code>AfteePayProcess</code>、<code>icashPayProcess</code>、<code>EasyWalletProcess</code>、<code>PoyaPayProcess</code></td>
+<td>mweb 各自登記對應流程</td>
+</tr>
+</tbody></table>
+<p>「啊不就 GlobalPay？」我看 mweb 剛收起 <code>GlobalPayProcess</code> 的名單，又把信用卡、網路銀行、電子錢包全攤開。<code>PayProcessService.CreateTradesOrder</code> 把 <code>GlobalPayInfo.PayType</code> 接到流程名稱後面，才找得到對應 Pipeline。同一家金流還得再分三條，這個分流的精神狀態，我看到第二個名字才跟上。</p>
+<p>我轉頭去找 Apple Pay。「手上都有 <code>ApplePayProcess</code> 了，還有事找 PMW？」Apple Pay 錢包往付款服務設定一指。台灣的 TapPay 串接情境會處理 Prime。現行 Apple Pay 有 TapPay、Nine1Payment 與 PMW 等分支，Google Pay Processor 在付款服務設定指向 PMW 時也會交出去。</p>
+<p>「我拿著自己的流程名，照樣可以請別人送付款。」mweb 把付款交出去，我跟到付款服務那一站，才看見是誰接下對外呼叫。</p>
+<p><a target="_blank" rel="noopener" href="https://raw.githubusercontent.com/CHI-KEKE/pics/refs/heads/main/Codesss/Arch/ecom/Payment-Flowtype/6-why-direct.png">原稿直連與 PMW 比較圖</a></p></div><div class="tab-item-content" id="金流-flowtype-5"><h2 id="提案讓-mweb-決定自己的-Pipeline"><a href="#提案讓-mweb-決定自己的-Pipeline" class="headerlink" title="提案讓 mweb 決定自己的 Pipeline"></a>提案讓 mweb 決定自己的 Pipeline</h2><p>「付款方式，Stripe。流程，<code>ThirdPartyProcess</code>。」Cart 把兩張單一口氣交過來。mweb 看著第二張，「連這張也幫我填？我如果改 Pipeline 名稱，還要請 Cart 跟著換。」目前 <code>GetPayDataProcessor</code> 持有這份對照，mweb 依收到的名稱找流程。</p>
+<div class="flowtype-diagram" role="img" aria-label="現況由 Cart 填入 FlowType，mweb 接到後選擇 Pipeline">
+
+<pre class="mermaid">flowchart TD
+    C["現況　Cart 的 GetPayDataProcessor"] -->|"PayProfileType 與 PayProcessFlowType"| M["mweb　依傳入欄位找 Pipeline"]
+    classDef decision fill:#e6efff,stroke:#426eb4,color:#22252b
+    class C,M decision</pre>
+
+</div>
+
+<p>「把付款方式和決策用得上的設定交過來，流程名字我自己填。」提案是在 mweb 增加 <code>FlowTypeResolver</code>。Stripe 的路容易對，LinePay 得把商店開關一併納入決策，還要核對市場和付款服務設定有沒有在往返時走樣。</p>
+<div class="flowtype-diagram" role="img" aria-label="遷移提案由 mweb 讀取付款資料與商店設定，自行推導 Pipeline">
+
+<pre class="mermaid">flowchart TD
+    C["提案　Cart"] -->|"付款與結帳所需資料"| F["mweb　FlowTypeResolver"]
+    S["決策所需的商店設定"] --> F
+    F -->|"推導 PayProcessFlowType"| M["mweb　執行對應 Pipeline"]
+    classDef decision fill:#e6efff,stroke:#426eb4,color:#22252b
+    classDef destination fill:#e6f4e9,stroke:#3c7950,color:#22252b
+    class C,S,F decision
+    class M destination</pre>
+
+</div>
+
+<p>「那舊欄位可以扔了吧？」我手才伸到一半，mweb 就把 <code>PayProcessFlowType</code> 按回桌上。「路都還沒對完，這樣就扔是玩過頭了。」</p>
+<ol>
+<li>mweb 先加 resolver。對同一筆結帳比對舊欄位與新結果，尤其看 LinePay 開關兩側和 GlobalPay 的子類型。</li>
+<li>一致的案例核對完，再讓 mweb 用新推導結果，Cart 移除設定 FlowType 的 switch。Cart 仍照既有責任備好付款資訊。</li>
+<li>等 API 呼叫方都換過去，再從 request DTO 清掉 <code>PayProcessFlowType</code>。</li>
+</ol>
+<p>「刷 Stripe。這單可以送了吧？」回到那筆付款，提案裡 Cart 拿來的是付款方式，mweb 把自己的流程名填好，照樣叫來原本那條 <code>ThirdPartyProcess</code>。</p>
+<p><a target="_blank" rel="noopener" href="https://raw.githubusercontent.com/CHI-KEKE/pics/refs/heads/main/Codesss/Arch/ecom/Payment-Flowtype/3-problem-of-responsibility.png">原稿責任邊界圖</a> · <a target="_blank" rel="noopener" href="https://raw.githubusercontent.com/CHI-KEKE/pics/refs/heads/main/Codesss/Arch/ecom/Payment-Flowtype/summary.png">原稿摘要圖</a></p></div></div><div class="tab-to-top"><button type="button" aria-label="scroll to top"><i class="fas fa-arrow-up"></i></button></div></div>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>Author: </span><span class="post-copyright-info"><a href="https://allenlin000.github.io.git">Allen</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>Link: </span><span class="post-copyright-info"><a href="https://allenlin000.github.io.git/2026/06/25/Payment-System-%E9%87%91%E6%B5%81-FlowType/">https://allenlin000.github.io.git/2026/06/25/Payment-System-%E9%87%91%E6%B5%81-FlowType/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>Copyright Notice: </span><span class="post-copyright-info">All articles in this blog are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless stating additionally.</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E8%A8%82%E5%96%AE/">訂單</a><a class="post-meta__tags" href="/tags/%E9%87%91%E6%B5%81/">金流</a></div><div class="post_share"><div class="social-share" data-image="https://raw.githubusercontent.com/CHI-KEKE/pics/refs/heads/main/Codesss/Arch/ecom/Payment-Flowtype/landing.png" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><div class="prev-post pull-left"><a href="/2026/06/23/%E8%A8%82%E5%96%AE-FinishPayment/" title="FinishPayment"><img class="cover" src="https://raw.githubusercontent.com/CHI-KEKE/pics/refs/heads/main/Codesss/Arch/ecom/Order-FinishPayment/landing.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="pagination-info"><div class="label">Previous</div><div class="prev_info">FinishPayment</div></div></a></div><div class="next-post pull-right"><a href="/2026/06/25/Payment-System-%E9%87%91%E6%B5%81-PaymentProcessingMethod/" title="代收付與直收付：訂單如何決定收款方式"><div class="cover" style="background: var(--default-bg-color)"></div><div class="pagination-info"><div class="label">Next</div><div class="next_info">代收付與直收付：訂單如何決定收款方式</div></div></a></div></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>Related Articles</span></div><div class="relatedPosts-list"><div><a href="/2026/06/23/%E8%A8%82%E5%96%AE-createTradesOrder/" title="訂單狀態初始化"><img class="cover" src="https://raw.githubusercontent.com/CHI-KEKE/pics/refs/heads/main/Codesss/Arch/ecom/CreateOrder/landing.png" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-06-23</div><div class="title">訂單狀態初始化</div></div></a></div><div><a href="/2026/06/23/%E8%A8%82%E5%96%AE-ProcessPayment/" title="ProcessPayment"><img class="cover" src="https://raw.githubusercontent.com/CHI-KEKE/pics/refs/heads/main/Codesss/Arch/ecom/OrderProcessPayment/landing.png" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-06-23</div><div class="title">ProcessPayment</div></div></a></div><div><a href="/2026/06/23/%E8%A8%82%E5%96%AE-FinishPayment/" title="FinishPayment"><img class="cover" src="https://raw.githubusercontent.com/CHI-KEKE/pics/refs/heads/main/Codesss/Arch/ecom/Order-FinishPayment/landing.png" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-06-23</div><div class="title">FinishPayment</div></div></a></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="https://i.imgur.com/q4xr50n.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">Allen</div><div class="author-info__description"></div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">279</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">54</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">41</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/CHI-KEKE"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="https://github.com/CHI-KEKE" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:chilly37647@gmail.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">世界上總會有一些溫暖的小角落</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>Contents</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E7%AD%86%E7%B5%90%E5%B8%B3%E6%80%8E%E9%BA%BC%E6%89%BE%E5%88%B0%E4%BB%98%E6%AC%BE%E6%B5%81%E7%A8%8B%EF%BC%9F"><span class="toc-number">1.</span> <span class="toc-text">一筆結帳怎麼找到付款流程？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Cart-%E4%BD%95%E6%99%82%E6%8A%8A%E4%BB%98%E6%AC%BE%E6%96%B9%E5%BC%8F%E6%8F%9B%E6%88%90-FlowType%EF%BC%9F"><span class="toc-number">2.</span> <span class="toc-text">Cart 何時把付款方式換成 FlowType？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%90%8C%E4%B8%80%E6%A2%9D-ThirdPartyProcess%EF%BC%8CPMW-%E6%80%8E%E9%BA%BC%E7%9F%A5%E9%81%93%E8%A6%81%E5%8F%AB%E8%AA%B0%EF%BC%9F"><span class="toc-number">3.</span> <span class="toc-text">同一條 ThirdPartyProcess，PMW 怎麼知道要叫誰？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9C%89%E8%87%AA%E5%B7%B1%E7%9A%84-FlowType%EF%BC%8C%E4%BB%98%E6%AC%BE%E5%8F%88%E6%98%AF%E8%AA%B0%E9%80%81%E5%87%BA%E5%8E%BB%EF%BC%9F"><span class="toc-number">4.</span> <span class="toc-text">有自己的 FlowType，付款又是誰送出去？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8F%90%E6%A1%88%E8%AE%93-mweb-%E6%B1%BA%E5%AE%9A%E8%87%AA%E5%B7%B1%E7%9A%84-Pipeline"><span class="toc-number">5.</span> <span class="toc-text">提案讓 mweb 決定自己的 Pipeline</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Post</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2027/03/16/DeepType-AI-Thinking-Hallucination/" title="Hallucination"><img src="https://raw.githubusercontent.com/CHI-KEKE/pics/refs/heads/main/AI/landing.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Hallucination"/></a><div class="content"><a class="title" href="/2027/03/16/DeepType-AI-Thinking-Hallucination/" title="Hallucination">Hallucination</a><time datetime="2027-03-16T03:10:11.000Z" title="Created 2027-03-16 11:10:11">2027-03-16</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/07/Language-live-buy-web-api-pure/" title="LiveBuy 直播後台的多語系怎麼設計？"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/language/landing.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="LiveBuy 直播後台的多語系怎麼設計？"/></a><div class="content"><a class="title" href="/2026/12/07/Language-live-buy-web-api-pure/" title="LiveBuy 直播後台的多語系怎麼設計？">LiveBuy 直播後台的多語系怎麼設計？</a><time datetime="2026-12-07T06:30:00.000Z" title="Created 2026-12-07 14:30:00">2026-12-07</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/07/Language-live-buy-web-api/" title="LiveBuy 直播後台的多語系怎麼設計？"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/language/landing.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="LiveBuy 直播後台的多語系怎麼設計？"/></a><div class="content"><a class="title" href="/2026/12/07/Language-live-buy-web-api/" title="LiveBuy 直播後台的多語系怎麼設計？">LiveBuy 直播後台的多語系怎麼設計？</a><time datetime="2026-12-07T06:30:00.000Z" title="Created 2026-12-07 14:30:00">2026-12-07</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/27/PromotionReward-%E7%AD%89%E7%B4%9A%E8%A8%88%E7%AE%97%E4%BA%8B%E4%BB%B6/" title="等級計算事件"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/promotion/promotionreward.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="等級計算事件"/></a><div class="content"><a class="title" href="/2026/11/27/PromotionReward-%E7%AD%89%E7%B4%9A%E8%A8%88%E7%AE%97%E4%BA%8B%E4%BB%B6/" title="等級計算事件">等級計算事件</a><time datetime="2026-11-27T09:09:00.000Z" title="Created 2026-11-27 17:09:00">2026-11-27</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/15/PromotionReward-%E6%AD%A3%E5%BC%8F%E7%B5%A6%E5%88%B8%E5%9B%9E%E9%A5%8B%E8%A8%AD%E8%A8%88/" title="正式給券回饋設計"><img src="https://pub-d7e550ef212547d888a6e01348459946.r2.dev/ecom/promotion/promotionreward.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="正式給券回饋設計"/></a><div class="content"><a class="title" href="/2026/11/15/PromotionReward-%E6%AD%A3%E5%BC%8F%E7%B5%A6%E5%88%B8%E5%9B%9E%E9%A5%8B%E8%A8%AD%E8%A8%88/" title="正式給券回饋設計">正式給券回饋設計</a><time datetime="2026-11-15T06:55:00.000Z" title="Created 2026-11-15 14:55:00">2026-11-15</time></div></div></div></div></div></div></main><footer id="footer" style="background-image: url('https://i.imgur.com/yZlXwed.png')"><div id="footer-wrap"><div class="copyright">&copy;2024 - 2026 By Allen</div><div class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div><div class="footer_custom_text">What you'll find out there is boundless freedom !</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="Read Mode"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="Toggle Between Light And Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Setting"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table Of Contents"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="Back To Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=4.13.0"></script><script src="/js/main.js?v=4.13.0"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"><script>(() => {
+  const $mermaid = document.querySelectorAll('#article-container .mermaid-wrap, #article-container pre.mermaid')
+  if ($mermaid.length === 0) return
+  const mermaidItems = Array.from($mermaid).map((item, index) => ({
+    item,
+    index,
+    isMermaidWrap: item.classList.contains('mermaid-wrap'),
+    source: (item.classList.contains('mermaid-wrap') ? item.firstElementChild : item).textContent
+  }))
+  const runMermaid = () => {
+    window.loadMermaid = true
+    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default'
+
+    mermaidItems.forEach(({ item, index, isMermaidWrap, source }) => {
+      if (!isMermaidWrap) item.textContent = source
+      const previousSvg = item.nextElementSibling
+      if (previousSvg && previousSvg.tagName.toLowerCase() === 'svg') previousSvg.remove()
+      const mermaidThemeConfig = '%%{init:{ \'theme\':\'' + theme + '\'}}%%\n'
+      const mermaidID = 'mermaid-' + index
+      const mermaidDefinition = mermaidThemeConfig + source
+
+      const renderFn = mermaid.render(mermaidID, mermaidDefinition)
+
+      const insertSvg = (svg) => {
+        const template = document.createElement('template')
+        template.innerHTML = svg
+        template.content.querySelectorAll('marker[id]').forEach(marker => {
+          const oldId = marker.id
+          const newId = mermaidID + '-' + oldId
+          marker.id = newId
+          template.content.querySelectorAll('[marker-start], [marker-mid], [marker-end]').forEach(element => {
+            ;['marker-start', 'marker-mid', 'marker-end'].forEach(attribute => {
+              if (element.getAttribute(attribute) === 'url(#' + oldId + ')') {
+                element.setAttribute(attribute, 'url(#' + newId + ')')
+              }
+            })
+          })
+        })
+        item.insertAdjacentHTML('afterend', template.innerHTML)
+        if (!isMermaidWrap) item.style.display = 'none'
+      }
+
+      const renderV10 = () => {
+        renderFn.then(({ svg }) => insertSvg(svg))
+      }
+
+      const renderV9 = svg => insertSvg(svg)
+
+      typeof renderFn === 'string' ? renderV9(renderFn) : renderV10()
+    })
+  }
+
+  const loadMermaid = () => {
+    window.loadMermaid ? runMermaid() : getScript('https://cdn.jsdelivr.net/npm/mermaid@10.8.0/dist/mermaid.min.js').then(runMermaid)
+  }
+
+  btf.addGlobalFn('themeChange', runMermaid, 'mermaid')
+
+  window.pjax ? loadMermaid() : document.addEventListener('DOMContentLoaded', loadMermaid)
+})()</script></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
